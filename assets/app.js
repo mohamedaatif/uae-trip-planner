@@ -701,7 +701,7 @@ function renderActivity() {
       ${arr(t.rules).length ? `<div class="card"><h2>${icon("check")}Ground rules</h2><ul class="rules">${arr(t.rules).map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>` : ""}
       <div class="card"><h2>${icon("history")}Versions</h2>
         <p class="muted" style="margin:-6px 0 10px;font-size:13px">Save the day plan before big changes. Restoring keeps a copy of the current plan first.</p>
-        ${snaps === null ? `<div class="muted">Loading…</div>` : snaps.length ? snaps.slice(0, 12).map((s) => `<div class="snap"><div class="tx"><div><b>${esc(s.name || "Untitled")}</b></div><div>${esc(s.by || "")} · ${esc(ago(s.at))}</div></div><button class="btn sm" data-act="restore" data-k="${esc(s.k)}">Restore</button></div>`).join("") : `<div class="muted">No saved versions yet.</div>`}
+        ${snaps === null ? `<div class="muted">Loading…</div>` : snaps.length ? snaps.slice(0, 12).map((s) => `<div class="snap"><div class="tx"><div><b>${esc(s.name || "Untitled")}</b></div><div>${esc(s.by || "")} · ${esc(ago(s.at))}</div></div><button class="btn sm ghost" data-act="compare" data-k="${esc(s.k)}">Compare</button><button class="btn sm" data-act="restore" data-k="${esc(s.k)}">Restore</button></div>`).join("") : `<div class="muted">No saved versions yet.</div>`}
         <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="snapshot">${icon("plus", "sm")}Save current plan</button><button class="btn sm ghost" data-act="export">${icon("download", "sm")}Download backup</button></div>
       </div>
       <div class="card"><h2>${icon("link")}Share</h2>
@@ -956,6 +956,8 @@ document.addEventListener("click", (e) => {
     case "set-name": setName(t.dataset.v); break;
     case "snapshot": saveSnapshot(); break;
     case "restore": restoreSnapshot(t.dataset.k); break;
+    case "compare": openCompare(t.dataset.k); break;
+    case "putback": putBackDay(t.dataset.k, t.dataset.date); break;
     case "export": exportJson(); break;
     case "copy": navigator.clipboard.writeText(t.dataset.v).then(() => toast("Link copied")); break;
   }
@@ -1067,6 +1069,34 @@ async function saveSnapshot(name) {
   const snap = { name, by: me(), at: Date.now(), days: clone(S.days) };
   if (fb) await fb.api.push(fb.api.ref(fb.db, `${BASE}/snapshots`), snap); else { S.snapshots = S.snapshots || {}; S.snapshots["s" + Date.now()] = snap; scheduleRender(); }
   addLog(`saved a version: “${name}”`); toast("Version saved");
+}
+function snapDiff(then) {
+  const out = []; const nm = (id) => (place(id) || { name: id }).name;
+  const dates = [...new Set([...tripDates(), ...Object.keys(then || {})])].sort();
+  for (const iso of dates) {
+    const a = (then || {})[iso] || {}, b = S.days[iso] || {}; const rows = [];
+    if ((a.title || "") !== (b.title || "")) rows.push({ k: "Title", was: a.title || "—", now: b.title || "—" });
+    for (const sl of SLOTS) {
+      const x = arr(a[sl]), y = arr(b[sl]);
+      if (x.join() !== y.join()) rows.push({ k: SLOT_META[sl].label, was: x.map(nm).join(", ") || "—", now: y.map(nm).join(", ") || "—" });
+    }
+    if (rows.length) out.push({ iso, rows });
+  }
+  return out;
+}
+function openCompare(k) {
+  const s = S.snapshots && S.snapshots[k]; if (!s) return;
+  const diff = snapDiff(s.days);
+  openModal(`<h2>Compare with “${esc(s.name || "Untitled")}”</h2><p>${esc(s.by || "")} · ${esc(ago(s.at))}. ${diff.length ? `${diff.length} day${diff.length > 1 ? "s" : ""} changed since then.` : "Nothing has changed since this version."}</p>
+    <div class="cmp">${diff.map((d) => `<div class="cmp-day"><div class="cmp-h"><b>${esc(dayLabel(d.iso, true))}</b><button class="btn sm ghost" data-act="putback" data-k="${esc(k)}" data-date="${d.iso}">Put back</button></div>
+      ${d.rows.map((r) => `<div class="cmp-r"><span class="cmp-k">${esc(r.k)}</span><span class="cmp-was">${esc(r.was)}</span><span class="cmp-now">${esc(r.now)}</span></div>`).join("")}</div>`).join("")}</div>
+    <div class="actions"><button class="btn ghost" data-act="modal-close">Close</button>${diff.length ? `<button class="btn primary" data-act="restore" data-k="${esc(k)}">Restore all</button>` : ""}</div>`, null, "wide");
+}
+function putBackDay(k, iso) {
+  const s = S.snapshots && S.snapshots[k]; if (!s) return;
+  const then = (s.days || {})[iso];
+  daysTxn((d) => { if (then) d[iso] = clone(then); else delete d[iso]; }, `put ${dayLabel(iso)} back to “${s.name}”`);
+  setTimeout(() => openCompare(k), 400);
 }
 async function restoreSnapshot(k) {
   const s = S.snapshots && S.snapshots[k]; if (!s) return;

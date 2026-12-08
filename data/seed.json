@@ -4,7 +4,7 @@
   "title": "UAE · December 2026",
   "startDate": "2026-12-13",
   "endDate": "2027-01-03",
-  "updatedAt": 1796702280348,
+  "updatedAt": 1796704907655,
   "updatedBy": "Claude (setup)"
  },
  "trip": {
@@ -99,6 +99,36 @@
     "Photograph the Burj Al Arab from the shoreline"
    ],
    "summary": "Free public beach in Umm Suqeim with direct views of the Burj Al Arab.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/A_flurry_of_surf_kites_at_Kite_Beach%2C_Jumeirah.jpg/1280px-A_flurry_of_surf_kites_at_Kite_Beach%2C_Jumeirah.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/88/A_flurry_of_surf_kites_at_Kite_Beach%2C_Jumeirah.jpg",
+     "credit": "MaryJaneB",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:A_flurry_of_surf_kites_at_Kite_Beach,_Jumeirah.jpg",
+     "caption": "Kitesurf kites over Kite Beach, Jumeirah"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Kite_Beach_dusk_with_Burj_al_Arab_in_the_background.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Kite_Beach_dusk_with_Burj_al_Arab_in_the_background.jpg",
+     "credit": "MaryJaneB",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Kite_Beach_dusk_with_Burj_al_Arab_in_the_background.jpg",
+     "caption": "Kite Beach at dusk with the Burj Al Arab behind"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Kite_Beach.jpg/1280px-Kite_Beach.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/84/Kite_Beach.jpg",
+     "credit": "Abil Ahamed",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Kite_Beach.jpg",
+     "caption": "Kite Beach, Umm Suqeim"
+    }
+   ],
+   "geo": {
+    "lat": 25.1675,
+    "lng": 55.2099
+   },
    "category": "outdoors",
    "areaId": "dubai-jumeirah"
   },
@@ -110,7 +140,6 @@
    "link": null,
    "location": "Jumeirah Beach Residence / Dubai Marina. Dubai Tram to JBR 1 or JBR 2 stations, or Metro Red Line to DMCC then tram.",
    "name": "JBR & Dubai Marina evening",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Beach_%40_Jumeirah_Beach_Residence_%40_Dubai_Marina_%2815664747178%29.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "Free to wander",
@@ -133,6 +162,36 @@
     "Browse the shops and street performers on The Walk"
    ],
    "summary": "The Walk at JBR is a 1.7 km beachfront promenade lined with restaurants, cafés and shops, backed by the JBR residential towers.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Beach_%40_Jumeirah_Beach_Residence_%40_Dubai_Marina_%2815664747178%29.jpg/1280px-Beach_%40_Jumeirah_Beach_Residence_%40_Dubai_Marina_%2815664747178%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Beach_%40_Jumeirah_Beach_Residence_%40_Dubai_Marina_%2815664747178%29.jpg",
+     "credit": "Guilhem Vellut",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Beach_@_Jumeirah_Beach_Residence_@_Dubai_Marina_(15664747178).jpg",
+     "caption": "JBR beach with the Dubai Marina towers"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Dubai_Jumeirah_Beach.JPG/1280px-Dubai_Jumeirah_Beach.JPG",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Dubai_Jumeirah_Beach.JPG",
+     "credit": "pe-sa",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_Jumeirah_Beach.JPG",
+     "caption": "Jumeirah Beach with the Dubai Marina skyline"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/UAE_Dubai_Marina_img1_asv2018-01.jpg/1280px-UAE_Dubai_Marina_img1_asv2018-01.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/e5/UAE_Dubai_Marina_img1_asv2018-01.jpg",
+     "credit": "A.Savin",
+     "license": "FAL",
+     "source": "https://commons.wikimedia.org/wiki/File:UAE_Dubai_Marina_img1_asv2018-01.jpg",
+     "caption": "Dubai Marina waterfront"
+    }
+   ],
+   "geo": {
+    "lat": 25.07722,
+    "lng": 55.13487
+   },
    "category": "landmark",
    "areaId": "dubai-marina"
   },
@@ -144,7 +203,6 @@
    "link": null,
    "location": "Al Fahidi, Bur Dubai, along Dubai Creek. Metro Red Line to Al Fahidi station; abra stations at Bur Dubai and Deira creekside.",
    "name": "Old Dubai — Al Fahidi, souks & abra",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Dubai_Museum_and_Al_Fahidi_Fort.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "Free to wander; Al Fahidi Fort Museum AED 25 (incl. Coins Museum); traditional abra AED 1 per crossing",
@@ -167,6 +225,28 @@
     "Watch the wooden dhows loading cargo on the creek"
    ],
    "summary": "Al Fahidi Historical Neighbourhood is Dubai's preserved 19th-century quarter of wind-tower houses, museums and cultural centres along Dubai Creek.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Dubai_Museum_and_Al_Fahidi_Fort.jpg/1280px-Dubai_Museum_and_Al_Fahidi_Fort.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Dubai_Museum_and_Al_Fahidi_Fort.jpg",
+     "credit": "Kimon Berlin",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_Museum_and_Al_Fahidi_Fort.jpg",
+     "caption": "Al Fahidi Fort (Dubai Museum), Bur Dubai"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Al_Fahidi_Historical_Neighbourhood_%28Bastakiya%29.jpg/1280px-Al_Fahidi_Historical_Neighbourhood_%28Bastakiya%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Al_Fahidi_Historical_Neighbourhood_%28Bastakiya%29.jpg",
+     "credit": "Ankur Panchbudhe",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Fahidi_Historical_Neighbourhood_(Bastakiya).jpg",
+     "caption": "Wind-tower houses in Al Fahidi Historical Neighbourhood"
+    }
+   ],
+   "geo": {
+    "lat": 25.26389,
+    "lng": 55.3
+   },
    "status": "open",
    "statusNote": "Al Fahidi Fort Museum newly reopened (Nov 26, 2026). Combine with Al Shindagha Museum and Al Seef (new catalog entries).",
    "tips": [
@@ -191,7 +271,6 @@
    "link": null,
    "location": "Deira, near Al Ras Metro station (Green Line); or cross Dubai Creek by abra from Bur Dubai.",
    "name": "Gold Souq & Spice Souq",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Dubai_Gold_Souk_on_31_May_2007_Pict_2.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "Free entry",
@@ -211,6 +290,36 @@
     "Arrive by abra for the classic old-Dubai approach"
    ],
    "summary": "Two historic covered markets in Deira, a short walk apart.",
+   "photos": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Dubai_Gold_Souk_on_31_May_2007_Pict_2.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Dubai_Gold_Souk_on_31_May_2007_Pict_2.jpg",
+     "credit": "Imre Solt",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_Gold_Souk_on_31_May_2007_Pict_2.jpg",
+     "caption": "Gold jewellery on display in the Deira Gold Souk"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Dubai_Gold_Souk_%288668422526%29.jpg/1280px-Dubai_Gold_Souk_%288668422526%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/82/Dubai_Gold_Souk_%288668422526%29.jpg",
+     "credit": "Rob Young from United Kingdom",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_Gold_Souk_(8668422526).jpg",
+     "caption": "Dubai Gold Souk, Deira"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Dubai_Spice_Souk_2018.jpg/1280px-Dubai_Spice_Souk_2018.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/57/Dubai_Spice_Souk_2018.jpg",
+     "credit": "Frodlekis",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_Spice_Souk_2018.jpg",
+     "caption": "Colourful spices in the Deira Spice Souk"
+    }
+   ],
+   "geo": {
+    "lat": 25.27167,
+    "lng": 55.29861
+   },
    "category": "market",
    "areaId": "dubai-old"
   },
@@ -246,6 +355,36 @@
     "Collect stamps in the Season 31 pavilion passport"
    ],
    "summary": "Seasonal open-air park running Season 31 from 14 October 2026 to May 2027, with 29 country pavilions representing 90+ cultures, street food from around the world, the Car",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Inside_the_Global_Village_in_Dubai_February_2019.jpg/1280px-Inside_the_Global_Village_in_Dubai_February_2019.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Inside_the_Global_Village_in_Dubai_February_2019.jpg",
+     "credit": "Slayym",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Inside_the_Global_Village_in_Dubai_February_2019.jpg",
+     "caption": "Inside Global Village, Dubai"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Global_village_Dubai6.jpg/1280px-Global_village_Dubai6.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Global_village_Dubai6.jpg",
+     "credit": "Philosographer",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Global_village_Dubai6.jpg",
+     "caption": "Global Village, Dubai"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Global_Village_Dubai_entrance.jpg/1280px-Global_Village_Dubai_entrance.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Global_Village_Dubai_entrance.jpg",
+     "credit": "Abil Ahamed",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Global_Village_Dubai_entrance.jpg",
+     "caption": "Global Village entrance"
+    }
+   ],
+   "geo": {
+    "lat": 25.0687,
+    "lng": 55.3067
+   },
    "status": "open",
    "statusNote": "Open; fireworks schedule for Dec not officially published.",
    "tips": [
@@ -269,7 +408,6 @@
    "link": "https://www.burjkhalifa.ae",
    "location": "Downtown Dubai; entrance inside Dubai Mall (lower ground level). Metro Red Line to Burj Khalifa/Dubai Mall.",
    "name": "Burj Khalifa — At The Top sunset",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/7/7f/View_of_Dubay_from_145th_floor_of_Burdj_al_Khalifa_6.jpg",
    "practical": {
     "bookAhead": true,
     "fee": "Reseller listings: At the Top (L124/125) non-peak from ~AED 159-188; prime/sunset higher; SKY L148 from ~AED 319 (Platinumlist Gold). No official 2026 price sheet found.",
@@ -291,6 +429,36 @@
     "Visit the exhibits on the tower's construction on level 125"
    ],
    "summary": "The world's tallest building at 828 m.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/View_of_Dubay_from_145th_floor_of_Burdj_al_Khalifa_6.jpg/1280px-View_of_Dubay_from_145th_floor_of_Burdj_al_Khalifa_6.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/7/7f/View_of_Dubay_from_145th_floor_of_Burdj_al_Khalifa_6.jpg",
+     "credit": "Leon petrosyan",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:View_of_Dubay_from_145th_floor_of_Burdj_al_Khalifa_6.jpg",
+     "caption": "View over Dubai from the 145th floor of the Burj Khalifa"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg/1280px-Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/90/Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg",
+     "credit": "imran shahabuddin",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(worlds_tallest_building)_and_the_Dubai_skyline_(25781049892).jpg",
+     "caption": "Burj Khalifa above the Downtown Dubai skyline"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Burj_Khalifa_Dubai%2C_UAE_at_Sunset_001_by_Eric_Chamchoum.jpg/1280px-Burj_Khalifa_Dubai%2C_UAE_at_Sunset_001_by_Eric_Chamchoum.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/7/75/Burj_Khalifa_Dubai%2C_UAE_at_Sunset_001_by_Eric_Chamchoum.jpg",
+     "credit": "ECWiki1",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_Dubai,_UAE_at_Sunset_001_by_Eric_Chamchoum.jpg",
+     "caption": "Burj Khalifa at sunset"
+    }
+   ],
+   "geo": {
+    "lat": 25.1972,
+    "lng": 55.2742
+   },
    "status": "open",
    "statusNote": "Open. Prices are reseller-sourced (unverified against official site).",
    "tips": [
@@ -314,7 +482,6 @@
    "link": "https://thedubaimall.com/",
    "location": "Downtown Dubai, next to the Burj Khalifa. Metro Red Line to Burj Khalifa/Dubai Mall.",
    "name": "Dubai Mall & DSF wandering",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/1/15/Dubai_MALL_Waterfalls.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "Free entry; attractions ticketed separately",
@@ -338,6 +505,36 @@
     "Dinner with fountain views on the waterfront terrace"
    ],
    "summary": "One of the world's largest malls with 1,200+ shops, the Dubai Aquarium, an Olympic ice rink and the indoor waterfall with diving figures.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Dubai_MALL_Waterfalls.jpg/1280px-Dubai_MALL_Waterfalls.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/1/15/Dubai_MALL_Waterfalls.jpg",
+     "credit": "Dakstor",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_MALL_Waterfalls.jpg",
+     "caption": "The waterfall atrium inside The Dubai Mall"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Dubai_Mall%2C_2013_%28Ank_Kumar%29_05.jpg/1280px-Dubai_Mall%2C_2013_%28Ank_Kumar%29_05.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Dubai_Mall%2C_2013_%28Ank_Kumar%29_05.jpg",
+     "credit": "Ank Kumar",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_Mall,_2013_(Ank_Kumar)_05.jpg",
+     "caption": "Inside The Dubai Mall"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/The_Dubai_Mall_Aquarium_and_underwater_Zoo_%28Ank_Kumar%2C_Infosys%29_07.jpg/1280px-The_Dubai_Mall_Aquarium_and_underwater_Zoo_%28Ank_Kumar%2C_Infosys%29_07.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/b2/The_Dubai_Mall_Aquarium_and_underwater_Zoo_%28Ank_Kumar%2C_Infosys%29_07.jpg",
+     "credit": "Ank Kumar",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Dubai_Mall_Aquarium_and_underwater_Zoo_(Ank_Kumar,_Infosys)_07.jpg",
+     "caption": "Dubai Aquarium & Underwater Zoo in The Dubai Mall"
+    }
+   ],
+   "geo": {
+    "lat": 25.1975,
+    "lng": 55.27917
+   },
    "status": "open",
    "statusNote": "Open; DSF dates corrected to Dec 4, 2026 - Jan 17, 2027 (catalog said Jan 11, TBC).",
    "tips": [
@@ -381,6 +578,36 @@
     "Finish in the Future Gallery's vision of Dubai in 50 years"
    ],
    "summary": "A 150 m tall golden picture frame in Zabeel Park.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/190410_Dubai_Frame.jpg/1280px-190410_Dubai_Frame.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/2/20/190410_Dubai_Frame.jpg",
+     "credit": "Rennboot",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:190410_Dubai_Frame.jpg",
+     "caption": "The Dubai Frame seen from the Burj Khalifa, with old Dubai behind"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/The_Dubai_Frame_Observation_Deck_in_Dubai%2C_United_Arab_Emirates.jpg/1280px-The_Dubai_Frame_Observation_Deck_in_Dubai%2C_United_Arab_Emirates.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/d/dc/The_Dubai_Frame_Observation_Deck_in_Dubai%2C_United_Arab_Emirates.jpg",
+     "credit": "Richard N Horne",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Dubai_Frame_Observation_Deck_in_Dubai,_United_Arab_Emirates.jpg",
+     "caption": "Observation deck inside the Dubai Frame"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Dubai_Frame_View-Dubai_UAE-Andres_Larin.jpg/1280px-Dubai_Frame_View-Dubai_UAE-Andres_Larin.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Dubai_Frame_View-Dubai_UAE-Andres_Larin.jpg",
+     "credit": "Saaremees",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_Frame_View-Dubai_UAE-Andres_Larin.jpg",
+     "caption": "Dubai Frame"
+    }
+   ],
+   "geo": {
+    "lat": 25.23548,
+    "lng": 55.30034
+   },
    "status": "open",
    "statusNote": "Open daily; no closure found for Dec 13-27, 2026. Official page was last updated 2021, so prices are 'as listed', not freshly confirmed.",
    "tips": [
@@ -403,7 +630,6 @@
    "link": "https://www.dubaimiraclegarden.com",
    "location": "Al Barsha South 3, Dubailand. No nearby metro — taxi ~20–25 min from Marina/Downtown, or RTA bus 105 from Mall of the Emirates. Free parking.",
    "name": "Miracle Garden",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Miracle_garden.jpg",
    "practical": {
     "bookAhead": true,
     "fee": "Season 15: AED 100 adult, AED 90 child (KT table incl. VAT; other reports say AED 80); UAE residents AED 70 adult / AED 50 child with Emirates ID; under 3 free; combo with Butterfly Garden AED 140",
@@ -425,6 +651,36 @@
     "Go at 9am opening for empty paths or after 5pm for the lights"
    ],
    "summary": "The world's largest natural flower garden, open for Season 15 from 8 October 2026 to 31 May 2027.",
+   "photos": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Miracle_garden.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Miracle_garden.jpg",
+     "credit": "Abrar Alnasheet",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Miracle_garden.jpg",
+     "caption": "Flower displays at Dubai Miracle Garden"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Miracle_Garden_1.jpg/1280px-Miracle_Garden_1.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/94/Miracle_Garden_1.jpg",
+     "credit": "Dayneferrera",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Miracle_Garden_1.jpg",
+     "caption": "Dubai Miracle Garden"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/VAE-dubai-miracle-05.jpg/1280px-VAE-dubai-miracle-05.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/9d/VAE-dubai-miracle-05.jpg",
+     "credit": "Balou46",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:VAE-dubai-miracle-05.jpg",
+     "caption": "Floral sculptures at Dubai Miracle Garden"
+    }
+   ],
+   "geo": {
+    "lat": 25.05981,
+    "lng": 55.24454
+   },
    "status": "open",
    "statusNote": "Open (Season 15).",
    "tips": [
@@ -467,6 +723,28 @@
     "Photograph the calligraphy facade at night"
    ],
    "summary": "The torus-shaped landmark on Sheikh Zayed Road wrapped in Arabic calligraphy, housing immersive exhibitions on space, climate and future technology (OSS Hope space statio",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Museum_of_the_Future_DNA_Library-Dubai_UAE-Andres_Larin.jpg/1280px-Museum_of_the_Future_DNA_Library-Dubai_UAE-Andres_Larin.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Museum_of_the_Future_DNA_Library-Dubai_UAE-Andres_Larin.jpg",
+     "credit": "Saaremees",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Museum_of_the_Future_DNA_Library-Dubai_UAE-Andres_Larin.jpg",
+     "caption": "The DNA library exhibit inside the Museum of the Future"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Museum_of_the_Future_inside-Dubai_UAE-Andres_Larin.jpg/1280px-Museum_of_the_Future_inside-Dubai_UAE-Andres_Larin.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Museum_of_the_Future_inside-Dubai_UAE-Andres_Larin.jpg",
+     "credit": "Saaremees",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Museum_of_the_Future_inside-Dubai_UAE-Andres_Larin.jpg",
+     "caption": "Inside the Museum of the Future"
+    }
+   ],
+   "geo": {
+    "lat": 25.21912,
+    "lng": 55.2821
+   },
    "status": "closed",
    "statusNote": "CLOSED for the whole trip (Sept 2026 - Q1 2027). Remove from Dec 24.",
    "tips": [
@@ -510,6 +788,28 @@
     "Ride the Garden in the Sky rotating observation tower"
    ],
    "summary": "The legacy site of Expo 2020, now a permanent district.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Evening_Two_at_the_Expo_%2851733837998%29.jpg/1280px-Evening_Two_at_the_Expo_%2851733837998%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/50/Evening_Two_at_the_Expo_%2851733837998%29.jpg",
+     "credit": "Dennis Sylvester Hurd from Vancouver, Canada",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Evening_Two_at_the_Expo_(51733837998).jpg",
+     "caption": "Al Wasl Plaza dome lit up in the evening"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/PTFE_mesh.jpg/1280px-PTFE_mesh.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/b6/PTFE_mesh.jpg",
+     "credit": "Ahmad Dalain",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:PTFE_mesh.jpg",
+     "caption": "Al Wasl Plaza dome, Expo City Dubai"
+    }
+   ],
+   "geo": {
+    "lat": 24.96083,
+    "lng": 55.15083
+   },
    "status": "check",
    "statusNote": "Open, but evenings Dec 11-31 are dominated by Christmas-themed Winter City; prices are dated.",
    "tips": [
@@ -553,6 +853,36 @@
     "Combine with a walk through Al Fahidi afterwards"
    ],
    "summary": "The Sheikh Mohammed Centre for Cultural Understanding hosts a traditional Emirati breakfast in its wind-tower house in Al Fahidi.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/SMCCU_Front_Picture.jpg/1280px-SMCCU_Front_Picture.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/d/dd/SMCCU_Front_Picture.jpg",
+     "credit": "Lyleham",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:SMCCU_Front_Picture.jpg",
+     "caption": "Sheikh Mohammed Centre for Cultural Understanding, Al Fahidi"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/SMCCU_Cultural_Meal_program.jpg/1280px-SMCCU_Cultural_Meal_program.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/7/7c/SMCCU_Cultural_Meal_program.jpg",
+     "credit": "Lyleham",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:SMCCU_Cultural_Meal_program.jpg",
+     "caption": "An SMCCU cultural meal session"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Shaikh_Mohammad_Centre_for_Cultural_Understanding%2CDubai.jpg/1280px-Shaikh_Mohammad_Centre_for_Cultural_Understanding%2CDubai.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Shaikh_Mohammad_Centre_for_Cultural_Understanding%2CDubai.jpg",
+     "credit": "Nagsdear",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Shaikh_Mohammad_Centre_for_Cultural_Understanding,Dubai.jpg",
+     "caption": "SMCCU wind-tower house, Al Fahidi"
+    }
+   ],
+   "geo": {
+    "lat": 25.26411,
+    "lng": 55.30066
+   },
    "status": "open",
    "statusNote": "Running per Gulf News (Sept 2026) and DubaiTripGuide; book now - small groups.",
    "tips": [
@@ -574,7 +904,6 @@
    "link": "https://www.jumeirahmosque.ae/",
    "location": "Jumeirah Beach Road, Jumeirah 1. Best reached by taxi; on the coastal road between the old town and the Marina.",
    "name": "Jumeirah Mosque guided tour",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Moschea_Jumeirah.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "AED 45 incl. refreshments",
@@ -593,6 +922,36 @@
     "Ask questions in the open Q&A session"
    ],
    "summary": "One of the few mosques in the UAE open to non-Muslim visitors, run by the SMCCU under its 'Open Doors, Open Minds' programme.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Moschea_Jumeirah.jpg/1280px-Moschea_Jumeirah.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Moschea_Jumeirah.jpg",
+     "credit": "Pmk58",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Moschea_Jumeirah.jpg",
+     "caption": "Jumeirah Mosque"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Jumeirah_Mosque_Full_View.jpg/1280px-Jumeirah_Mosque_Full_View.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/2/21/Jumeirah_Mosque_Full_View.jpg",
+     "credit": "ZI Jony",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Jumeirah_Mosque_Full_View.jpg",
+     "caption": "Jumeirah Mosque, full view"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Jumeirah_Mosque_-_Interior.jpg/1280px-Jumeirah_Mosque_-_Interior.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Jumeirah_Mosque_-_Interior.jpg",
+     "credit": "Marvin The Paranoid",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Jumeirah_Mosque_-_Interior.jpg",
+     "caption": "Prayer hall inside Jumeirah Mosque"
+    }
+   ],
+   "geo": {
+    "lat": 25.234,
+    "lng": 55.2655
+   },
    "category": "heritage",
    "areaId": "dubai-jumeirah"
   },
@@ -624,6 +983,21 @@
     "Add a massage or afternoon tea to round out the visit"
    ],
    "summary": "A traditional hammam afternoon — the standout is Talise Ottoman Spa at Jumeirah Zabeel Saray on Palm Jumeirah, one of the Middle East's largest spas, built like an Ottoma",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Jumeirah_Zabeel_Saray_-_panoramio.jpg/1280px-Jumeirah_Zabeel_Saray_-_panoramio.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/0/03/Jumeirah_Zabeel_Saray_-_panoramio.jpg",
+     "credit": "Сергей Секачёв",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Jumeirah_Zabeel_Saray_-_panoramio.jpg",
+     "caption": "Jumeirah Zabeel Saray hotel on Palm Jumeirah, home of the Talise Ottoman Spa (no Commons photo of the spa itself)",
+     "fallback": true
+    }
+   ],
+   "geo": {
+    "lat": 25.09776,
+    "lng": 55.12489
+   },
    "status": "open",
    "statusNote": "Open; Wed Dec 23 matches the Wednesday Ladies Spa Day offer (confirm day when booking).",
    "tips": [
@@ -665,6 +1039,28 @@
     "Browse the design and book shops"
    ],
    "summary": "Dubai's contemporary arts district in the Al Quoz industrial area — converted warehouses holding 90+ galleries, studios, an indie cinema (Cinema Akil), design shops, café",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Dubai_Alserkal_Avenue_2024-11-17.jpg/1280px-Dubai_Alserkal_Avenue_2024-11-17.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/44/Dubai_Alserkal_Avenue_2024-11-17.jpg",
+     "credit": "Fuzheado",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_Alserkal_Avenue_2024-11-17.jpg",
+     "caption": "Alserkal Avenue arts district, Al Quoz"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Alserkal_Avenue_Christina_Pravi.jpg/1280px-Alserkal_Avenue_Christina_Pravi.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Alserkal_Avenue_Christina_Pravi.jpg",
+     "credit": "Pravichris",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Alserkal_Avenue_Christina_Pravi.jpg",
+     "caption": "Evening at a café in Alserkal Avenue"
+    }
+   ],
+   "geo": {
+    "lat": 25.1421,
+    "lng": 55.2255
+   },
    "status": "open",
    "statusNote": "No Avenue-wide closure found; Alserkal Art Month 2026 ran in spring and is over. Per-gallery hours unverified for Dec 2026.",
    "tips": [
@@ -710,6 +1106,36 @@
     "Check the Madinat Theatre programme for evening shows"
    ],
    "summary": "An Arabian-style bazaar inside the Madinat Jumeirah resort, with wind towers, lantern-lit lanes and 3 km of waterways crossed by traditional abra boats.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Dubai_-_Souk_Madinat_Jumeirah_-_panoramio_%281%29.jpg/1280px-Dubai_-_Souk_Madinat_Jumeirah_-_panoramio_%281%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/2/21/Dubai_-_Souk_Madinat_Jumeirah_-_panoramio_%281%29.jpg",
+     "credit": "giggel",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_-_Souk_Madinat_Jumeirah_-_panoramio_(1).jpg",
+     "caption": "Souk Madinat Jumeirah"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Madinat_Jumeirah_%28C%29.jpg/1280px-Madinat_Jumeirah_%28C%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/6/64/Madinat_Jumeirah_%28C%29.jpg",
+     "credit": "Donaldytong",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Madinat_Jumeirah_(C).jpg",
+     "caption": "Madinat Jumeirah waterways"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Madinat_Jumeirah_dhow_%283050971546%29.jpg/1280px-Madinat_Jumeirah_dhow_%283050971546%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/92/Madinat_Jumeirah_dhow_%283050971546%29.jpg",
+     "credit": "Peter Dowley from Dubai, United Arab Emirates",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Madinat_Jumeirah_dhow_(3050971546).jpg",
+     "caption": "Abra on the Madinat Jumeirah canals"
+    }
+   ],
+   "geo": {
+    "lat": 25.13278,
+    "lng": 55.18472
+   },
    "status": "open",
    "statusNote": "Open. On Fri Dec 25, expect heavy festive crowds and holiday decor in the Jumeirah resort area - consider swapping to another day.",
    "tips": [
@@ -749,6 +1175,30 @@
     "Grab coffee at the deck café"
    ],
    "summary": "Observation deck on level 52 of the Palm Tower, 240 m up — the only viewpoint showing the full palm-tree shape of Palm Jumeirah at once.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Palm_Jumeirah%2CDubai_%2815048707596%29.jpg/1280px-Palm_Jumeirah%2CDubai_%2815048707596%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Palm_Jumeirah%2CDubai_%2815048707596%29.jpg",
+     "credit": "Alec Wilson from Khon Kaen, Thailand",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Palm_Jumeirah,Dubai_(15048707596).jpg",
+     "caption": "Aerial view of Palm Jumeirah, the view The View at the Palm looks out over (no Commons photo of the observation deck)",
+     "fallback": true
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Palm_jumeirah_core.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Palm_jumeirah_core.jpg",
+     "credit": "Aheilner",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Palm_jumeirah_core.jpg",
+     "caption": "The centre of Palm Jumeirah, where The Palm Tower stands",
+     "fallback": true
+    }
+   ],
+   "geo": {
+    "lat": 25.11468,
+    "lng": 55.14
+   },
    "category": "landmark",
    "areaId": "dubai-marina"
   },
@@ -779,6 +1229,36 @@
     "See the wheel's LED light show after dark"
    ],
    "summary": "The world's tallest observation wheel at 250 m on Bluewaters Island, with 48 air-conditioned cabins and a ~38-minute rotation.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/2022_Ain_Dubai_6_%2851824167326%29.jpg/1280px-2022_Ain_Dubai_6_%2851824167326%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/2/27/2022_Ain_Dubai_6_%2851824167326%29.jpg",
+     "credit": "anoldent",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:2022_Ain_Dubai_6_(51824167326).jpg",
+     "caption": "Ain Dubai observation wheel, Bluewaters Island"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/The_Ain_Dubai_observation_wheel_from_the_sea%2C_Dubai.jpg/1280px-The_Ain_Dubai_observation_wheel_from_the_sea%2C_Dubai.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/0/0c/The_Ain_Dubai_observation_wheel_from_the_sea%2C_Dubai.jpg",
+     "credit": "Jpbowen",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Ain_Dubai_observation_wheel_from_the_sea,_Dubai.jpg",
+     "caption": "Ain Dubai seen from the sea"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Ferris_Wheel_Ain_Dubai_in_Dubai_02.jpg/1280px-Ferris_Wheel_Ain_Dubai_in_Dubai_02.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Ferris_Wheel_Ain_Dubai_in_Dubai_02.jpg",
+     "credit": "Paasikivi",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ferris_Wheel_Ain_Dubai_in_Dubai_02.jpg",
+     "caption": "Ain Dubai"
+    }
+   ],
+   "geo": {
+    "lat": 25.08011,
+    "lng": 55.12406
+   },
    "status": "check",
    "statusNote": "Reported temporarily closed in 2026 with no announced reopening date — check before planning.",
    "category": "landmark",
@@ -811,6 +1291,29 @@
     "Book a table near a terrace or view if available"
    ],
    "summary": "Dubai's signature weekend ritual: since the UAE weekend runs Friday–Saturday, Friday brunch is a multi-hour social lunch, typically 1–4pm, hosted by hotels and restaurant",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Brunch_Nikki_Beach_Resort_and_Spa_Dubai.jpg/1280px-Brunch_Nikki_Beach_Resort_and_Spa_Dubai.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/0/02/Brunch_Nikki_Beach_Resort_and_Spa_Dubai.jpg",
+     "credit": "Madaraizen20",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Brunch_Nikki_Beach_Resort_and_Spa_Dubai.jpg",
+     "caption": "Brunch spread at Nikki Beach Resort, Dubai (one example venue)"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Marina_Walk.JPG/1280px-Marina_Walk.JPG",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/46/Marina_Walk.JPG",
+     "credit": "88mahasalah",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Marina_Walk.JPG",
+     "caption": "Dubai Marina Walk restaurants, a popular brunch area",
+     "fallback": true
+    }
+   ],
+   "geo": {
+    "lat": 25.0805,
+    "lng": 55.1403
+   },
    "status": "open",
    "statusNote": "Description corrected (weekend is Sat-Sun, not Fri-Sat).",
    "tips": [
@@ -850,6 +1353,21 @@
     "Finish with doodh patti chai"
    ],
    "summary": "A legendary no-frills Pakistani diner in Al Satwa, running since the late 1970s and beloved by residents and visiting celebrities alike.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Satwa_Dubai_200701.jpg/1280px-Satwa_Dubai_200701.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/97/Satwa_Dubai_200701.jpg",
+     "credit": "CAlan",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Satwa_Dubai_200701.jpg",
+     "caption": "Satwa Roundabout, Al Satwa — the neighbourhood around Ravi's (no Commons photo of the restaurant)",
+     "fallback": true
+    }
+   ],
+   "geo": {
+    "lat": 25.2335,
+    "lng": 55.278
+   },
    "category": "food",
    "areaId": "dubai-jumeirah"
   },
@@ -880,6 +1398,28 @@
     "Stroll the Bastakiya lanes and Dubai Creek after"
    ],
    "summary": "A traditional Emirati restaurant and café set in a wind-tower house in the Al Fahidi historic district, established in 1997.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Arabian_Tea_House-Dubai_UAE-Andres_Larin.jpg/1280px-Arabian_Tea_House-Dubai_UAE-Andres_Larin.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Arabian_Tea_House-Dubai_UAE-Andres_Larin.jpg",
+     "credit": "Saaremees",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Arabian_Tea_House-Dubai_UAE-Andres_Larin.jpg",
+     "caption": "Arabian Tea House courtyard, Al Fahidi"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Arabian_Tea_House_Restaurant_and_Caf%C3%A9_%2837403443851%29.jpg/1280px-Arabian_Tea_House_Restaurant_and_Caf%C3%A9_%2837403443851%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Arabian_Tea_House_Restaurant_and_Caf%C3%A9_%2837403443851%29.jpg",
+     "credit": "Arun Katiyar from Bangalore, India",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Arabian_Tea_House_Restaurant_and_Caf%C3%A9_(37403443851).jpg",
+     "caption": "Camel-milk ice cream at Arabian Tea House"
+    }
+   ],
+   "geo": {
+    "lat": 25.2636,
+    "lng": 55.3003
+   },
    "category": "food",
    "areaId": "dubai-old"
   },
@@ -910,6 +1450,30 @@
     "Grab dessert from the pastry vendors"
    ],
    "summary": "A 43,000 sq ft food hall in Souk Al Bahar, Downtown Dubai, with 17 chef-led kitchens and three bars curated by Time Out's editors.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Souk_Al_Bahar_%40_Downtown_Dubai_%2815691824350%29.jpg/1280px-Souk_Al_Bahar_%40_Downtown_Dubai_%2815691824350%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Souk_Al_Bahar_%40_Downtown_Dubai_%2815691824350%29.jpg",
+     "credit": "Guilhem Vellut from Annecy, France",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Souk_Al_Bahar_@_Downtown_Dubai_(15691824350).jpg",
+     "caption": "Souk Al Bahar, Downtown Dubai — the building that houses Time Out Market (no Commons photo of the food hall)",
+     "fallback": true
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Souk_Al_Bahar_01.jpg/1280px-Souk_Al_Bahar_01.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Souk_Al_Bahar_01.jpg",
+     "credit": "Davide Mauro",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Souk_Al_Bahar_01.jpg",
+     "caption": "Souk Al Bahar beside the Burj Khalifa lake",
+     "fallback": true
+    }
+   ],
+   "geo": {
+    "lat": 25.19464,
+    "lng": 55.27649
+   },
    "category": "food",
    "areaId": "dubai-downtown"
   },
@@ -941,6 +1505,36 @@
     "Unwind on the private beach"
    ],
    "summary": "The waterpark at Atlantis The Palm on Palm Jumeirah, with 105+ slides and attractions across three towers.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Aquaventure._The_Atlantis%2C_Dubai_%288973483064%29.jpg/1280px-Aquaventure._The_Atlantis%2C_Dubai_%288973483064%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/7/79/Aquaventure._The_Atlantis%2C_Dubai_%288973483064%29.jpg",
+     "credit": "Fabio Achilli from Milano, Italy",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Aquaventure._The_Atlantis,_Dubai_(8973483064).jpg",
+     "caption": "Aquaventure waterpark at Atlantis The Palm"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Aquaventure_Waterpark-Dubai_UAE-Andres_Larin.jpg/1280px-Aquaventure_Waterpark-Dubai_UAE-Andres_Larin.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Aquaventure_Waterpark-Dubai_UAE-Andres_Larin.jpg",
+     "credit": "Saaremees",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Aquaventure_Waterpark-Dubai_UAE-Andres_Larin.jpg",
+     "caption": "Aquaventure Waterpark slides"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Dubai_-_View_from_the_monorail_over_to_Aquaventure_Water_Park_at_Burj_Al_Arab_-_%D8%A7%D9%84%D9%85%D9%86%D8%B8%D8%B1_%D9%85%D9%86_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B1_%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A_%D9%84%D8%A3%D9%83%D8%AB%D8%B1_%D9%85%D9%86_%D8%A8%D8%A7%D8%B1%D9%83_%D8%A3%D9%83%D9%88%D8%A7%D9%81%D9%8A%D9%86%D8%B4%D8%B1_%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87_%D9%81%D9%8A_%D8%A8%D8%B1%D8%AC_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8_-_panoramio.jpg/1280px-thumbnail.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Dubai_-_View_from_the_monorail_over_to_Aquaventure_Water_Park_at_Burj_Al_Arab_-_%D8%A7%D9%84%D9%85%D9%86%D8%B8%D8%B1_%D9%85%D9%86_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B1_%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A_%D9%84%D8%A3%D9%83%D8%AB%D8%B1_%D9%85%D9%86_%D8%A8%D8%A7%D8%B1%D9%83_%D8%A3%D9%83%D9%88%D8%A7%D9%81%D9%8A%D9%86%D8%B4%D8%B1_%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87_%D9%81%D9%8A_%D8%A8%D8%B1%D8%AC_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8_-_panoramio.jpg",
+     "credit": "giggel",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_-_View_from_the_monorail_over_to_Aquaventure_Water_Park_at_Burj_Al_Arab_-_%D8%A7%D9%84%D9%85%D9%86%D8%B8%D8%B1_%D9%85%D9%86_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B1_%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A_%D9%84%D8%A3%D9%83%D8%AB%D8%B1_%D9%85%D9%86_%D8%A8%D8%A7%D8%B1%D9%83_%D8%A3%D9%83%D9%88%D8%A7%D9%81%D9%8A%D9%86%D8%B4%D8%B1_%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87_%D9%81%D9%8A_%D8%A8%D8%B1%D8%AC_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8_-_panoramio.jpg",
+     "caption": "Aquaventure seen from the Palm Monorail"
+    }
+   ],
+   "geo": {
+    "lat": 25.13044,
+    "lng": 55.11715
+   },
    "category": "themepark",
    "areaId": "dubai-marina"
   },
@@ -952,7 +1546,6 @@
    "link": "https://www.skidxb.com/",
    "location": "Mall of the Emirates, Sheikh Zayed Rd, Al Barsha — Mall of the Emirates metro (Red Line)",
    "name": "Ski Dubai",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/8/87/Dubai-Ski-Dubai-11.JPG",
    "practical": {
     "bookAhead": false,
     "fee": "From AED 240 (2-hour slope pass)",
@@ -972,6 +1565,36 @@
     "Ride the chairlift for the view"
    ],
    "summary": "The Middle East's first indoor ski resort, inside Mall of the Emirates, with 22,500 sqm of real snow, five slopes including an indoor black run, and a Snow Park with sled",
+   "photos": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Dubai-Ski-Dubai-11.JPG",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/87/Dubai-Ski-Dubai-11.JPG",
+     "credit": "Ian and Wendy Sewell",
+     "license": "CC BY 2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai-Ski-Dubai-11.JPG",
+     "caption": "The indoor slope at Ski Dubai"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Ski_Dubai%2CMall_of_the_Emirates%2C_Dubai_%28Ank_Kumar%29_05.jpg/1280px-Ski_Dubai%2CMall_of_the_Emirates%2C_Dubai_%28Ank_Kumar%29_05.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Ski_Dubai%2CMall_of_the_Emirates%2C_Dubai_%28Ank_Kumar%29_05.jpg",
+     "credit": "Ank Kumar",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ski_Dubai,Mall_of_the_Emirates,_Dubai_(Ank_Kumar)_05.jpg",
+     "caption": "Inside Ski Dubai, Mall of the Emirates"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Ski_Dubai_-_Outside_View.jpg/1280px-Ski_Dubai_-_Outside_View.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/0/07/Ski_Dubai_-_Outside_View.jpg",
+     "credit": "Jason7825",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ski_Dubai_-_Outside_View.jpg",
+     "caption": "Ski Dubai from outside"
+    }
+   ],
+   "geo": {
+    "lat": 25.11722,
+    "lng": 55.19833
+   },
    "category": "themepark",
    "areaId": "dubai-jumeirah"
   },
@@ -1001,6 +1624,20 @@
     "Watch divers from the viewing windows/restaurant"
    ],
    "summary": "The world's deepest diving pool at 60m, in Nad Al Sheba, built as a sunken city with furnished apartments, a car, arcade games and street scenes to explore underwater.",
+   "photos": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Alberto-alvarez-practicando-apnea.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Alberto-alvarez-practicando-apnea.jpg",
+     "credit": "AviaPervia",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Alberto-alvarez-practicando-apnea.jpg",
+     "caption": "Freediver in the Deep Dive Dubai pool"
+    }
+   ],
+   "geo": {
+    "lat": 25.1278,
+    "lng": 55.2951
+   },
    "category": "tour",
    "areaId": "dubai-expo"
   },
@@ -1012,7 +1649,6 @@
    "link": null,
    "location": "Boarding jetties at Dubai Marina (near JBR waterfront); DMCC or Sobha Realty metro, then tram/taxi",
    "name": "Marina dhow cruise dinner",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Dhow_restaurant.JPG",
    "practical": {
     "bookAhead": true,
     "fee": "From ~AED 149/person",
@@ -1032,6 +1668,28 @@
     "Photograph Ain Dubai lit up at night"
    ],
    "summary": "An evening dinner cruise aboard a traditional wooden dhow through Dubai Marina, with an international buffet, soft drinks and live Tanoura dance entertainment.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Dhow_restaurant.JPG/1280px-Dhow_restaurant.JPG",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Dhow_restaurant.JPG",
+     "credit": "Tux the penguin at Malayalam Wikipedia",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dhow_restaurant.JPG",
+     "caption": "A traditional dhow converted into a floating restaurant (Dubai Creek)"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Dubai_Marina_dhow_dinner_cruise.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/be/Dubai_Marina_dhow_dinner_cruise.jpg",
+     "credit": "Marinadhowcruisedubai",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_Marina_dhow_dinner_cruise.jpg",
+     "caption": "Dhow dinner cruise sailing through Dubai Marina"
+    }
+   ],
+   "geo": {
+    "lat": 25.0775,
+    "lng": 55.1395
+   },
    "category": "tour",
    "areaId": "dubai-marina"
   },
@@ -1043,7 +1701,6 @@
    "link": "https://www.dubaiopera.com",
    "location": "Sheikh Mohammed bin Rashid Blvd, Downtown Dubai — by Burj Khalifa/Dubai Mall; metro Burj Khalifa/Dubai Mall",
    "name": "Dubai Opera show",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/7/77/Dubai_Opera.jpg",
    "practical": {
     "bookAhead": true,
     "fee": null,
@@ -1061,6 +1718,28 @@
     "Note latecomers are seated only at breaks"
    ],
    "summary": "A 2,000-seat multi-format performing arts venue in Downtown Dubai, designed in the shape of a traditional dhow.",
+   "photos": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/UAE_Philharmonic_Orchestra_at_Dubai_Opera_House.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/4d/UAE_Philharmonic_Orchestra_at_Dubai_Opera_House.jpg",
+     "credit": "Xenia Baknina",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:UAE_Philharmonic_Orchestra_at_Dubai_Opera_House.jpg",
+     "caption": "Orchestra on stage at Dubai Opera"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Inside_the_Dubai_Opera.jpg/1280px-Inside_the_Dubai_Opera.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/48/Inside_the_Dubai_Opera.jpg",
+     "credit": "heyexplorer.com",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Inside_the_Dubai_Opera.jpg",
+     "caption": "Inside the Dubai Opera auditorium"
+    }
+   ],
+   "geo": {
+    "lat": 25.19561,
+    "lng": 55.27189
+   },
    "category": "show",
    "areaId": "dubai-downtown"
   },
@@ -1090,6 +1769,21 @@
     "Pair with dinner in Al Habtoor City"
    ],
    "summary": "The region's first permanent aqua show at Al Habtoor City, created by Franco Dragone.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Al_Habtoor_City_-_Noora_Tower.jpg/1280px-Al_Habtoor_City_-_Noora_Tower.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Al_Habtoor_City_-_Noora_Tower.jpg",
+     "credit": "Mohanan Oruvayalil",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Habtoor_City_-_Noora_Tower.jpg",
+     "caption": "Dubai skyline seen from Al Habtoor City, where La Perle's theatre is (no Commons photo of the show)",
+     "fallback": true
+    }
+   ],
+   "geo": {
+    "lat": 25.1867,
+    "lng": 55.2636
+   },
    "category": "show",
    "areaId": "dubai-downtown"
   },
@@ -1120,6 +1814,36 @@
     "Catch a live character show"
    ],
    "summary": "A Hollywood-inspired theme park at Dubai Parks and Resorts with 29 rides and attractions across DreamWorks, Columbia Pictures, Lionsgate and Smurfs zones — from the Drago",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Entrance_of_motiongate_Dubai_.jpg/1280px-Entrance_of_motiongate_Dubai_.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/d/da/Entrance_of_motiongate_Dubai_.jpg",
+     "credit": "DPR 2016",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Entrance_of_motiongate_Dubai_.jpg",
+     "caption": "Entrance to Motiongate Dubai"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Motiongate_Dubai_-_27896299748.jpg/1280px-Motiongate_Dubai_-_27896299748.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/89/Motiongate_Dubai_-_27896299748.jpg",
+     "credit": "Jeremy Thompson",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Motiongate_Dubai_-_27896299748.jpg",
+     "caption": "DreamWorks zone ride at Motiongate"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Motiongate_Dubai.jpg/1280px-Motiongate_Dubai.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Motiongate_Dubai.jpg",
+     "credit": "Jeremy Thompson",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Motiongate_Dubai.jpg",
+     "caption": "Smurfs Village at Motiongate"
+    }
+   ],
+   "geo": {
+    "lat": 24.92183,
+    "lng": 55.00388
+   },
    "category": "themepark",
    "areaId": "dubai-expo"
   },
@@ -1131,7 +1855,6 @@
    "link": "https://www.imgworlds.com/",
    "location": "City of Arabia, Sheikh Mohammed bin Zayed Rd (E311) — taxi; no direct metro",
    "name": "IMG Worlds of Adventure",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Velociraptor_(IMG_Worlds_of_Adventure)_2018_01.jpg",
    "practical": {
     "bookAhead": true,
     "fee": null,
@@ -1151,6 +1874,36 @@
     "Brave the Haunted Hotel"
    ],
    "summary": "One of the world's largest indoor theme parks — 1.5M sq ft, fully air-conditioned — on Sheikh Mohammed bin Zayed Road.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Velociraptor_%28IMG_Worlds_of_Adventure%29_1.jpg/1280px-Velociraptor_%28IMG_Worlds_of_Adventure%29_1.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/6/66/Velociraptor_%28IMG_Worlds_of_Adventure%29_1.jpg",
+     "credit": "Jeremy Thompson",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Velociraptor_(IMG_Worlds_of_Adventure)_1.jpg",
+     "caption": "Velociraptor roller coaster at IMG Worlds of Adventure"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/IMG_Worlds_of_Adventure_-_41322985495.jpg/1280px-IMG_Worlds_of_Adventure_-_41322985495.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/2/28/IMG_Worlds_of_Adventure_-_41322985495.jpg",
+     "credit": "Jeremy Thompson",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:IMG_Worlds_of_Adventure_-_41322985495.jpg",
+     "caption": "The Amazing Ride of Gumball, IMG Worlds of Adventure"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Mojo%27s_Robot_Rampage_at_IMG_Worlds_of_Adventure.jpg/1280px-Mojo%27s_Robot_Rampage_at_IMG_Worlds_of_Adventure.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/3/35/Mojo%27s_Robot_Rampage_at_IMG_Worlds_of_Adventure.jpg",
+     "credit": "Jeremy Thompson",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mojo%27s_Robot_Rampage_at_IMG_Worlds_of_Adventure.jpg",
+     "caption": "Mojo's Robot Rampage, IMG Worlds of Adventure"
+    }
+   ],
+   "geo": {
+    "lat": 25.08306,
+    "lng": 55.31806
+   },
    "category": "themepark",
    "areaId": "dubai-expo"
   },
@@ -1181,6 +1934,30 @@
     "Watch the reversed waterfalls at The Falls"
    ],
    "summary": "A 40,000 sq ft immersive light-and-sound park at Wafi City with 12 interactive zones — projection-mapped gardens, mirrored chambers and cosmic art you can walk through an",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Wafi_Mall_Dubai_courtyard.JPG/1280px-Wafi_Mall_Dubai_courtyard.JPG",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Wafi_Mall_Dubai_courtyard.JPG",
+     "credit": "Helge Høifødt",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Wafi_Mall_Dubai_courtyard.JPG",
+     "caption": "Wafi Mall courtyard, Wafi City — AYA Universe is inside the mall (no Commons photo of AYA itself)",
+     "fallback": true
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Wafi_Mall_Stained_Glass_%28253333671%29.jpeg/1280px-Wafi_Mall_Stained_Glass_%28253333671%29.jpeg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Wafi_Mall_Stained_Glass_%28253333671%29.jpeg",
+     "credit": "Francisco Anzola",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Wafi_Mall_Stained_Glass_(253333671).jpeg",
+     "caption": "Stained-glass ceiling in Wafi Mall",
+     "fallback": true
+    }
+   ],
+   "geo": {
+    "lat": 25.22888,
+    "lng": 55.31925
+   },
    "category": "themepark",
    "areaId": "dubai-old"
   },
@@ -1192,7 +1969,6 @@
    "link": "https://www.skydivedubai.ae",
    "location": "Al Seyahi St, Dubai Marina — near Zero Gravity; Sobha Realty metro, then tram/taxi",
    "name": "Skydive Dubai tandem",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Skydiving_over_Palm_Jumeirah.jpg",
    "practical": {
     "bookAhead": true,
     "fee": "AED 2,499 (tandem over the Palm incl. photos & video)",
@@ -1211,6 +1987,36 @@
     "Arrive at least an hour early for briefing"
    ],
    "summary": "A tandem skydive over Palm Jumeirah from up to 13,000 ft, freefalling at ~193 km/h with views of the Palm, Dubai Marina skyline and Atlantis.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Skydiving_over_Palm_Jumeirah.jpg/1280px-Skydiving_over_Palm_Jumeirah.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Skydiving_over_Palm_Jumeirah.jpg",
+     "credit": "Dubai Tourism",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Skydiving_over_Palm_Jumeirah.jpg",
+     "caption": "Skydiving over Palm Jumeirah"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Omar_Alhegelan_over_skydive_dubai_swoop_pond.jpg/1280px-Omar_Alhegelan_over_skydive_dubai_swoop_pond.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Omar_Alhegelan_over_skydive_dubai_swoop_pond.jpg",
+     "credit": "Abudunia",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Omar_Alhegelan_over_skydive_dubai_swoop_pond.jpg",
+     "caption": "Skydiver landing over the Skydive Dubai swoop pond"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Dubai_Marina_Skydive.jpg/1280px-Dubai_Marina_Skydive.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Dubai_Marina_Skydive.jpg",
+     "credit": "RBekka",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_Marina_Skydive.jpg",
+     "caption": "Skydive Dubai drop zone seen from Dubai Marina"
+    }
+   ],
+   "geo": {
+    "lat": 25.0905,
+    "lng": 55.139
+   },
    "category": "tour",
    "areaId": "dubai-marina"
   },
@@ -1239,6 +2045,36 @@
     "Pair with daytime flamingo spotting at nearby Ras Al Khor"
    ],
    "summary": "Emaar's waterfront district on Dubai Creek, with a 6km promenade, art installations and wide sunset views across the water to the Downtown skyline.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/DUBAI_CREEK_HARBOUR_1.jpg/1280px-DUBAI_CREEK_HARBOUR_1.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/1/1c/DUBAI_CREEK_HARBOUR_1.jpg",
+     "credit": "SHARON VISHAKHAM",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:DUBAI_CREEK_HARBOUR_1.jpg",
+     "caption": "Sunset at Dubai Creek Harbour"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Dubai_creek_harbour_skyline.jpg/1280px-Dubai_creek_harbour_skyline.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Dubai_creek_harbour_skyline.jpg",
+     "credit": "Sajitkk",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_creek_harbour_skyline.jpg",
+     "caption": "Dubai Creek Harbour skyline"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Dubai_Creek_Harbour%2C_Dubai%2C_UAE.jpg/1280px-Dubai_Creek_Harbour%2C_Dubai%2C_UAE.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Dubai_Creek_Harbour%2C_Dubai%2C_UAE.jpg",
+     "credit": "Lxs",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_Creek_Harbour,_Dubai,_UAE.jpg",
+     "caption": "Dubai Creek Harbour sign on the waterfront"
+    }
+   ],
+   "geo": {
+    "lat": 25.202,
+    "lng": 55.344
+   },
    "category": "landmark",
    "areaId": "dubai-downtown"
   },
@@ -1268,6 +2104,28 @@
     "Visit Kids Farm and the giraffe feeding"
    ],
    "summary": "A 119-hectare wildlife park in Al Warqa with 3,000+ animals across six zones: African and Asian villages, Explorer Village, Arabian Desert Safari, Kids Farm and Al Wadi.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Dubai_Safari_Main_Enterence.jpg/1280px-Dubai_Safari_Main_Enterence.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/6/67/Dubai_Safari_Main_Enterence.jpg",
+     "credit": "Engr.IkramAbbas",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_Safari_Main_Enterence.jpg",
+     "caption": "Main entrance of Dubai Safari Park"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Dubai_Safari_Park_-_African_elephants.jpg/1280px-Dubai_Safari_Park_-_African_elephants.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/0/01/Dubai_Safari_Park_-_African_elephants.jpg",
+     "credit": "Alena Belova for Exhibo",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_Safari_Park_-_African_elephants.jpg",
+     "caption": "African elephants at Dubai Safari Park"
+    }
+   ],
+   "geo": {
+    "lat": 25.1775,
+    "lng": 55.4494
+   },
    "category": "wildlife",
    "areaId": "dubai-expo"
   },
@@ -1297,6 +2155,36 @@
     "Watch a feeding session"
    ],
    "summary": "An indoor tropical rainforest biodome at City Walk housing 3,000+ plants and animals across four levels — from canopy birds down to the flooded rainforest floor.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Green_Planet_Tree_%26_Waterfall.jpg/1280px-Green_Planet_Tree_%26_Waterfall.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/97/Green_Planet_Tree_%26_Waterfall.jpg",
+     "credit": "WikiSilky",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Green_Planet_Tree_%26_Waterfall.jpg",
+     "caption": "The giant tree and waterfall inside The Green Planet"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Green_Planet_Dubai.jpg/1280px-Green_Planet_Dubai.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Green_Planet_Dubai.jpg",
+     "credit": "WikiSilky",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Green_Planet_Dubai.jpg",
+     "caption": "The Green Planet bio-dome, City Walk"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Beautiful_Green_Planet_Dubai.jpg/1280px-Beautiful_Green_Planet_Dubai.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Beautiful_Green_Planet_Dubai.jpg",
+     "credit": "Pramilashank",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Beautiful_Green_Planet_Dubai.jpg",
+     "caption": "Tropical bird at The Green Planet"
+    }
+   ],
+   "geo": {
+    "lat": 25.20653,
+    "lng": 55.26063
+   },
    "category": "wildlife",
    "areaId": "dubai-jumeirah"
   },
@@ -1326,6 +2214,36 @@
     "Refuel at the track-side cafés"
    ],
    "summary": "A dedicated desert cycle track through the Al Marmoom reserve near Bab Al Shams — about 86km of routes with a 50km main loop, popular for sunrise rides past dunes, lakes ",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Sunrise_on_Al_Qudra_Cycling_track_-_October_2023.jpg/1280px-Sunrise_on_Al_Qudra_Cycling_track_-_October_2023.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Sunrise_on_Al_Qudra_Cycling_track_-_October_2023.jpg",
+     "credit": "Iamfinehere",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sunrise_on_Al_Qudra_Cycling_track_-_October_2023.jpg",
+     "caption": "Sunrise on the Al Qudra cycling track"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Oryx_on_the_Cycling_track_in_Al_Qudra%2C_Dubai_-_May_2023.jpg/1280px-Oryx_on_the_Cycling_track_in_Al_Qudra%2C_Dubai_-_May_2023.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Oryx_on_the_Cycling_track_in_Al_Qudra%2C_Dubai_-_May_2023.jpg",
+     "credit": "Iamfinehere",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Oryx_on_the_Cycling_track_in_Al_Qudra,_Dubai_-_May_2023.jpg",
+     "caption": "Oryx beside the Al Qudra cycling track"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Al_Qudra_Lakes_Sunset.jpg/1280px-Al_Qudra_Lakes_Sunset.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/43/Al_Qudra_Lakes_Sunset.jpg",
+     "credit": "Carlo Père",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Qudra_Lakes_Sunset.jpg",
+     "caption": "Al Qudra Lakes at sunset, near the track"
+    }
+   ],
+   "geo": {
+    "lat": 24.7655,
+    "lng": 55.242
+   },
    "category": "outdoors",
    "areaId": "dubai-expo"
   },
@@ -1358,6 +2276,36 @@
     "Browse Souq Al Jami for an abaya if needed (Dhs45)"
    ],
    "summary": "One of the world's largest mosques, completed in 2007, with 82 white marble domes and the world's largest hand-knotted carpet.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Sheikh_Zayed_Grand_Mosque_%40_Abu_Dhabi_%2815856602738%29.jpg/1280px-Sheikh_Zayed_Grand_Mosque_%40_Abu_Dhabi_%2815856602738%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Sheikh_Zayed_Grand_Mosque_%40_Abu_Dhabi_%2815856602738%29.jpg",
+     "credit": "Guilhem Vellut from Annecy, France",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sheikh_Zayed_Grand_Mosque_@_Abu_Dhabi_(15856602738).jpg",
+     "caption": "Sheikh Zayed Grand Mosque, Abu Dhabi"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Sheikh_Zayed_Grand_Mosque_%40_Abu_Dhabi_%2816044120925%29.jpg/1280px-Sheikh_Zayed_Grand_Mosque_%40_Abu_Dhabi_%2816044120925%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Sheikh_Zayed_Grand_Mosque_%40_Abu_Dhabi_%2816044120925%29.jpg",
+     "credit": "Guilhem Vellut from Annecy, France",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sheikh_Zayed_Grand_Mosque_@_Abu_Dhabi_(16044120925).jpg",
+     "caption": "Sheikh Zayed Grand Mosque courtyard and domes"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Sheikh_Zayed_Grand_Mosque_approach_09.jpg/1280px-Sheikh_Zayed_Grand_Mosque_approach_09.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Sheikh_Zayed_Grand_Mosque_approach_09.jpg",
+     "credit": "OasisTravelCruise",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sheikh_Zayed_Grand_Mosque_approach_09.jpg",
+     "caption": "Approaching the Sheikh Zayed Grand Mosque"
+    }
+   ],
+   "geo": {
+    "lat": 24.412,
+    "lng": 54.474
+   },
    "status": "open",
    "statusNote": "Open; new visitor entry fee in force since Sept 1, 2026.",
    "tips": [
@@ -1402,6 +2350,36 @@
     "Check the temporary exhibition wing for the current show"
    ],
    "summary": "The largest art museum in the Arabian Peninsula, opened in 2017 and designed by Jean Nouvel with a geometric dome that filters sunlight like palm fronds.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Louvre_Abu_Dhabi_01.jpg/1280px-Louvre_Abu_Dhabi_01.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/2/26/Louvre_Abu_Dhabi_01.jpg",
+     "credit": "Davide Mauro",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Louvre_Abu_Dhabi_01.jpg",
+     "caption": "Louvre Abu Dhabi and its dome on Saadiyat Island"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Louvre_abu_dhabi%2C_interno%2C_cortile_coperto_01.jpg/1280px-Louvre_abu_dhabi%2C_interno%2C_cortile_coperto_01.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/0/09/Louvre_abu_dhabi%2C_interno%2C_cortile_coperto_01.jpg",
+     "credit": "Francesco Bini",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Louvre_abu_dhabi,_interno,_cortile_coperto_01.jpg",
+     "caption": "Under the 'rain of light' dome, Louvre Abu Dhabi"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/LouvreAD_tree.jpg/1280px-LouvreAD_tree.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/aa/LouvreAD_tree.jpg",
+     "credit": "Boubloub",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:LouvreAD_tree.jpg",
+     "caption": "Inside Louvre Abu Dhabi"
+    }
+   ],
+   "geo": {
+    "lat": 24.533,
+    "lng": 54.40001
+   },
    "status": "open",
    "statusNote": "Open Tue-Sun; closed Mondays (none of the plan's Louvre days are Mondays).",
    "tips": [
@@ -1446,6 +2424,28 @@
     "Stay for the Palace in Motion evening light show"
    ],
    "summary": "The UAE's presidential palace, opened to the public in 2019 while still used for state receptions and cabinet meetings.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Qasr_Al_Watan_in_March_2022_10.jpg/1280px-Qasr_Al_Watan_in_March_2022_10.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Qasr_Al_Watan_in_March_2022_10.jpg",
+     "credit": "Renek78",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Qasr_Al_Watan_in_March_2022_10.jpg",
+     "caption": "Qasr Al Watan presidential palace"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Qasr_Al_Watan_in_March_2022_09.jpg/1280px-Qasr_Al_Watan_in_March_2022_09.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Qasr_Al_Watan_in_March_2022_09.jpg",
+     "credit": "Renek78",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Qasr_Al_Watan_in_March_2022_09.jpg",
+     "caption": "Qasr Al Watan facade and gardens"
+    }
+   ],
+   "geo": {
+    "lat": 24.46225,
+    "lng": 54.30551
+   },
    "category": "landmark",
    "areaId": "abu-dhabi"
   },
@@ -1476,6 +2476,36 @@
     "Browse the hotel's boutique shops"
    ],
    "summary": "A landmark luxury hotel (Mandarin Oriental) on the Corniche's west end, known for its gold-accented domes and grand atrium.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Emirates_Palace_%40_Abu_Dhabi_%2816042091981%29.jpg/1280px-Emirates_Palace_%40_Abu_Dhabi_%2816042091981%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Emirates_Palace_%40_Abu_Dhabi_%2816042091981%29.jpg",
+     "credit": "Guilhem Vellut from Annecy, France",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Emirates_Palace_@_Abu_Dhabi_(16042091981).jpg",
+     "caption": "Emirates Palace, Abu Dhabi"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Emirates_Palace_%40_Abu_Dhabi_%2815858002319%29.jpg/1280px-Emirates_Palace_%40_Abu_Dhabi_%2815858002319%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/6/62/Emirates_Palace_%40_Abu_Dhabi_%2815858002319%29.jpg",
+     "credit": "Guilhem Vellut from Annecy, France",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Emirates_Palace_@_Abu_Dhabi_(15858002319).jpg",
+     "caption": "Emirates Palace grounds"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Abu_Dhabi_-_Emirates_Palace_-_panoramio.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Abu_Dhabi_-_Emirates_Palace_-_panoramio.jpg",
+     "credit": "Валерий Дед",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Abu_Dhabi_-_Emirates_Palace_-_panoramio.jpg",
+     "caption": "Emirates Palace from the approach"
+    }
+   ],
+   "geo": {
+    "lat": 24.4619,
+    "lng": 54.3167
+   },
    "category": "landmark",
    "areaId": "abu-dhabi"
   },
@@ -1487,7 +2517,6 @@
    "link": null,
    "location": "Along the city's northwest coast, from Emirates Palace to Mina Zayed; easy entry points at Marina Mall and the Corniche Beach gates.",
    "name": "Corniche stroll",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/d/d3/The_Corniche_as_seen_from_the_Marina_Mall%2C_Abu_Dhabi%2C_UAE.JPG",
    "practical": {
     "bookAhead": false,
     "fee": "Free promenade",
@@ -1510,6 +2539,36 @@
     "Stop for karak tea at a Corniche cafe"
    ],
    "summary": "An 8 km waterfront promenade along Abu Dhabi's west coast with dedicated walking and cycling paths, landscaped gardens, and Blue Flag beach sections.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/The_Corniche_as_seen_from_the_Marina_Mall%2C_Abu_Dhabi%2C_UAE.JPG/1280px-The_Corniche_as_seen_from_the_Marina_Mall%2C_Abu_Dhabi%2C_UAE.JPG",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/d/d3/The_Corniche_as_seen_from_the_Marina_Mall%2C_Abu_Dhabi%2C_UAE.JPG",
+     "credit": "Aravind Sivaraj",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Corniche_as_seen_from_the_Marina_Mall,_Abu_Dhabi,_UAE.JPG",
+     "caption": "The Abu Dhabi Corniche seen from Marina Mall"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Abu_Dhabi_Corniche_38.jpg/1280px-Abu_Dhabi_Corniche_38.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Abu_Dhabi_Corniche_38.jpg",
+     "credit": "Halamoudi",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Abu_Dhabi_Corniche_38.jpg",
+     "caption": "Abu Dhabi Corniche"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Abu_Dhabi_Corniche_15.jpg/1280px-Abu_Dhabi_Corniche_15.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/0/02/Abu_Dhabi_Corniche_15.jpg",
+     "credit": "Halamoudi",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Abu_Dhabi_Corniche_15.jpg",
+     "caption": "Along the Abu Dhabi Corniche"
+    }
+   ],
+   "geo": {
+    "lat": 24.47324,
+    "lng": 54.34087
+   },
    "status": "open",
    "statusNote": "Public space; nothing found affecting Dec 17-18.",
    "tips": [
@@ -1529,7 +2588,6 @@
    "link": "https://www.ferrariworldabudhabi.com/",
    "location": "Yas Island, next to Yas Mall and Yas Marina Circuit, ~30–40 minutes from downtown Abu Dhabi by car or taxi.",
    "name": "Ferrari World",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/a/af/Formula_Rossa_Roller_Coaster_%281%29.JPG",
    "practical": {
     "bookAhead": true,
     "fee": "~AED 295–345 per adult online",
@@ -1550,6 +2608,36 @@
     "Shop the Ferrari store for official merchandise"
    ],
    "summary": "The world's first Ferrari-branded theme park, on Yas Island under an iconic red roof.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Formula_Rossa_Roller_Coaster_%281%29.JPG/1280px-Formula_Rossa_Roller_Coaster_%281%29.JPG",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/af/Formula_Rossa_Roller_Coaster_%281%29.JPG",
+     "credit": "Stdragon04",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Formula_Rossa_Roller_Coaster_(1).JPG",
+     "caption": "Formula Rossa roller coaster, Ferrari World"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Ferrari_world-abu_dhabi-2011.JPG/1280px-Ferrari_world-abu_dhabi-2011.JPG",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Ferrari_world-abu_dhabi-2011.JPG",
+     "credit": "Alberto-g-rovi",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ferrari_world-abu_dhabi-2011.JPG",
+     "caption": "Ferrari World Abu Dhabi"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ferrari_world-abu_dhabi-2011_%2819%29.JPG/1280px-Ferrari_world-abu_dhabi-2011_%2819%29.JPG",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/7/79/Ferrari_world-abu_dhabi-2011_%2819%29.JPG",
+     "credit": "Alberto-g-rovi",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ferrari_world-abu_dhabi-2011_(19).JPG",
+     "caption": "Ferrari World Abu Dhabi, Yas Island"
+    }
+   ],
+   "geo": {
+    "lat": 24.4838,
+    "lng": 54.607
+   },
    "category": "themepark",
    "areaId": "abu-dhabi"
   },
@@ -1581,6 +2669,20 @@
     "Try the family rides like Tom and Jerry's Swiss Cheese Spin"
    ],
    "summary": "The world's second-largest indoor theme park, on Yas Island, with 29 rides across six themed lands including Gotham City, Metropolis, and Cartoon Junction.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Warner_Bros._World_Abu_Dhabi_03.jpg/1280px-Warner_Bros._World_Abu_Dhabi_03.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Warner_Bros._World_Abu_Dhabi_03.jpg",
+     "credit": "Dasomm",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Warner_Bros._World_Abu_Dhabi_03.jpg",
+     "caption": "Warner Bros. World Abu Dhabi"
+    }
+   ],
+   "geo": {
+    "lat": 24.49089,
+    "lng": 54.59936
+   },
    "category": "themepark",
    "areaId": "abu-dhabi"
   },
@@ -1612,6 +2714,28 @@
     "Let kids loose in the Tot's Playground zones"
    ],
    "summary": "An Emirati pearl-diving-themed waterpark on Yas Island with 45 rides, slides, and attractions.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Yas_Waterworld_Abu_Dhabi_3.jpg/1280px-Yas_Waterworld_Abu_Dhabi_3.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/1/15/Yas_Waterworld_Abu_Dhabi_3.jpg",
+     "credit": "LittleOneM",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Yas_Waterworld_Abu_Dhabi_3.jpg",
+     "caption": "Yas Waterworld Abu Dhabi"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Yas_Waterworld_Abu_Dhabi_2.jpg/1280px-Yas_Waterworld_Abu_Dhabi_2.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/7/78/Yas_Waterworld_Abu_Dhabi_2.jpg",
+     "credit": "LittleOneM",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Yas_Waterworld_Abu_Dhabi_2.jpg",
+     "caption": "Yas Waterworld Abu Dhabi"
+    }
+   ],
+   "geo": {
+    "lat": 24.48806,
+    "lng": 54.59972
+   },
    "category": "themepark",
    "areaId": "abu-dhabi"
   },
@@ -1643,6 +2767,36 @@
     "Look for turtle nesting markers along the dunes (seasonal)"
    ],
    "summary": "A 9 km stretch of natural white-sand beach on Saadiyat Island, now operated as the Kai Beach club with loungers, dining, and water sports.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Saadiyat_Beach.jpg/1280px-Saadiyat_Beach.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Saadiyat_Beach.jpg",
+     "credit": "Adman Payne",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Saadiyat_Beach.jpg",
+     "caption": "Evening at Saadiyat public beach"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Al_Saadyat_Marine_National_Park_Beach_Area_from_Above.jpg/1280px-Al_Saadyat_Marine_National_Park_Beach_Area_from_Above.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/40/Al_Saadyat_Marine_National_Park_Beach_Area_from_Above.jpg",
+     "credit": "Florian Kriechbaumer",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Saadyat_Marine_National_Park_Beach_Area_from_Above.jpg",
+     "caption": "Saadiyat beach and marine reserve from above"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Tranquility_at_Jumeirah_Saadiyat_Island.jpg/1280px-Tranquility_at_Jumeirah_Saadiyat_Island.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Tranquility_at_Jumeirah_Saadiyat_Island.jpg",
+     "credit": "Tms2007",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Tranquility_at_Jumeirah_Saadiyat_Island.jpg",
+     "caption": "Saadiyat Island beach"
+    }
+   ],
+   "geo": {
+    "lat": 24.548,
+    "lng": 54.4348
+   },
    "category": "outdoors",
    "areaId": "abu-dhabi"
   },
@@ -1674,6 +2828,36 @@
     "Combine with breakfast at the Eastern Mangroves promenade"
    ],
    "summary": "A guided ~2-hour kayak trip through the Eastern Mangrove National Park's tidal channels, a protected wetland minutes from downtown.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Kayaksnearwater.jpg/1280px-Kayaksnearwater.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Kayaksnearwater.jpg",
+     "credit": "Devang666",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Kayaksnearwater.jpg",
+     "caption": "Kayaks in the Eastern Mangroves, Abu Dhabi"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Eastern_Mangroves%2C_Abu_Dhabi.jpg/1280px-Eastern_Mangroves%2C_Abu_Dhabi.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/2/22/Eastern_Mangroves%2C_Abu_Dhabi.jpg",
+     "credit": "Slywire",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Eastern_Mangroves,_Abu_Dhabi.jpg",
+     "caption": "Docks at the Eastern Mangroves"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Mangrove_National_Park%2C_Abu_Dhabi_city%2C_UAE.jpg/1280px-Mangrove_National_Park%2C_Abu_Dhabi_city%2C_UAE.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Mangrove_National_Park%2C_Abu_Dhabi_city%2C_UAE.jpg",
+     "credit": "Tashmetova808",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mangrove_National_Park,_Abu_Dhabi_city,_UAE.jpg",
+     "caption": "Mangrove National Park, Abu Dhabi"
+    }
+   ],
+   "geo": {
+    "lat": 24.4469,
+    "lng": 54.438
+   },
    "category": "tour",
    "areaId": "abu-dhabi"
   },
@@ -1704,6 +2888,20 @@
     "Lunch at the hospital's cafe after the tour"
    ],
    "summary": "The world's largest falcon hospital, treating over 11,000 birds a year, offers guided tours of its wards, museum, and free-flight aviary.",
+   "photos": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/ADFH-Front2.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/3/38/ADFH-Front2.jpg",
+     "credit": "Kishore Kumar",
+     "license": "Attribution",
+     "source": "https://commons.wikimedia.org/wiki/File:ADFH-Front2.jpg",
+     "caption": "Abu Dhabi Falcon Hospital entrance"
+    }
+   ],
+   "geo": {
+    "lat": 24.4075,
+    "lng": 54.69861
+   },
    "category": "tour",
    "areaId": "abu-dhabi"
   },
@@ -1734,6 +2932,36 @@
     "Photograph the village against the Corniche skyline"
    ],
    "summary": "A reconstructed traditional oasis village on the Corniche Breakwater with barasti huts, a souk, and artisan workshops.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Abu_Dhabi_Heritage_Village_5.jpg/1280px-Abu_Dhabi_Heritage_Village_5.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/99/Abu_Dhabi_Heritage_Village_5.jpg",
+     "credit": "EditQ",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Abu_Dhabi_Heritage_Village_5.jpg",
+     "caption": "Abu Dhabi Heritage Village"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Emirates_Heritage_Village.jpg/1280px-Emirates_Heritage_Village.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Emirates_Heritage_Village.jpg",
+     "credit": "xiquinhosilva",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Emirates_Heritage_Village.jpg",
+     "caption": "Reconstructed traditional village on the breakwater"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Abu_Dhabi_Seen_from_Heritage_Village_2.jpg/1280px-Abu_Dhabi_Seen_from_Heritage_Village_2.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Abu_Dhabi_Seen_from_Heritage_Village_2.jpg",
+     "credit": "EditQ",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Abu_Dhabi_Seen_from_Heritage_Village_2.jpg",
+     "caption": "The Abu Dhabi skyline seen from the Heritage Village"
+    }
+   ],
+   "geo": {
+    "lat": 24.4772,
+    "lng": 54.3316
+   },
    "category": "heritage",
    "areaId": "abu-dhabi"
   },
@@ -1765,6 +2993,28 @@
     "Watch the port-side bustle of delivery trucks and traders"
    ],
    "summary": "A bustling covered market at Zayed Port selling dozens of date varieties — khalas, medjool, sukkari — alongside nuts, honey, and spices.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Date_shop_at_Abu_Dhabi_Vegetable_Market.JPG/1280px-Date_shop_at_Abu_Dhabi_Vegetable_Market.JPG",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Date_shop_at_Abu_Dhabi_Vegetable_Market.JPG",
+     "credit": "Jpbowen",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Date_shop_at_Abu_Dhabi_Vegetable_Market.JPG",
+     "caption": "Date shop at the Mina Zayed market, Abu Dhabi"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Zayed_Port_Bazaar_in_Abu_Dhabi.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/89/Zayed_Port_Bazaar_in_Abu_Dhabi.jpg",
+     "credit": "K4urram",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Zayed_Port_Bazaar_in_Abu_Dhabi.jpg",
+     "caption": "Zayed Port (Mina Zayed) bazaar"
+    }
+   ],
+   "geo": {
+    "lat": 24.5161,
+    "lng": 54.3799
+   },
    "category": "market",
    "areaId": "abu-dhabi"
   },
@@ -1796,6 +3046,36 @@
     "Ask the guide about Grand Prix week logistics"
    ],
    "summary": "A 2-hour guided venue tour of the Formula 1 circuit that hosts the Abu Dhabi Grand Prix, visiting the pit lane, podium, media centre, and team garages.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/North_Grandstand_at_the_Yas_Marina_circuit_in_Abu_Dhabi.jpg/1280px-North_Grandstand_at_the_Yas_Marina_circuit_in_Abu_Dhabi.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/f/f6/North_Grandstand_at_the_Yas_Marina_circuit_in_Abu_Dhabi.jpg",
+     "credit": "TravelPhotosNL",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:North_Grandstand_at_the_Yas_Marina_circuit_in_Abu_Dhabi.jpg",
+     "caption": "North Grandstand, Yas Marina Circuit"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Yas_Marina_Circuit_005.JPG/1280px-Yas_Marina_Circuit_005.JPG",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Yas_Marina_Circuit_005.JPG",
+     "credit": "Nepenthes",
+     "license": "CC BY-SA 2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:Yas_Marina_Circuit_005.JPG",
+     "caption": "On the Yas Marina Circuit track"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/YasMarina1.jpeg/1280px-YasMarina1.jpeg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/2/2d/YasMarina1.jpeg",
+     "credit": "Pi3.124",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:YasMarina1.jpeg",
+     "caption": "Yas Marina Circuit"
+    }
+   ],
+   "geo": {
+    "lat": 24.46722,
+    "lng": 54.60306
+   },
    "category": "tour",
    "areaId": "abu-dhabi"
   },
@@ -1826,6 +3106,28 @@
     "Eat at the central square cafes"
    ],
    "summary": "A planned sustainable city near the airport built around solar power, shaded streets, and driverless electric pods.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Masdar_City_in_March_2022_01.jpg/1280px-Masdar_City_in_March_2022_01.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/96/Masdar_City_in_March_2022_01.jpg",
+     "credit": "Renek78",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Masdar_City_in_March_2022_01.jpg",
+     "caption": "Masdar City"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Masdar_City_in_March_2022_02.jpg/1280px-Masdar_City_in_March_2022_02.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/3/35/Masdar_City_in_March_2022_02.jpg",
+     "credit": "Renek78",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Masdar_City_in_March_2022_02.jpg",
+     "caption": "Streets of Masdar City"
+    }
+   ],
+   "geo": {
+    "lat": 24.42917,
+    "lng": 54.61833
+   },
    "category": "landmark",
    "areaId": "abu-dhabi"
   },
@@ -1861,6 +3163,36 @@
     "Eat the BBQ buffet dinner under the stars"
    ],
    "summary": "The classic Abu Dhabi desert evening: hotel pickup in a 4x4, dune bashing, then a Bedouin-style camp with camel rides, sandboarding, and sunset over the dunes.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Sunset_-_Safari_at_Abu_Dhabi_Desert_%2815229453845%29.jpg/1280px-Sunset_-_Safari_at_Abu_Dhabi_Desert_%2815229453845%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Sunset_-_Safari_at_Abu_Dhabi_Desert_%2815229453845%29.jpg",
+     "credit": "Cesar I. Martins from Jundiai, Brazil",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sunset_-_Safari_at_Abu_Dhabi_Desert_(15229453845).jpg",
+     "caption": "Sunset on a desert safari outside Abu Dhabi"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Safari_at_Abu_Dhabi_Desert_%2815229095092%29.jpg/1280px-Safari_at_Abu_Dhabi_Desert_%2815229095092%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/99/Safari_at_Abu_Dhabi_Desert_%2815229095092%29.jpg",
+     "credit": "Cesar I. Martins from Jundiai, Brazil",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Safari_at_Abu_Dhabi_Desert_(15229095092).jpg",
+     "caption": "Dunes on an Abu Dhabi desert safari"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Dune_bashing%2C_Dubai%2C_2007_%2801%29.JPG/1280px-Dune_bashing%2C_Dubai%2C_2007_%2801%29.JPG",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/57/Dune_bashing%2C_Dubai%2C_2007_%2801%29.JPG",
+     "credit": "Bahnfrend",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dune_bashing,_Dubai,_2007_(01).JPG",
+     "caption": "Dune bashing in 4x4s (Dubai desert)"
+    }
+   ],
+   "geo": {
+    "lat": 24.2283,
+    "lng": 54.9619
+   },
    "status": "open",
    "statusNote": "Operating. Plan conflict: Tue Dec 22 pickup at 2:30-3:30pm excludes her working dad - move to a weekend.",
    "tips": [
@@ -1902,6 +3234,28 @@
     "Get the flight certificate from the pilot"
    ],
    "summary": "A ~1-hour sunrise balloon flight over the desert dunes, with hotel pickup around 4–5am and a post-flight breakfast.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Ballon_ride_in_the_desert_%285768018977%29.jpg/1280px-Ballon_ride_in_the_desert_%285768018977%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/1/13/Ballon_ride_in_the_desert_%285768018977%29.jpg",
+     "credit": "krebsmaus07",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ballon_ride_in_the_desert_(5768018977).jpg",
+     "caption": "Hot-air balloon ride over the UAE desert"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Ballon_ride_in_the_desert_%285768023311%29.jpg/1280px-Ballon_ride_in_the_desert_%285768023311%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Ballon_ride_in_the_desert_%285768023311%29.jpg",
+     "credit": "krebsmaus07",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ballon_ride_in_the_desert_(5768023311).jpg",
+     "caption": "Balloon over the UAE desert dunes"
+    }
+   ],
+   "geo": {
+    "lat": 24.2283,
+    "lng": 54.9619
+   },
    "category": "tour",
    "areaId": "desert"
   },
@@ -1931,6 +3285,28 @@
     "Cool off with refreshments back at the camp"
    ],
    "summary": "Self-drive dune buggies and quad bikes across the Abu Dhabi dunes, usually in 60-minute sessions with a guide leading the convoy.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Dune_buggy_dubai.jpg/1280px-Dune_buggy_dubai.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Dune_buggy_dubai.jpg",
+     "credit": "Varunexplorer",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dune_buggy_dubai.jpg",
+     "caption": "Dune buggy in the desert (Dubai)"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Dubai_in_January_2025_03.jpg/1280px-Dubai_in_January_2025_03.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Dubai_in_January_2025_03.jpg",
+     "credit": "Renek78",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_in_January_2025_03.jpg",
+     "caption": "Quad bikes for rent in the desert (Dubai)"
+    }
+   ],
+   "geo": {
+    "lat": 24.2283,
+    "lng": 54.9619
+   },
    "category": "tour",
    "areaId": "desert"
   },
@@ -1962,6 +3338,36 @@
     "Pair it with breakfast or dinner at the camp"
    ],
    "summary": "A slow, guided camel caravan ride through the dunes, usually 30–60 minutes, often bundled with desert camp experiences.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/People_riding_camels_on_Dubai_Dunes.jpg/1280px-People_riding_camels_on_Dubai_Dunes.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/ae/People_riding_camels_on_Dubai_Dunes.jpg",
+     "credit": "iMahesh",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:People_riding_camels_on_Dubai_Dunes.jpg",
+     "caption": "Camel ride across the dunes (Dubai desert)"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Camel_in_Desert_UAE.jpg/1280px-Camel_in_Desert_UAE.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/92/Camel_in_Desert_UAE.jpg",
+     "credit": "Jamalikhalique",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Camel_in_Desert_UAE.jpg",
+     "caption": "Camel on a UAE desert safari"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Dubai_Camel_Riding.jpg/1280px-Dubai_Camel_Riding.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Dubai_Camel_Riding.jpg",
+     "credit": "Clémence Jacqueri",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_Camel_Riding.jpg",
+     "caption": "Camel riding in the desert near Dubai"
+    }
+   ],
+   "geo": {
+    "lat": 24.2283,
+    "lng": 54.9619
+   },
    "category": "tour",
    "areaId": "desert"
   },
@@ -1991,6 +3397,20 @@
     "Photograph the birds perched against the dunes"
    ],
    "summary": "A hands-on falconry session with trained birds — handling, flying, and learning hunting techniques from a falconer.",
+   "photos": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Falcon_Dubai.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/1/19/Falcon_Dubai.jpg",
+     "credit": "May86",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Falcon_Dubai.jpg",
+     "caption": "Falcon in the desert near Dubai"
+    }
+   ],
+   "geo": {
+    "lat": 24.2283,
+    "lng": 54.9619
+   },
    "category": "tour",
    "areaId": "desert"
   },
@@ -2022,6 +3442,28 @@
     "Eat breakfast at camp before the morning transfer"
    ],
    "summary": "The evening safari extended into a night under the stars: dinner and shows, then sleeping in a Bedouin-style tent or open-air setup with bedding provided.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Desert_Safari_Camp%2C_Dubai_%2816613688372%29.jpg/1280px-Desert_Safari_Camp%2C_Dubai_%2816613688372%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Desert_Safari_Camp%2C_Dubai_%2816613688372%29.jpg",
+     "credit": "traveljunction",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Desert_Safari_Camp,_Dubai_(16613688372).jpg",
+     "caption": "A desert safari camp (Dubai desert)"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Dubai_-_desert_Camp_-_%D9%85%D8%AE%D9%8A%D9%85_%D8%A7%D9%84%D8%B5%D8%AD%D8%B1%D8%A7%D8%A1_-_panoramio.jpg/1280px-Dubai_-_desert_Camp_-_%D9%85%D8%AE%D9%8A%D9%85_%D8%A7%D9%84%D8%B5%D8%AD%D8%B1%D8%A7%D8%A1_-_panoramio.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Dubai_-_desert_Camp_-_%D9%85%D8%AE%D9%8A%D9%85_%D8%A7%D9%84%D8%B5%D8%AD%D8%B1%D8%A7%D8%A1_-_panoramio.jpg",
+     "credit": "Edgar El",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_-_desert_Camp_-_%D9%85%D8%AE%D9%8A%D9%85_%D8%A7%D9%84%D8%B5%D8%AD%D8%B1%D8%A7%D8%A1_-_panoramio.jpg",
+     "caption": "Bedouin-style desert camp (Dubai desert)"
+    }
+   ],
+   "geo": {
+    "lat": 24.2283,
+    "lng": 54.9619
+   },
    "category": "tour",
    "areaId": "desert"
   },
@@ -2052,6 +3494,36 @@
     "Photograph the road's switchbacks from above"
    ],
    "summary": "A drive up the UAE's second-highest peak (1,249 m) on an 11.7 km mountain road with 21 hairpin turns, ending at a summit parking area with panoramic views.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Jebel_Hafeet_Al_Ain_2.jpg/1280px-Jebel_Hafeet_Al_Ain_2.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/6/69/Jebel_Hafeet_Al_Ain_2.jpg",
+     "credit": "Colleen Jean",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Jebel_Hafeet_Al_Ain_2.jpg",
+     "caption": "The Jebel Hafeet mountain road winding up"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Jebel_hafeet_wide_shot.jpg/1280px-Jebel_hafeet_wide_shot.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Jebel_hafeet_wide_shot.jpg",
+     "credit": "Zainmaniyar",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Jebel_hafeet_wide_shot.jpg",
+     "caption": "Jebel Hafeet, Al Ain"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Jebel_Hafeet_Mountain_Road_Parking_2_Overlook.jpg/1280px-Jebel_Hafeet_Mountain_Road_Parking_2_Overlook.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/91/Jebel_Hafeet_Mountain_Road_Parking_2_Overlook.jpg",
+     "credit": "Slywire",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Jebel_Hafeet_Mountain_Road_Parking_2_Overlook.jpg",
+     "caption": "Panorama from a Jebel Hafeet road overlook"
+    }
+   ],
+   "geo": {
+    "lat": 24.05861,
+    "lng": 55.7775
+   },
    "category": "outdoors",
    "areaId": "al-ain"
   },
@@ -2063,7 +3535,6 @@
    "link": "https://visitalain.ae/en/experiences/nature/al-ain-oasis",
    "location": "Central Al Ain, off Al Tuhaf St; entrances along the oasis edge, ~1.5 hours from Abu Dhabi city.",
    "name": "Al Ain Oasis",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Al_Ain_Oasis.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "Free",
@@ -2084,6 +3555,36 @@
     "Photograph the mud-brick walls and palm canopy"
    ],
    "summary": "A 1,200-hectare UNESCO World Heritage oasis with around 147,000 date palms, watered by an ancient falaj irrigation system still in use.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Al_Ain_Oasis.jpg/1280px-Al_Ain_Oasis.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Al_Ain_Oasis.jpg",
+     "credit": "weirdweasel",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Ain_Oasis.jpg",
+     "caption": "Palm groves of Al Ain Oasis"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Al-Ain_Oasis_%285%29.jpg/1280px-Al-Ain_Oasis_%285%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/d/db/Al-Ain_Oasis_%285%29.jpg",
+     "credit": "Radosław Botev",
+     "license": "CC BY 3.0 pl",
+     "source": "https://commons.wikimedia.org/wiki/File:Al-Ain_Oasis_(5).jpg",
+     "caption": "Shaded lanes in Al Ain Oasis"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Ripe_Dates_in_the_Al_Ain_Oasis.jpg/1280px-Ripe_Dates_in_the_Al_Ain_Oasis.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Ripe_Dates_in_the_Al_Ain_Oasis.jpg",
+     "credit": "Slywire",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Ripe_Dates_in_the_Al_Ain_Oasis.jpg",
+     "caption": "Ripe dates in Al Ain Oasis"
+    }
+   ],
+   "geo": {
+    "lat": 24.217,
+    "lng": 55.762
+   },
    "category": "heritage",
    "areaId": "al-ain"
   },
@@ -2113,6 +3614,36 @@
     "Buy feed or small souvenirs from the market shops"
    ],
    "summary": "One of the last traditional camel souqs in the UAE, where traders from across the region buy and sell camels, goats, and sheep.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Al-Ain_Camel_Market_%284%29.jpg/1280px-Al-Ain_Camel_Market_%284%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Al-Ain_Camel_Market_%284%29.jpg",
+     "credit": "Radosław Botev",
+     "license": "CC BY 3.0 pl",
+     "source": "https://commons.wikimedia.org/wiki/File:Al-Ain_Camel_Market_(4).jpg",
+     "caption": "Al Ain Camel Market"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Al-Ain_Camel_Market_%2810%29.jpg/1280px-Al-Ain_Camel_Market_%2810%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Al-Ain_Camel_Market_%2810%29.jpg",
+     "credit": "Radosław Botev",
+     "license": "CC BY 3.0 pl",
+     "source": "https://commons.wikimedia.org/wiki/File:Al-Ain_Camel_Market_(10).jpg",
+     "caption": "Camels at the Al Ain Camel Market"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Al-Ain_Camel_Market_%286%29.jpg/1280px-Al-Ain_Camel_Market_%286%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Al-Ain_Camel_Market_%286%29.jpg",
+     "credit": "Radosław Botev",
+     "license": "CC BY 3.0 pl",
+     "source": "https://commons.wikimedia.org/wiki/File:Al-Ain_Camel_Market_(6).jpg",
+     "caption": "Al Ain Camel Market pens"
+    }
+   ],
+   "geo": {
+    "lat": 24.1614,
+    "lng": 55.8142
+   },
    "category": "market",
    "areaId": "al-ain"
   },
@@ -2143,6 +3674,36 @@
     "Combine with the nearby Al Ain Oasis in one morning"
    ],
    "summary": "A 19th-century fort built 1891–1898 by Sheikh Zayed bin Khalifa Al Nahyan, with a distinctive round watchtower and crenellated walls.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Al_Jahili_Fort_in_full_sun.jpg/1280px-Al_Jahili_Fort_in_full_sun.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Al_Jahili_Fort_in_full_sun.jpg",
+     "credit": "Okhtyartist",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Jahili_Fort_in_full_sun.jpg",
+     "caption": "Al Jahili Fort, Al Ain"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Al_Jahili_Fort_20180228_123016_HDR.jpg/1280px-Al_Jahili_Fort_20180228_123016_HDR.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Al_Jahili_Fort_20180228_123016_HDR.jpg",
+     "credit": "Kaulike2b",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Jahili_Fort_20180228_123016_HDR.jpg",
+     "caption": "Al Jahili Fort exterior"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Al_Jahili_Fort_-_Al_Ain.jpg/1280px-Al_Jahili_Fort_-_Al_Ain.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/6/64/Al_Jahili_Fort_-_Al_Ain.jpg",
+     "credit": "Sarkar.abhik",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Jahili_Fort_-_Al_Ain.jpg",
+     "caption": "The round tower of Al Jahili Fort"
+    }
+   ],
+   "geo": {
+    "lat": 24.21611,
+    "lng": 55.7525
+   },
    "category": "heritage",
    "areaId": "al-ain"
   },
@@ -2154,7 +3715,6 @@
    "link": "https://www.heartofsharjah.ae/",
    "location": "Corniche Street, Al Mareija, Sharjah — the old town by Khalid Lagoon, roughly 30–40 minutes by car from Dubai.",
    "name": "Heart of Sharjah",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/9/98/Heart_of_sharjah_.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "Free to wander; Sharjah museums ~AED 5-10 (Islamic Civilization AED 10 adult / AED 5 child)",
@@ -2177,6 +3737,36 @@
     "Shop for handicrafts and souvenirs in the old souq stalls"
    ],
    "summary": "The Heart of Sharjah is the largest heritage-restoration project in the Gulf, reviving the old town's souqs, merchant houses and lanes in traditional style.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Heart_of_sharjah_.jpg/1280px-Heart_of_sharjah_.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/98/Heart_of_sharjah_.jpg",
+     "credit": "Wael Mohammed Al-Masri",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Heart_of_sharjah_.jpg",
+     "caption": "Heart of Sharjah heritage buildings"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Courtyard_at_Heart_of_Sharjah_%28Fen_Cafe%29.jpg/1280px-Courtyard_at_Heart_of_Sharjah_%28Fen_Cafe%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/6/68/Courtyard_at_Heart_of_Sharjah_%28Fen_Cafe%29.jpg",
+     "credit": "Alexandermcnabb",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Courtyard_at_Heart_of_Sharjah_(Fen_Cafe).jpg",
+     "caption": "Courtyard of a restored coral-stone house, Heart of Sharjah"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Sharjah_Heritage_Area%2C_UAE_%284324549568%29.jpg/1280px-Sharjah_Heritage_Area%2C_UAE_%284324549568%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/2/26/Sharjah_Heritage_Area%2C_UAE_%284324549568%29.jpg",
+     "credit": "yeowatzup",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sharjah_Heritage_Area,_UAE_(4324549568).jpg",
+     "caption": "Sharjah Heritage Area"
+    }
+   ],
+   "geo": {
+    "lat": 25.357,
+    "lng": 55.388
+   },
    "status": "open",
    "statusNote": "Open; avoid Friday mornings (museums open 4pm Fri).",
    "tips": [
@@ -2200,7 +3790,6 @@
    "link": null,
    "location": "Arts Area, Al Shuwaihean, Sharjah — opposite the Emirates Fine Arts Society, within the Heart of Sharjah district; about 30 minutes from Dubai.",
    "name": "Sharjah Art Museum",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/2/21/Sharjah_Art_Museum.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "Free",
@@ -2219,6 +3808,28 @@
     "Browse the art library and gift shop"
    ],
    "summary": "The largest art museum in the Gulf, set in the Heart of Sharjah's Arts Area, with a permanent collection of modern and contemporary Arab art plus Orientalist works of the",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Sharjah_Art_Museum.jpg/1280px-Sharjah_Art_Museum.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/2/21/Sharjah_Art_Museum.jpg",
+     "credit": "Fatima1996",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sharjah_Art_Museum.jpg",
+     "caption": "Sharjah Art Museum"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Barjeel_Art_Foundation_-_Sharjah_Art_Museum.jpg/1280px-Barjeel_Art_Foundation_-_Sharjah_Art_Museum.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/90/Barjeel_Art_Foundation_-_Sharjah_Art_Museum.jpg",
+     "credit": "A.karim.kh",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Barjeel_Art_Foundation_-_Sharjah_Art_Museum.jpg",
+     "caption": "Barjeel Art Foundation exhibition at Sharjah Art Museum"
+    }
+   ],
+   "geo": {
+    "lat": 25.36143,
+    "lng": 55.38702
+   },
    "category": "museum",
    "areaId": "sharjah"
   },
@@ -2230,7 +3841,6 @@
    "link": null,
    "location": "King Faisal Street, Al Buhairah Corniche, Sharjah, next to Khaled Lagoon and the 'Smile You Are in Sharjah' roundabout.",
    "name": "Central Souq (Blue Souq)",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Sharjah_Central_Souq.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "Free entry",
@@ -2250,6 +3860,36 @@
     "Photograph the blue-tiled facade in the evening"
    ],
    "summary": "Known as the Blue Souq for its patterned blue tile exterior (depicted on the UAE Dhs5 note), this 1978 landmark is Sharjah's most famous market.",
+   "photos": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Sharjah_Central_Souq.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Sharjah_Central_Souq.jpg",
+     "credit": "Kjrajesh (uploader)",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sharjah_Central_Souq.jpg",
+     "caption": "Central Souq (Blue Souq), Sharjah"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/The_Souk_al-Markazi_%28Central_Market%29.jpg/1280px-The_Souk_al-Markazi_%28Central_Market%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/ba/The_Souk_al-Markazi_%28Central_Market%29.jpg",
+     "credit": "Aleena Varghese",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Souk_al-Markazi_(Central_Market).jpg",
+     "caption": "The Souk al-Markazi (Central/Blue Souq)"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Blue_Souk%2C_Sharjah%2C_UAE_%284323843389%29.jpg/1280px-Blue_Souk%2C_Sharjah%2C_UAE_%284323843389%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Blue_Souk%2C_Sharjah%2C_UAE_%284323843389%29.jpg",
+     "credit": "yeowatzup",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Blue_Souk,_Sharjah,_UAE_(4323843389).jpg",
+     "caption": "Blue Souk, Sharjah"
+    }
+   ],
+   "geo": {
+    "lat": 25.3467,
+    "lng": 55.3889
+   },
    "category": "market",
    "areaId": "sharjah"
   },
@@ -2261,7 +3901,6 @@
    "link": null,
    "location": "Khalid Lagoon, Buhairah Corniche, Sharjah — pedestrian bridge behind Al Noor Mosque.",
    "name": "Al Noor Island & Butterfly House",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/3/39/SHARJAH_NOOR_ISLAND_2.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "From AED 50 adult / AED 30 child (3–12) with guided butterfly session",
@@ -2282,6 +3921,36 @@
     "Let kids explore the nature play areas"
    ],
    "summary": "A landscaped island park on Khalid Lagoon combining botanical gardens, art installations (including the OVO structure), a literature pavilion and a children's play area.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/SHARJAH_NOOR_ISLAND_2.jpg/1280px-SHARJAH_NOOR_ISLAND_2.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/3/39/SHARJAH_NOOR_ISLAND_2.jpg",
+     "credit": "SHARON VISHAKHAM",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:SHARJAH_NOOR_ISLAND_2.jpg",
+     "caption": "Al Noor Island on Khalid Lagoon"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Butterfly_House_at_Noor_Island.jpg/1280px-Butterfly_House_at_Noor_Island.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/43/Butterfly_House_at_Noor_Island.jpg",
+     "credit": "peterbarlow65",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Butterfly_House_at_Noor_Island.jpg",
+     "caption": "The Butterfly House on Al Noor Island"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/AL_NOOR_ISLAND_AND_SHARJAH_AL_MAJAZ.jpg/1280px-AL_NOOR_ISLAND_AND_SHARJAH_AL_MAJAZ.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/5d/AL_NOOR_ISLAND_AND_SHARJAH_AL_MAJAZ.jpg",
+     "credit": "SHARON VISHAKHAM",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:AL_NOOR_ISLAND_AND_SHARJAH_AL_MAJAZ.jpg",
+     "caption": "Al Noor Island and the Al Majaz corniche"
+    }
+   ],
+   "geo": {
+    "lat": 25.33438,
+    "lng": 55.38486
+   },
    "category": "outdoors",
    "areaId": "sharjah"
   },
@@ -2293,7 +3962,6 @@
    "link": null,
    "location": "Sharjah Art Foundation, Al Majarrah, Al Sharq, Sharjah — opposite Lulu Hypermarket, near the Sharjah Art Museum.",
    "name": "Rain Room Sharjah",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/a/a3/The_Rain_Room._Sharjah%2C_UAE._12_December%2C_2023.jpg",
    "practical": {
     "bookAhead": true,
     "fee": "AED 25 adult / AED 15 student-teacher / free under 5",
@@ -2313,6 +3981,28 @@
     "Visit on a weekday morning to avoid queues"
    ],
    "summary": "A permanent installation by art collective Random International, hosted by the Sharjah Art Foundation — the only permanent Rain Room in the region.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/The_Rain_Room._Sharjah%2C_UAE._12_December%2C_2023.jpg/1280px-The_Rain_Room._Sharjah%2C_UAE._12_December%2C_2023.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/a3/The_Rain_Room._Sharjah%2C_UAE._12_December%2C_2023.jpg",
+     "credit": "Calix",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Rain_Room._Sharjah,_UAE._12_December,_2023.jpg",
+     "caption": "Inside the Rain Room, Sharjah"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/RainRoomSharjah.jpg/1280px-RainRoomSharjah.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/5d/RainRoomSharjah.jpg",
+     "credit": "Alexandermcnabb",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:RainRoomSharjah.jpg",
+     "caption": "Rain Room Sharjah installation"
+    }
+   ],
+   "geo": {
+    "lat": 25.3658,
+    "lng": 55.3932
+   },
    "category": "museum",
    "areaId": "sharjah"
   },
@@ -2324,7 +4014,6 @@
    "link": null,
    "location": "Al Buhairah Corniche Road, Al Majaz 2, Sharjah, on Khalid Lagoon opposite Al Noor Island.",
    "name": "Al Majaz Waterfront",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Al_Majaz_Waterfront%2C_Sharjah_UAE.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "Free entry; fountain shows free; boat rides and dining extra",
@@ -2345,6 +4034,36 @@
     "Check the Maraya Art Centre's current exhibition"
    ],
    "summary": "Sharjah's flagship lagoon-side promenade on Khalid Lagoon, lined with restaurants, cafés, a jogging track, kids' splash park and the Maraya Art Centre.",
+   "photos": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Al_Majaz_Waterfront%2C_Sharjah_UAE.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Al_Majaz_Waterfront%2C_Sharjah_UAE.jpg",
+     "credit": "Sayfbhai",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Majaz_Waterfront,_Sharjah_UAE.jpg",
+     "caption": "Al Majaz Waterfront, Sharjah"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Al-Majaz_Waterfront_water_spouts.jpg/1280px-Al-Majaz_Waterfront_water_spouts.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/44/Al-Majaz_Waterfront_water_spouts.jpg",
+     "credit": "Mostakim Rubaiyat",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al-Majaz_Waterfront_water_spouts.jpg",
+     "caption": "Fountains at Al Majaz Waterfront"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Fountains_and_wells_farrah_4.jpg/1280px-Fountains_and_wells_farrah_4.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/6/69/Fountains_and_wells_farrah_4.jpg",
+     "credit": "Farrah Zakir",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fountains_and_wells_farrah_4.jpg",
+     "caption": "Al Majaz Waterfront fountain on Khalid Lagoon"
+    }
+   ],
+   "geo": {
+    "lat": 25.3276,
+    "lng": 55.3863
+   },
    "category": "outdoors",
    "areaId": "sharjah"
   },
@@ -2356,7 +4075,6 @@
    "link": "https://www.sharjahmuseums.ae/en-US/Museums/Sharjah-Aquarium",
    "location": "Al Meena Street, Al Khan Old area, Sharjah — adjacent to the Sharjah Maritime Museum.",
    "name": "Sharjah Aquarium",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/9/99/Sharjah_Aquarium_-_panoramio.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "AED 25 adult / AED 15 child (2–12); ticket also covers the Maritime Museum",
@@ -2376,6 +4094,36 @@
     "Stroll the Al Khan corniche afterwards"
    ],
    "summary": "A compact, family-friendly aquarium on Al Khan corniche with 20+ tanks recreating local marine habitats — Arabian Gulf reefs, lagoons and mangroves.",
+   "photos": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Sharjah_Aquarium_-_panoramio.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/99/Sharjah_Aquarium_-_panoramio.jpg",
+     "credit": "Jaseem Hamza",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sharjah_Aquarium_-_panoramio.jpg",
+     "caption": "Sharjah Aquarium"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Sharjah_Aquarium_-_panoramio_%289%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Sharjah_Aquarium_-_panoramio_%289%29.jpg",
+     "credit": "Jaseem Hamza",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sharjah_Aquarium_-_panoramio_(9).jpg",
+     "caption": "Sharjah Aquarium, Al Khan"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Fossil_fish_in_limestone_rock_at_sharjah_aquarium_by_ahmed1251985.jpg/1280px-Fossil_fish_in_limestone_rock_at_sharjah_aquarium_by_ahmed1251985.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Fossil_fish_in_limestone_rock_at_sharjah_aquarium_by_ahmed1251985.jpg",
+     "credit": "Ahmed1251985",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fossil_fish_in_limestone_rock_at_sharjah_aquarium_by_ahmed1251985.jpg",
+     "caption": "Fossil-fish exhibit at Sharjah Aquarium"
+    }
+   ],
+   "geo": {
+    "lat": 25.33176,
+    "lng": 55.35903
+   },
    "category": "wildlife",
    "areaId": "sharjah"
   },
@@ -2387,7 +4135,6 @@
    "link": null,
    "location": "Sharjah–Kalba Road (E102), Mleiha, ~65km southeast of Sharjah city and ~75km from Dubai; drive or book a tour with hotel pickup.",
    "name": "Mleiha Archaeological Centre",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Mleiha_Archaeological_Centre_-_55267394761.jpg",
    "practical": {
     "bookAhead": true,
     "fee": "AED 25 adult / AED 15 child (3–12)",
@@ -2409,6 +4156,36 @@
     "Have karak and snacks at the Mleiha Café"
    ],
    "summary": "A modern visitor centre and museum near Jebel Fayah, ~65km southeast of Sharjah city, covering the region's history from the Stone Age to the pre-Islamic period.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Mleiha_Archaeological_Centre_-_55267394761.jpg/1280px-Mleiha_Archaeological_Centre_-_55267394761.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Mleiha_Archaeological_Centre_-_55267394761.jpg",
+     "credit": "xiquinhosilva",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mleiha_Archaeological_Centre_-_55267394761.jpg",
+     "caption": "Mleiha Archaeological Centre"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Mleiha_Archaeological_Centre_-_55267530843.jpg/1280px-Mleiha_Archaeological_Centre_-_55267530843.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Mleiha_Archaeological_Centre_-_55267530843.jpg",
+     "credit": "xiquinhosilva",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mleiha_Archaeological_Centre_-_55267530843.jpg",
+     "caption": "Mleiha Archaeological Centre, built around an Umm Al Nar tomb"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Mleiha_03.jpg/1280px-Mleiha_03.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/0/09/Mleiha_03.jpg",
+     "credit": "DonaldEsola",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mleiha_03.jpg",
+     "caption": "Mleiha desert landscape"
+    }
+   ],
+   "geo": {
+    "lat": 25.12637,
+    "lng": 55.85755
+   },
    "category": "heritage",
    "areaId": "sharjah"
   },
@@ -2439,6 +4216,28 @@
     "Have snacks at the park cafeteria"
    ],
    "summary": "A conservation-focused park on Al Dhaid Road whose single ticket covers Arabia's Wildlife Centre, the Natural History Museum, the Islamic Botanical Garden and the Childre",
+   "photos": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Arabian_Leopard_Panthera_pardus_nimr_in_Sharjah_Photo_Prof_Dr_Norman_Ali_Khalaf_2022.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Arabian_Leopard_Panthera_pardus_nimr_in_Sharjah_Photo_Prof_Dr_Norman_Ali_Khalaf_2022.jpg",
+     "credit": "JaffaFalcon",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Arabian_Leopard_Panthera_pardus_nimr_in_Sharjah_Photo_Prof_Dr_Norman_Ali_Khalaf_2022.jpg",
+     "caption": "Arabian leopard at Arabia's Wildlife Centre, Sharjah Desert Park"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Arabian_Leopard_Panthera_pardus_nimr_in_Sharjah_photo_by_Prof_Dr_Norman_Ali_Khalaf_2016.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/d/db/Arabian_Leopard_Panthera_pardus_nimr_in_Sharjah_photo_by_Prof_Dr_Norman_Ali_Khalaf_2016.jpg",
+     "credit": "JaffaFalcon",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Arabian_Leopard_Panthera_pardus_nimr_in_Sharjah_photo_by_Prof_Dr_Norman_Ali_Khalaf_2016.jpg",
+     "caption": "Arabian leopard at Arabia's Wildlife Centre"
+    }
+   ],
+   "geo": {
+    "lat": 25.2877,
+    "lng": 55.7053
+   },
    "category": "wildlife",
    "areaId": "sharjah"
   },
@@ -2450,7 +4249,6 @@
    "link": "https://epaashj.ae/",
    "location": "Jebel Buhais, Al Madam, Sharjah — near Filli roundabout, ~1 hour from Dubai; reachable only by car.",
    "name": "Buhais Geology Park",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/8/83/Buhais_Geological_Park.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "AED 10.5 adult / free under 12",
@@ -2470,6 +4268,36 @@
     "Visit the small café and gift shop"
    ],
    "summary": "A striking set of five steel-clad pods on the slopes of Jebel Buhais, ~50km southeast of Sharjah, presenting 65+ million years of regional geology through interactive exh",
+   "photos": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Buhais_Geological_Park.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/83/Buhais_Geological_Park.jpg",
+     "credit": "Sherenk1",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Buhais_Geological_Park.jpg",
+     "caption": "Buhais Geology Park"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Geology_Museum_Buhais.jpg/1280px-Geology_Museum_Buhais.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/85/Geology_Museum_Buhais.jpg",
+     "credit": "Angela Manthorpe",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Geology_Museum_Buhais.jpg",
+     "caption": "Buhais Geology Park museum buildings"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Geology_museum_Jebel_Buhais.jpg/1280px-Geology_museum_Jebel_Buhais.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/2/25/Geology_museum_Jebel_Buhais.jpg",
+     "credit": "Angela Manthorpe",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Geology_museum_Jebel_Buhais.jpg",
+     "caption": "Geology museum at Jebel Buhais"
+    }
+   ],
+   "geo": {
+    "lat": 25.0586,
+    "lng": 55.8142
+   },
    "category": "outdoors",
    "areaId": "sharjah"
   },
@@ -2481,7 +4309,6 @@
    "link": null,
    "location": "Hatta Dam, ~5 minutes from Hatta Heritage Village; ~90 minutes from Dubai via E44. A steep hill separates the car park from the water's edge.",
    "name": "Hatta Dam kayaking",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/0/02/Hatta_Dam_Kayaking.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "Single kayak AED 60 (unlimited time); double AED 120-150 (sources differ)",
@@ -2504,6 +4331,36 @@
     "Go early morning on a weekday to beat the crowds"
    ],
    "summary": "Kayaking on the turquoise Hatta reservoir, framed by the Hajar Mountains — one of the UAE's most photographed water scenes.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Hatta_Dam_Kayaking.jpg/1280px-Hatta_Dam_Kayaking.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/0/02/Hatta_Dam_Kayaking.jpg",
+     "credit": "Chrome231",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hatta_Dam_Kayaking.jpg",
+     "caption": "Kayaking on Hatta Dam"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Picturesque_view_in_Hatta_Dam.jpg/1280px-Picturesque_view_in_Hatta_Dam.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Picturesque_view_in_Hatta_Dam.jpg",
+     "credit": "Tms2007",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Picturesque_view_in_Hatta_Dam.jpg",
+     "caption": "Hatta Dam lake and mountains"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Hatta_Dam_-_UAE.jpg/1280px-Hatta_Dam_-_UAE.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Hatta_Dam_-_UAE.jpg",
+     "credit": "Robert Haandrikman",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hatta_Dam_-_UAE.jpg",
+     "caption": "Panorama of Hatta Dam"
+    }
+   ],
+   "geo": {
+    "lat": 24.7759,
+    "lng": 56.1151
+   },
    "status": "open",
    "statusNote": "Operating per secondary sources; hours unverified for Dec 2026.",
    "tips": [
@@ -2548,6 +4405,28 @@
     "Check the winter-season programme during the Hatta Festival (Dec 4–Jan 10)"
    ],
    "summary": "The UAE's flagship mountain adventure centre in the Hajar foothills, open all year with free entry to the grounds.",
+   "photos": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Hatta_Leem_Lake.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Hatta_Leem_Lake.jpg",
+     "credit": "Ahmed Al Habesh",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hatta_Leem_Lake.jpg",
+     "caption": "Leem Lake at Hatta Wadi Hub"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Cycling_in_hatta.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/7/72/Cycling_in_hatta.jpg",
+     "credit": "Murtblackberry",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Cycling_in_hatta.jpg",
+     "caption": "Cycling in Hatta"
+    }
+   ],
+   "geo": {
+    "lat": 24.79667,
+    "lng": 56.1175
+   },
    "status": "open",
    "statusNote": "Operating; festival overlay dates provisional.",
    "tips": [
@@ -2570,7 +4449,6 @@
    "link": null,
    "location": "Hatta, near the Oman border, ~134km from Dubai; accessible via E102 or E611; private car or tour recommended.",
    "name": "Hatta Heritage Village",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Hatta_Heritage_Village.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "Free",
@@ -2590,6 +4468,36 @@
     "Stop at Swan Lake, a short drive away, for photos"
    ],
    "summary": "A restored mountain settlement of 30+ structures — mud-brick houses, two watchtowers, a fort and the 1780 Juma Mosque — believed to be over 3,000 years old.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Hatta_Heritage_Village.jpg/1280px-Hatta_Heritage_Village.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Hatta_Heritage_Village.jpg",
+     "credit": "CultureArts",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hatta_Heritage_Village.jpg",
+     "caption": "Hatta Heritage Village courtyard"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Hatta_Heritage_Village_10.12.23.jpg/1280px-Hatta_Heritage_Village_10.12.23.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Hatta_Heritage_Village_10.12.23.jpg",
+     "credit": "GMarcury",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hatta_Heritage_Village_10.12.23.jpg",
+     "caption": "Hatta Heritage Village and the surrounding mountains"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Hatta_fort_-_Hatta_Heritage_Village.jpg/1280px-Hatta_fort_-_Hatta_Heritage_Village.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Hatta_fort_-_Hatta_Heritage_Village.jpg",
+     "credit": "Jwendsche",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hatta_fort_-_Hatta_Heritage_Village.jpg",
+     "caption": "Hatta fort tower, Hatta Heritage Village"
+    }
+   ],
+   "geo": {
+    "lat": 24.79667,
+    "lng": 56.1175
+   },
    "category": "heritage",
    "areaId": "hatta"
   },
@@ -2601,7 +4509,6 @@
    "link": "https://winterindubai.com/event/hatta-festival/",
    "location": "Hatta — fireworks at the iconic Hatta Sign overlooking the town; festival grounds around Leem Lake and Hatta Wadi Hub.",
    "name": "Hatta Festival fireworks evening",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/a/af/Hatta_Sign.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "Free",
@@ -2624,6 +4531,36 @@
     "Combine with a daytime kayak or Wadi Hub visit"
    ],
    "summary": "The Hatta Festival runs December 4, 2026 to January 10, 2027 as part of Dubai's winter season, with lighting displays, live music, food pop-ups and cafés around the mount",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Hatta_Sign.jpg/1280px-Hatta_Sign.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/af/Hatta_Sign.jpg",
+     "credit": "Abu Isa",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hatta_Sign.jpg",
+     "caption": "The Hatta Sign above town, the backdrop for the festival fireworks"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Hatta_Mountains_Sunset.jpg/1280px-Hatta_Mountains_Sunset.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/93/Hatta_Mountains_Sunset.jpg",
+     "credit": "GMarcury",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hatta_Mountains_Sunset.jpg",
+     "caption": "Sunset over the Hatta mountains"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Wadi_Hatta_in_Hatta%2C_Dubai_-_1.jpg/1280px-Wadi_Hatta_in_Hatta%2C_Dubai_-_1.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Wadi_Hatta_in_Hatta%2C_Dubai_-_1.jpg",
+     "credit": "IbrahimKumar",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Wadi_Hatta_in_Hatta,_Dubai_-_1.jpg",
+     "caption": "Wadi Hatta running through Hatta town"
+    }
+   ],
+   "geo": {
+    "lat": 24.79667,
+    "lng": 56.1175
+   },
    "status": "check",
    "statusNote": "UNVERIFIED for Dec 19: festival listed but fireworks schedule not officially published. Check Visit Hatta / Brand Dubai socials on Dec 17-18 before committing the evening.",
    "tips": [
@@ -2648,7 +4585,6 @@
    "link": "https://www.visitdubai.com/uk/places-to-visit/hatta-mountain-bike-trail-centre",
    "location": "Trailhead at Hatta Wadi Hub, Sufayri, Hatta — ~90 minutes from Dubai; rentals, showers, bike wash and café on site.",
    "name": "Hatta mountain biking",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Hatta_mountain.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "Trails free; rentals ~AED 65/hour standard, ~AED 150/3h e-bike",
@@ -2667,6 +4603,28 @@
     "Finish with showers and coffee at the hub"
    ],
    "summary": "The Hatta Mountain Bike Trail Centre is the UAE's flagship trail network, with 30–35km of graded singletrack (green to black) in the Hajar Mountains.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Hatta_mountain.jpg/1280px-Hatta_mountain.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Hatta_mountain.jpg",
+     "credit": "Sreekuttanvpillai",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hatta_mountain.jpg",
+     "caption": "Rocky Hajar mountain terrain around Hatta"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Cycling_in_hatta.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/7/72/Cycling_in_hatta.jpg",
+     "credit": "Murtblackberry",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Cycling_in_hatta.jpg",
+     "caption": "Cycling in Hatta"
+    }
+   ],
+   "geo": {
+    "lat": 24.79667,
+    "lng": 56.1175
+   },
    "category": "outdoors",
    "areaId": "hatta"
   },
@@ -2678,7 +4636,6 @@
    "link": null,
    "location": "Al Fay Road, Hatta — about 10 minutes from Hatta Dam; the final approach road is unpaved and rocky.",
    "name": "Hatta Honey Bee Discovery Centre",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Salem_bin_Sultan_Al_Qasimi_with_Dr_Muhammad_Khan_at_Hatta_Honey_Bee_Garden.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "AED 50 per person",
@@ -2699,6 +4656,28 @@
     "Explore the native trees the bees forage on"
    ],
    "summary": "Run by Hatta Honey, the UAE's largest honey producer, this discovery centre is the Middle East's first specialised bee garden, with 300+ hives on a 16,000 sqm mountain ga",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Salem_bin_Sultan_Al_Qasimi_with_Dr_Muhammad_Khan_at_Hatta_Honey_Bee_Garden.jpg/1280px-Salem_bin_Sultan_Al_Qasimi_with_Dr_Muhammad_Khan_at_Hatta_Honey_Bee_Garden.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Salem_bin_Sultan_Al_Qasimi_with_Dr_Muhammad_Khan_at_Hatta_Honey_Bee_Garden.jpg",
+     "credit": "EduExplorer47",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Salem_bin_Sultan_Al_Qasimi_with_Dr_Muhammad_Khan_at_Hatta_Honey_Bee_Garden.jpg",
+     "caption": "Visitors at the Hatta Honey Bee Garden"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Bees_and_honey_%40Hatta.jpg/1280px-Bees_and_honey_%40Hatta.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/7/73/Bees_and_honey_%40Hatta.jpg",
+     "credit": "Smaas087",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bees_and_honey_@Hatta.jpg",
+     "caption": "Bees and honeycomb at Hatta"
+    }
+   ],
+   "geo": {
+    "lat": 24.79667,
+    "lng": 56.1175
+   },
    "category": "tour",
    "areaId": "hatta"
   },
@@ -2710,7 +4689,6 @@
    "link": null,
    "location": "Al Aqah Beach, Fujairah — ~1h40 from Dubai via E611/E102; access via the public beach (free) or a Sandy Beach Resort day pass.",
    "name": "Snoopy Island snorkeling",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/6/60/Snoopy_Island_Long_Exposure.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "Free via public beach",
@@ -2731,6 +4709,36 @@
     "Bring reef-safe sunscreen and protective footwear for sharp corals"
    ],
    "summary": "A rocky islet off Al Aqah Beach in Fujairah, named for its silhouette resembling Snoopy lying on his back.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Snoopy_Island_Long_Exposure.jpg/1280px-Snoopy_Island_Long_Exposure.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/6/60/Snoopy_Island_Long_Exposure.jpg",
+     "credit": "Abhijeet Dutta",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Snoopy_Island_Long_Exposure.jpg",
+     "caption": "Snoopy Island off Al Aqah beach"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Pristine_blue_waters_of_Snoopy_Island.jpg/1280px-Pristine_blue_waters_of_Snoopy_Island.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Pristine_blue_waters_of_Snoopy_Island.jpg",
+     "credit": "Wongleejean",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Pristine_blue_waters_of_Snoopy_Island.jpg",
+     "caption": "Clear water around Snoopy Island"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Snoopy_Island%2C_Al_Aqaa_-_Fujairah.jpg/1280px-Snoopy_Island%2C_Al_Aqaa_-_Fujairah.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Snoopy_Island%2C_Al_Aqaa_-_Fujairah.jpg",
+     "credit": "Flounder Lee",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Snoopy_Island,_Al_Aqaa_-_Fujairah.jpg",
+     "caption": "Snoopy Island, Al Aqah, Fujairah"
+    }
+   ],
+   "geo": {
+    "lat": 25.4922,
+    "lng": 56.3642
+   },
    "category": "outdoors",
    "areaId": "fujairah"
   },
@@ -2742,7 +4750,6 @@
    "link": "http://www.fujairahtourism.ae/index.php?action=Museum+And+Forts",
    "location": "Old Fujairah, ~2km from central Fujairah city and 3km from the coast; ~90 minutes from Dubai via E88/E89.",
    "name": "Fujairah Fort",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Fujairah_Fort_Side_View%2C_Fujairah%2C_UAE.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "Free",
@@ -2761,6 +4768,36 @@
     "Combine with Al Bidya Mosque on the coastal road north"
    ],
    "summary": "Fujairah's most important heritage landmark, a 16th-century fort on a hill above the old city, built of mud, stone and mortar with square and round towers.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Fujairah_Fort_Side_View%2C_Fujairah%2C_UAE.jpg/1280px-Fujairah_Fort_Side_View%2C_Fujairah%2C_UAE.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Fujairah_Fort_Side_View%2C_Fujairah%2C_UAE.jpg",
+     "credit": "Mike Che",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fujairah_Fort_Side_View,_Fujairah,_UAE.jpg",
+     "caption": "Fujairah Fort"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Fujairah_Fort_evening_view.jpg/1280px-Fujairah_Fort_evening_view.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Fujairah_Fort_evening_view.jpg",
+     "credit": "Jpbowen",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fujairah_Fort_evening_view.jpg",
+     "caption": "Fujairah Fort in the evening"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Fujairah_Fort_Entrance.jpg/1280px-Fujairah_Fort_Entrance.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/3/37/Fujairah_Fort_Entrance.jpg",
+     "credit": "Clémence Jacqueri",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fujairah_Fort_Entrance.jpg",
+     "caption": "Entrance of Fujairah Fort"
+    }
+   ],
+   "geo": {
+    "lat": 25.13873,
+    "lng": 56.33698
+   },
    "category": "heritage",
    "areaId": "fujairah"
   },
@@ -2772,7 +4809,6 @@
    "link": null,
    "location": "Al Bidya village, ~40km north of Fujairah city on Rugaylat Road (E99) between Khorfakkan and Dibba.",
    "name": "Al Bidya Mosque",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Al_Bidya_Mosque.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "Free",
@@ -2791,6 +4827,36 @@
     "Enjoy the coastal and mountain views from the site"
    ],
    "summary": "The oldest mosque in the UAE still in regular use, built of mud and stone around 1446 CE in the village of Al Bidya.",
+   "photos": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Al_Bidya_Mosque.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Al_Bidya_Mosque.jpg",
+     "credit": "FaTah",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Bidya_Mosque.jpg",
+     "caption": "Al Bidya Mosque, the UAE's oldest known mosque"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/2011-0209-Al_Badiyah_Mosque.jpg/1280px-2011-0209-Al_Badiyah_Mosque.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/6/66/2011-0209-Al_Badiyah_Mosque.jpg",
+     "credit": "Bobak Ha'Eri",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:2011-0209-Al_Badiyah_Mosque.jpg",
+     "caption": "Al Bidya (Badiyah) Mosque and hillside watchtowers"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Al_Bidya-mosque.jpg/1280px-Al_Bidya-mosque.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Al_Bidya-mosque.jpg",
+     "credit": "Stzeman",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Bidya-mosque.jpg",
+     "caption": "Al Bidya Mosque, Fujairah"
+    }
+   ],
+   "geo": {
+    "lat": 25.43907,
+    "lng": 56.35391
+   },
    "category": "heritage",
    "areaId": "fujairah"
   },
@@ -2802,7 +4868,6 @@
    "link": null,
    "location": "Jebel Jais, Ras Al Khaimah — ~2 hours from Dubai; check in at the Jais Adventure Center, Wadi Shehah.",
    "name": "Jebel Jais & zipline",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/d/da/Jebel_Jais_01.jpg",
    "practical": {
     "bookAhead": true,
     "fee": "Jais Flight from ~AED 300–399",
@@ -2823,6 +4888,36 @@
     "Stop for mountain-view cafés on the descent"
    ],
    "summary": "Jebel Jais is the UAE's tallest mountain (1,934m), home to the Guinness-record Jebel Jais Flight — the world's longest zipline at 2,832m, launched belly-down in a 'superm",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Jebel_Jais_01.jpg/1280px-Jebel_Jais_01.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/d/da/Jebel_Jais_01.jpg",
+     "credit": "Ouremiratesjourney",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Jebel_Jais_01.jpg",
+     "caption": "Jebel Jais mountain, Ras Al Khaimah"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/View_of_the_top_of_Jabal_Bil_Ays_-_Jebel_Jais_and_its_southern_slope.jpg/1280px-View_of_the_top_of_Jabal_Bil_Ays_-_Jebel_Jais_and_its_southern_slope.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/44/View_of_the_top_of_Jabal_Bil_Ays_-_Jebel_Jais_and_its_southern_slope.jpg",
+     "credit": "IbrahimKumar",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:View_of_the_top_of_Jabal_Bil_Ays_-_Jebel_Jais_and_its_southern_slope.jpg",
+     "caption": "The summit and southern slope of Jebel Jais"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Sunrise_on_the_Jebel_Jais_Mountain_on_a_Chilly_Winter_Morning.jpg/1280px-Sunrise_on_the_Jebel_Jais_Mountain_on_a_Chilly_Winter_Morning.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/91/Sunrise_on_the_Jebel_Jais_Mountain_on_a_Chilly_Winter_Morning.jpg",
+     "credit": "Clintonrebeiro",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sunrise_on_the_Jebel_Jais_Mountain_on_a_Chilly_Winter_Morning.jpg",
+     "caption": "Winter sunrise on Jebel Jais"
+    }
+   ],
+   "geo": {
+    "lat": 25.9407,
+    "lng": 56.1317
+   },
    "status": "check",
    "statusNote": "Partially open from Dec 8, 2026: viewing deck (AED 20, booking required) and Red Rock BBQ only. The zipline, Via Ferrata and 1484 by Puro have no reopening date.",
    "category": "outdoors",
@@ -2836,7 +4931,6 @@
    "link": null,
    "location": "Al Rams Corniche, northern Ras Al Khaimah — tours depart from the Al Rams Marina pier.",
    "name": "Suwaidi Pearl Farm",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Suwaidi_pearls_08.jpg",
    "practical": {
     "bookAhead": true,
     "fee": "AED 250 adult / AED 125 child (9–12)",
@@ -2855,6 +4949,36 @@
     "Visit the pearl museum and browse the collection"
    ],
    "summary": "The UAE's only working pearl farm, in the Al Rams lagoon, reviving the country's pearling heritage with 40,000 implanted oysters a year.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Suwaidi_pearls_08.jpg/1280px-Suwaidi_pearls_08.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Suwaidi_pearls_08.jpg",
+     "credit": "Angela Manthorpe",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Suwaidi_pearls_08.jpg",
+     "caption": "Suwaidi Pearls farm in the Al Rams lagoon"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Suwaidi_pearls_01.jpg/1280px-Suwaidi_pearls_01.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/d/df/Suwaidi_pearls_01.jpg",
+     "credit": "Angela Manthorpe",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Suwaidi_pearls_01.jpg",
+     "caption": "Suwaidi Pearls farm, Al Rams"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Suwaidi_pearls_06.jpg/1280px-Suwaidi_pearls_06.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Suwaidi_pearls_06.jpg",
+     "credit": "Angela Manthorpe",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Suwaidi_pearls_06.jpg",
+     "caption": "At the Suwaidi Pearls farm"
+    }
+   ],
+   "geo": {
+    "lat": 25.8844,
+    "lng": 56.0233
+   },
    "category": "tour",
    "areaId": "ras-al-khaimah"
   },
@@ -2866,7 +4990,6 @@
    "link": null,
    "location": "Dhayah, ~18–20km north of Ras Al Khaimah city; short drive from Jebel Jais.",
    "name": "Dhayah Fort",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Dhayah_Fort_showing_hilltop_location.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "Free",
@@ -2885,6 +5008,36 @@
     "Visit at sunrise or sunset for the best light"
    ],
    "summary": "The UAE's only surviving hilltop fort, built in the 16th century on a rocky hill amid date-palm gardens, famous as the site of the 1819 battle between local tribes and Br",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Dhayah_Fort_showing_hilltop_location.jpg/1280px-Dhayah_Fort_showing_hilltop_location.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Dhayah_Fort_showing_hilltop_location.jpg",
+     "credit": "Alexandermcnabb",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dhayah_Fort_showing_hilltop_location.jpg",
+     "caption": "Dhayah Fort on its hilltop"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Dahyah_Fort_Sunset.jpg/1280px-Dahyah_Fort_Sunset.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Dahyah_Fort_Sunset.jpg",
+     "credit": "Ansari M Joshi",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dahyah_Fort_Sunset.jpg",
+     "caption": "Dhayah Fort at sunset"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Dhayah_Fort_2.jpg/1280px-Dhayah_Fort_2.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/55/Dhayah_Fort_2.jpg",
+     "credit": "Fatima Alzaabi",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dhayah_Fort_2.jpg",
+     "caption": "Dhayah Fort with the Hajar mountains behind"
+    }
+   ],
+   "geo": {
+    "lat": 25.88435,
+    "lng": 56.06054
+   },
    "category": "heritage",
    "areaId": "ras-al-khaimah"
   },
@@ -2915,6 +5068,21 @@
     "Visit the on-site mini zoo between swims"
    ],
    "summary": "One of the UAE's largest water parks, in Umm Al Quwain with 30+ rides and slides — Kamikaze, Twister, family raft rides, wave pools and lazy rivers — set among landscaped",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Beach_in_Umm_al-Quwain_20140620_3.jpg/1280px-Beach_in_Umm_al-Quwain_20140620_3.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Beach_in_Umm_al-Quwain_20140620_3.jpg",
+     "credit": "Sam Nabi from Paris, France",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Beach_in_Umm_al-Quwain_20140620_3.jpg",
+     "caption": "Beach near Umm Al Quwain old town — the emirate Dreamland is in (no Commons photo of the waterpark)",
+     "fallback": true
+    }
+   ],
+   "geo": {
+    "lat": 25.588,
+    "lng": 55.658
+   },
    "category": "themepark",
    "areaId": "ras-al-khaimah"
   },
@@ -2926,7 +5094,6 @@
    "link": null,
    "location": "Tal Moreeb, Liwa, Al Dhafra Region, Abu Dhabi — ~2 hours from Abu Dhabi city, ~3–3.5 hours from Dubai.",
    "name": "Liwa International Festival",
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Liwa_Sports_Club_Car_Sand_Race_in_Liwa_International_Festival_2022.jpg",
    "practical": {
     "bookAhead": false,
     "fee": "General entry free; paid events ticketed separately",
@@ -2949,6 +5116,36 @@
     "Take sunset photos at Tal Moreeb"
    ],
    "summary": "A 23-day winter festival (December 11, 2026 – January 2, 2027) at Tal Moreeb — the UAE's tallest dune at ~300m — in the Al Dhafra region.",
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Liwa_Sports_Club_Car_Sand_Race_in_Liwa_International_Festival_2022.jpg/1280px-Liwa_Sports_Club_Car_Sand_Race_in_Liwa_International_Festival_2022.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Liwa_Sports_Club_Car_Sand_Race_in_Liwa_International_Festival_2022.jpg",
+     "credit": "DMPenAd",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Liwa_Sports_Club_Car_Sand_Race_in_Liwa_International_Festival_2022.jpg",
+     "caption": "Sand drag race at the Liwa International Festival"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Liwa_International_Festival.jpg/1280px-Liwa_International_Festival.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/92/Liwa_International_Festival.jpg",
+     "credit": "DMPenAd",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Liwa_International_Festival.jpg",
+     "caption": "Camel race at Moreeb Dune during the Liwa festival"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Moreeb001.jpg/1280px-Moreeb001.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/57/Moreeb001.jpg",
+     "credit": "Nepenthes",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Moreeb001.jpg",
+     "caption": "Moreeb Dune (Tal Moreeb), Liwa"
+    }
+   ],
+   "geo": {
+    "lat": 22.97967,
+    "lng": 53.78622
+   },
    "status": "open",
    "statusNote": "Dates confirmed by multiple 2026-27 guides; 3-3.5 hrs from Dubai - only worth it as an overnight.",
    "tips": [
@@ -3276,6 +5473,21 @@
     "https://gett.travel/en/attractions/guggenheim-abu-dhabi"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Saadiyat_Island_-_Guggenheim_Museum_-_%D8%A7%D9%84%D8%B3%D8%B9%D8%AF%D9%8A%D8%A7%D8%AA_%D8%A3%D9%8A%D8%B3%D9%84%D9%86%D8%AF%D8%A7_-_%D9%85%D8%AA%D8%AD%D9%81_%D8%BA%D9%88%D8%BA%D9%86%D9%87%D8%A7%D9%8A%D9%85_-_panoramio_%281%29.jpg/1280px-Saadiyat_Island_-_Guggenheim_Museum_-_%D8%A7%D9%84%D8%B3%D8%B9%D8%AF%D9%8A%D8%A7%D8%AA_%D8%A3%D9%8A%D8%B3%D9%84%D9%86%D8%AF%D8%A7_-_%D9%85%D8%AA%D8%AD%D9%81_%D8%BA%D9%88%D8%BA%D9%86%D9%87%D8%A7%D9%8A%D9%85_-_panoramio_%281%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Saadiyat_Island_-_Guggenheim_Museum_-_%D8%A7%D9%84%D8%B3%D8%B9%D8%AF%D9%8A%D8%A7%D8%AA_%D8%A3%D9%8A%D8%B3%D9%84%D9%86%D8%AF%D8%A7_-_%D9%85%D8%AA%D8%AD%D9%81_%D8%BA%D9%88%D8%BA%D9%86%D9%87%D8%A7%D9%8A%D9%85_-_panoramio_%281%29.jpg",
+     "credit": "giggel",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Saadiyat_Island_-_Guggenheim_Museum_-_%D8%A7%D9%84%D8%B3%D8%B9%D8%AF%D9%8A%D8%A7%D8%AA_%D8%A3%D9%8A%D8%B3%D9%84%D9%86%D8%AF%D8%A7_-_%D9%85%D8%AA%D8%AD%D9%81_%D8%BA%D9%88%D8%BA%D9%86%D9%87%D8%A7%D9%8A%D9%85_-_panoramio_(1).jpg",
+     "caption": "Older (pre-2017) photo labelled 'Saadiyat Island – Guggenheim Museum'; does not show the finished building",
+     "fallback": true
+    }
+   ],
+   "geo": {
+    "lat": 24.53951,
+    "lng": 54.39896
+   },
    "areaId": "abu-dhabi"
   },
   "zayed-national-museum": {
@@ -3320,6 +5532,20 @@
     "https://www.factmagazines.com/uae/abu-dhabi/arts-culture/visit-three-abu-dhabi-museums-with-one-discounted-smart-pass"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Zayed_national_Museum_front_entrance_-_23_may_2026.jpg/1280px-Zayed_national_Museum_front_entrance_-_23_may_2026.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/6/69/Zayed_national_Museum_front_entrance_-_23_may_2026.jpg",
+     "credit": "Blahajsdm2025",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Zayed_national_Museum_front_entrance_-_23_may_2026.jpg",
+     "caption": "Front entrance of the Zayed National Museum (May 2026)"
+    }
+   ],
+   "geo": {
+    "lat": 24.53456,
+    "lng": 54.4188
+   },
    "areaId": "abu-dhabi"
   },
   "natural-history-museum-ad": {
@@ -3362,6 +5588,20 @@
     "https://www.factmagazines.com/uae/abu-dhabi/arts-culture/visit-three-abu-dhabi-museums-with-one-discounted-smart-pass"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Drosera_rotundifolia_botanical_models_%28group%29_by_Sebastian_Brandt_%28Reco-Brandt%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/1/16/Drosera_rotundifolia_botanical_models_%28group%29_by_Sebastian_Brandt_%28Reco-Brandt%29.jpg",
+     "credit": "TB0815",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Drosera_rotundifolia_botanical_models_(group)_by_Sebastian_Brandt_(Reco-Brandt).jpg",
+     "caption": "Botanical models on display at the Natural History Museum Abu Dhabi"
+    }
+   ],
+   "geo": {
+    "lat": 24.5286,
+    "lng": 54.40352
+   },
    "areaId": "abu-dhabi"
   },
   "teamlab-phenomena-ad": {
@@ -3404,6 +5644,21 @@
     "https://www.civitatis.com/en/abu-dhabi/tickets-teamlab-phenomena"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Louvre_Abu_Dhabi_01.jpg/1280px-Louvre_Abu_Dhabi_01.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/2/26/Louvre_Abu_Dhabi_01.jpg",
+     "credit": "Davide Mauro",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Louvre_Abu_Dhabi_01.jpg",
+     "caption": "Louvre Abu Dhabi, a neighbour of teamLab Phenomena in the Saadiyat Cultural District (no Commons photo of teamLab itself)",
+     "fallback": true
+    }
+   ],
+   "geo": {
+    "lat": 24.5292,
+    "lng": 54.4048
+   },
    "areaId": "abu-dhabi"
   },
   "qasr-al-hosn": {
@@ -3444,6 +5699,36 @@
     "https://www.civitatis.com/en/abu-dhabi/qasr-al-hosn-ticket"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Qasr_al_Hosn_in_2019.jpg/1280px-Qasr_al_Hosn_in_2019.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Qasr_al_Hosn_in_2019.jpg",
+     "credit": "Peturrunar",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Qasr_al_Hosn_in_2019.jpg",
+     "caption": "Qasr Al Hosn fort, Abu Dhabi"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Qasr_Al_Hosn_in_Front_of_skyline.jpg/1280px-Qasr_Al_Hosn_in_Front_of_skyline.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/0/01/Qasr_Al_Hosn_in_Front_of_skyline.jpg",
+     "credit": "Aeroid",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Qasr_Al_Hosn_in_Front_of_skyline.jpg",
+     "caption": "Qasr Al Hosn watchtower against the city skyline"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Qasr_al-Hosn_%281%29.jpg/1280px-Qasr_al-Hosn_%281%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Qasr_al-Hosn_%281%29.jpg",
+     "credit": "Radosław Botev",
+     "license": "CC BY 3.0 pl",
+     "source": "https://commons.wikimedia.org/wiki/File:Qasr_al-Hosn_(1).jpg",
+     "caption": "Qasr Al Hosn"
+    }
+   ],
+   "geo": {
+    "lat": 24.48239,
+    "lng": 54.35482
+   },
    "areaId": "abu-dhabi"
   },
   "abrahamic-family-house": {
@@ -3484,6 +5769,28 @@
     "https://www.bayut.com/mybayut/the-abrahamic-family-house/"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Abrahamic_Family_House.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Abrahamic_Family_House.jpg",
+     "credit": "Shiela90",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Abrahamic_Family_House.jpg",
+     "caption": "Abrahamic Family House, Saadiyat Island"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Secretary_Blinken_Tours_the_Imam_Al-Tayeb_Mosque_at_the_Abrahamic_Family_House_%2853265432636%29.jpg/1280px-Secretary_Blinken_Tours_the_Imam_Al-Tayeb_Mosque_at_the_Abrahamic_Family_House_%2853265432636%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/af/Secretary_Blinken_Tours_the_Imam_Al-Tayeb_Mosque_at_the_Abrahamic_Family_House_%2853265432636%29.jpg",
+     "credit": "U.S. Department of State from United States",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Secretary_Blinken_Tours_the_Imam_Al-Tayeb_Mosque_at_the_Abrahamic_Family_House_(53265432636).jpg",
+     "caption": "Inside the Imam Al-Tayeb Mosque, Abrahamic Family House (official visit, 2023)"
+    }
+   ],
+   "geo": {
+    "lat": 24.53093,
+    "lng": 54.4061
+   },
    "areaId": "abu-dhabi"
   },
   "jubail-mangrove-park": {
@@ -3524,6 +5831,36 @@
     "https://www.propertyfinder.ae/blog/jubail-mangrove-park"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Jubail_Mangrove_Park_14_January.jpg/1280px-Jubail_Mangrove_Park_14_January.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/2/22/Jubail_Mangrove_Park_14_January.jpg",
+     "credit": "IndonesianMom",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Jubail_Mangrove_Park_14_January.jpg",
+     "caption": "Boardwalk path through Jubail Mangrove Park"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Jubail_Mangrove_Park_Abu_Dhabi_-_United_Arab_Emirates_Travelvlogus_Travel_To_The_World.jpg/1280px-Jubail_Mangrove_Park_Abu_Dhabi_-_United_Arab_Emirates_Travelvlogus_Travel_To_The_World.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/99/Jubail_Mangrove_Park_Abu_Dhabi_-_United_Arab_Emirates_Travelvlogus_Travel_To_The_World.jpg",
+     "credit": "Travelvlogus",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Jubail_Mangrove_Park_Abu_Dhabi_-_United_Arab_Emirates_Travelvlogus_Travel_To_The_World.jpg",
+     "caption": "Jubail Mangrove Park, Abu Dhabi"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Wings_Across_the_Waves.jpg/1280px-Wings_Across_the_Waves.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Wings_Across_the_Waves.jpg",
+     "credit": "George Antony",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Wings_Across_the_Waves.jpg",
+     "caption": "Western reef heron over the Jubail mangroves"
+    }
+   ],
+   "geo": {
+    "lat": 24.5467,
+    "lng": 54.4874
+   },
    "areaId": "abu-dhabi"
   },
   "sheikh-zayed-festival": {
@@ -3571,6 +5908,28 @@
     "https://blog.oneclickdrive.com/sheikh-zayed-festival-al-wathba-guide/"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/The_AFCENT_Band_performs_at_the_Sheikh_Zayed_Festival_%288882646%29.jpg/1280px-The_AFCENT_Band_performs_at_the_Sheikh_Zayed_Festival_%288882646%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/2/2f/The_AFCENT_Band_performs_at_the_Sheikh_Zayed_Festival_%288882646%29.jpg",
+     "credit": "U.S. Air Force photo by Senior Airman Sir Wyrick",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:The_AFCENT_Band_performs_at_the_Sheikh_Zayed_Festival_(8882646).jpg",
+     "caption": "Crowds watching a stage performance at the Sheikh Zayed Festival (Feb 2025)"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/The_AFCENT_Band_performs_at_the_Sheikh_Zayed_Festival_%288882638%29.jpg/1280px-The_AFCENT_Band_performs_at_the_Sheikh_Zayed_Festival_%288882638%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/41/The_AFCENT_Band_performs_at_the_Sheikh_Zayed_Festival_%288882638%29.jpg",
+     "credit": "U.S. Air Force photo by Senior Airman Sir Wyrick",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:The_AFCENT_Band_performs_at_the_Sheikh_Zayed_Festival_(8882638).jpg",
+     "caption": "A band performing at the Sheikh Zayed Festival, Al Wathba"
+    }
+   ],
+   "geo": {
+    "lat": 24.22156,
+    "lng": 54.68676
+   },
    "areaId": "abu-dhabi"
   },
   "al-fahidi-fort-museum": {
@@ -3611,6 +5970,36 @@
     "https://www.thenationalnews.com/arts-culture/2026/11/26/inside-al-fahidi-fort-museum-dubais-oldest-building-reopens-with-a-new-story-to-tell/"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/UAE_Dubai_Al_Fahidi_Fort_img1_asv2018-01.jpg/1280px-UAE_Dubai_Al_Fahidi_Fort_img1_asv2018-01.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/45/UAE_Dubai_Al_Fahidi_Fort_img1_asv2018-01.jpg",
+     "credit": "A.Savin",
+     "license": "FAL",
+     "source": "https://commons.wikimedia.org/wiki/File:UAE_Dubai_Al_Fahidi_Fort_img1_asv2018-01.jpg",
+     "caption": "Al Fahidi Fort, home of the museum"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Al_Fahidi_Fort_%28Dubai_Museum%29.jpg/1280px-Al_Fahidi_Fort_%28Dubai_Museum%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Al_Fahidi_Fort_%28Dubai_Museum%29.jpg",
+     "credit": "Jasonbalaba",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Fahidi_Fort_(Dubai_Museum).jpg",
+     "caption": "Al Fahidi Fort (Dubai Museum)"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Al_Fahidi_Fort_%28Dubai_Fort%29_%28Dubai_Museum%29_front_view.jpg/1280px-Al_Fahidi_Fort_%28Dubai_Fort%29_%28Dubai_Museum%29_front_view.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/88/Al_Fahidi_Fort_%28Dubai_Fort%29_%28Dubai_Museum%29_front_view.jpg",
+     "credit": "أمين علوان",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Fahidi_Fort_(Dubai_Fort)_(Dubai_Museum)_front_view.jpg",
+     "caption": "Front of Al Fahidi Fort"
+    }
+   ],
+   "geo": {
+    "lat": 25.26306,
+    "lng": 55.29722
+   },
    "areaId": "dubai-old"
   },
   "al-shindagha-museum": {
@@ -3653,6 +6042,36 @@
     "https://www.ticketstodo.com/activity/al-shindagha-museum-tickets"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Musuem_Al_Shindagha.jpg/1280px-Musuem_Al_Shindagha.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/58/Musuem_Al_Shindagha.jpg",
+     "credit": "Vaishnavi.vinodkumar",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Musuem_Al_Shindagha.jpg",
+     "caption": "Al Shindagha Museum, Dubai"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Al_shindaga_historical_museum.jpg/1280px-Al_shindaga_historical_museum.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/1/14/Al_shindaga_historical_museum.jpg",
+     "credit": "Akbarali",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_shindaga_historical_museum.jpg",
+     "caption": "Al Shindagha historical museum buildings"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/UAE_Dubai_Shindagha_village_img1_asv2018-01.jpg/1280px-UAE_Dubai_Shindagha_village_img1_asv2018-01.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/84/UAE_Dubai_Shindagha_village_img1_asv2018-01.jpg",
+     "credit": "A.Savin",
+     "license": "FAL",
+     "source": "https://commons.wikimedia.org/wiki/File:UAE_Dubai_Shindagha_village_img1_asv2018-01.jpg",
+     "caption": "Sheikh Saeed Al Maktoum House, Al Shindagha"
+    }
+   ],
+   "geo": {
+    "lat": 25.26802,
+    "lng": 55.29001
+   },
    "areaId": "dubai-old"
   },
   "etihad-museum": {
@@ -3695,6 +6114,36 @@
     "https://www.thenationalnews.com/arts-culture/2025/08/29/dubai-visit-etihad-museum-highlights/"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/UAE_flat_with_Etihad_Museum_in_background%2C_Dubai%2C_UAE.jpg/1280px-UAE_flat_with_Etihad_Museum_in_background%2C_Dubai%2C_UAE.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/d/dc/UAE_flat_with_Etihad_Museum_in_background%2C_Dubai%2C_UAE.jpg",
+     "credit": "Lxs",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:UAE_flat_with_Etihad_Museum_in_background,_Dubai,_UAE.jpg",
+     "caption": "The Union House flag with the Etihad Museum behind"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/In_the_museum.jpg/1280px-In_the_museum.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/ee/In_the_museum.jpg",
+     "credit": "دانية دروبي",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:In_the_museum.jpg",
+     "caption": "Inside the Etihad Museum"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Meeting_Room_-_Etihad_Museum%2C_Dubai%2C_UAE.jpg/1280px-Meeting_Room_-_Etihad_Museum%2C_Dubai%2C_UAE.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Meeting_Room_-_Etihad_Museum%2C_Dubai%2C_UAE.jpg",
+     "credit": "Lxs",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Meeting_Room_-_Etihad_Museum,_Dubai,_UAE.jpg",
+     "caption": "Room where the UAE union treaty was signed, Etihad Museum"
+    }
+   ],
+   "geo": {
+    "lat": 25.24139,
+    "lng": 55.26917
+   },
    "areaId": "dubai-jumeirah"
   },
   "al-seef": {
@@ -3738,6 +6187,36 @@
     "https://www.bayut.com/mybayut/marsa-al-seef-dubai"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Wind_Tower_House%2C_Al_Seef%2C_Dubai.jpg/1280px-Wind_Tower_House%2C_Al_Seef%2C_Dubai.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Wind_Tower_House%2C_Al_Seef%2C_Dubai.jpg",
+     "credit": "RPSkokie",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Wind_Tower_House,_Al_Seef,_Dubai.jpg",
+     "caption": "Wind-tower house at Al Seef"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Chokhi_Dhani%2C_Al_Seef.jpg/1280px-Chokhi_Dhani%2C_Al_Seef.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Chokhi_Dhani%2C_Al_Seef.jpg",
+     "credit": "RPSkokie",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Chokhi_Dhani,_Al_Seef.jpg",
+     "caption": "Heritage-style frontages along Al Seef"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Dubai_Al_Seef_on_UAE_National_Day_2022.jpg/1280px-Dubai_Al_Seef_on_UAE_National_Day_2022.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Dubai_Al_Seef_on_UAE_National_Day_2022.jpg",
+     "credit": "Ajamlu1982",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_Al_Seef_on_UAE_National_Day_2022.jpg",
+     "caption": "Al Seef on UAE National Day"
+    }
+   ],
+   "geo": {
+    "lat": 25.26509,
+    "lng": 55.30362
+   },
    "areaId": "dubai-old"
   },
   "mbr-library": {
@@ -3780,6 +6259,36 @@
     "https://www.khaleejtimes.com/travel/uae-attractions/dubais-mohammed-bin-rashid-library-opens-to-public-today-all-you-need-to-know"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Outside_Mohammed_Bin_Rashid_Library_-_WikiArabia_2022.jpg/1280px-Outside_Mohammed_Bin_Rashid_Library_-_WikiArabia_2022.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Outside_Mohammed_Bin_Rashid_Library_-_WikiArabia_2022.jpg",
+     "credit": "Anass Sedrati",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Outside_Mohammed_Bin_Rashid_Library_-_WikiArabia_2022.jpg",
+     "caption": "Mohammed bin Rashid Library, Al Jaddaf"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Mohammed_Bin_Rashid_Library_from_the_inside_-_WikiArabia_2022.jpg/1280px-Mohammed_Bin_Rashid_Library_from_the_inside_-_WikiArabia_2022.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Mohammed_Bin_Rashid_Library_from_the_inside_-_WikiArabia_2022.jpg",
+     "credit": "Anass Sedrati",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mohammed_Bin_Rashid_Library_from_the_inside_-_WikiArabia_2022.jpg",
+     "caption": "Inside the Mohammed bin Rashid Library"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Mohammed_bin_Rashid_Library.jpg/1280px-Mohammed_bin_Rashid_Library.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/97/Mohammed_bin_Rashid_Library.jpg",
+     "credit": "Leakingh",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mohammed_bin_Rashid_Library.jpg",
+     "caption": "Mohammed bin Rashid Library on Dubai Creek"
+    }
+   ],
+   "geo": {
+    "lat": 25.2209,
+    "lng": 55.3443
+   },
    "areaId": "dubai-old"
   },
   "dsf-drone-show": {
@@ -3820,6 +6329,39 @@
     "https://gulfnews.com/uae/dubai/dubai-shopping-festival-kicks-off-today-45-days-of-deals-drone-shows-and-events-1.500770782"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Fireworks_At_The_Walk_-_Dubai_Marina_%28Explored_February_07th_2020%29_-_Flickr_-_serbosca.jpg/1280px-Fireworks_At_The_Walk_-_Dubai_Marina_%28Explored_February_07th_2020%29_-_Flickr_-_serbosca.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Fireworks_At_The_Walk_-_Dubai_Marina_%28Explored_February_07th_2020%29_-_Flickr_-_serbosca.jpg",
+     "credit": "Sergio Boscaino from Busseto, Italy",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fireworks_At_The_Walk_-_Dubai_Marina_(Explored_February_07th_2020)_-_Flickr_-_serbosca.jpg",
+     "caption": "Fireworks at The Walk, JBR for the Dubai Shopping Festival 2020 closing (not the drone show)",
+     "fallback": true
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Jumeirah_Beach_Residence.jpg/1280px-Jumeirah_Beach_Residence.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Jumeirah_Beach_Residence.jpg",
+     "credit": "Abil Ahamed",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Jumeirah_Beach_Residence.jpg",
+     "caption": "JBR waterfront at night",
+     "fallback": true
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/The_Ain_Dubai.jpg/1280px-The_Ain_Dubai.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/7/72/The_Ain_Dubai.jpg",
+     "credit": "Roxy3115",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Ain_Dubai.jpg",
+     "caption": "Ain Dubai and Bluewaters lit up in the evening",
+     "fallback": true
+    }
+   ],
+   "geo": {
+    "lat": 25.07722,
+    "lng": 55.13487
+   },
    "areaId": "dubai-marina"
   },
   "house-of-wisdom": {
@@ -3859,6 +6401,11 @@
     "https://www.thenationalnews.com/arts-culture/books/2026/03/27/10-of-the-uaes-most-striking-libraries-from-qasr-al-watan-to-house-of-wisdom"
    ],
    "isNew": true,
+   "photos": [],
+   "geo": {
+    "lat": 25.299,
+    "lng": 55.466
+   },
    "areaId": "sharjah"
   },
   "sharjah-islamic-civilization": {
@@ -3902,6 +6449,36 @@
     "https://www.gulftoday.ae/news/2026/11/27/sharjah-museums-authority-marks-uaes-55th-eid-al-etihad-with-cultural-and-heritage-programmes"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Sharjah_Museum_of_Islamic_Civilisation_north-west_facade_%2822025908913%29.jpg/1280px-Sharjah_Museum_of_Islamic_Civilisation_north-west_facade_%2822025908913%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Sharjah_Museum_of_Islamic_Civilisation_north-west_facade_%2822025908913%29.jpg",
+     "credit": "SHAHID SIDDIQI from Dubai, United Arab Emirates",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sharjah_Museum_of_Islamic_Civilisation_north-west_facade_(22025908913).jpg",
+     "caption": "Sharjah Museum of Islamic Civilization"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Sharjah_Museum_of_Islamic_Civilization_17.jpg/1280px-Sharjah_Museum_of_Islamic_Civilization_17.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/1/15/Sharjah_Museum_of_Islamic_Civilization_17.jpg",
+     "credit": "EditQ",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sharjah_Museum_of_Islamic_Civilization_17.jpg",
+     "caption": "Inside the Sharjah Museum of Islamic Civilization"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Sharjah_Museum_of_Islamic_Civilization_19.jpg/1280px-Sharjah_Museum_of_Islamic_Civilization_19.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/3/30/Sharjah_Museum_of_Islamic_Civilization_19.jpg",
+     "credit": "EditQ",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sharjah_Museum_of_Islamic_Civilization_19.jpg",
+     "caption": "Gallery at the Sharjah Museum of Islamic Civilization"
+    }
+   ],
+   "geo": {
+    "lat": 25.36492,
+    "lng": 55.38922
+   },
    "areaId": "sharjah"
   },
   "al-fanar-al-seef": {
@@ -3943,6 +6520,36 @@
     "https://www.visitdubai.com/articles/emirati-food-in-dubai"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Al_Fanar_Seafood_Restaurant%2C_Al_Seef.jpg/1280px-Al_Fanar_Seafood_Restaurant%2C_Al_Seef.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Al_Fanar_Seafood_Restaurant%2C_Al_Seef.jpg",
+     "credit": "RPSkokie",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Fanar_Seafood_Restaurant,_Al_Seef.jpg",
+     "caption": "Al Fanar restaurant frontage at Al Seef"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Al_Fanar_Restaurant.jpg/1280px-Al_Fanar_Restaurant.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Al_Fanar_Restaurant.jpg",
+     "credit": "Sohail1308",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Fanar_Restaurant.jpg",
+     "caption": "Old-Dubai décor inside an Al Fanar restaurant (branch not stated)"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Al_Fanar_Restaurant_and_Cafe.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Al_Fanar_Restaurant_and_Cafe.jpg",
+     "credit": "Teeraza88",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Fanar_Restaurant_and_Cafe.jpg",
+     "caption": "Interior of Al Fanar Restaurant & Cafe"
+    }
+   ],
+   "geo": {
+    "lat": 25.2625,
+    "lng": 55.306
+   },
    "areaId": "dubai-old"
   },
   "al-ustad-kebab": {
@@ -3983,6 +6590,30 @@
     "https://www.thenationalnews.com/uae/uae-portrait-of-a-nation-the-kebab-king-of-old-dubai-1.811563"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Bazaar_in_Bur_Dubai_%284%29.jpg/1280px-Bazaar_in_Bur_Dubai_%284%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Bazaar_in_Bur_Dubai_%284%29.jpg",
+     "credit": "Radosław Botev",
+     "license": "CC BY 3.0 pl",
+     "source": "https://commons.wikimedia.org/wiki/File:Bazaar_in_Bur_Dubai_(4).jpg",
+     "caption": "Bur Dubai bazaar near Al Fahidi, a short walk from Al Ustad (no Commons photo of the restaurant)",
+     "fallback": true
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Bazaar_in_Bur_Dubai_%285%29.jpg/1280px-Bazaar_in_Bur_Dubai_%285%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Bazaar_in_Bur_Dubai_%285%29.jpg",
+     "credit": "Radosław Botev",
+     "license": "CC BY 3.0 pl",
+     "source": "https://commons.wikimedia.org/wiki/File:Bazaar_in_Bur_Dubai_(5).jpg",
+     "caption": "Bur Dubai bazaar lanes",
+     "fallback": true
+    }
+   ],
+   "geo": {
+    "lat": 25.2594,
+    "lng": 55.2978
+   },
    "areaId": "dubai-old"
   },
   "bu-qtair": {
@@ -4025,6 +6656,36 @@
     "https://www.eazydiner.com/dubai/bu-qtair-umm-suqeim-jumeirah-630743"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Bu_Qtair_Restaurant_%2832046167998%29.jpg/1280px-Bu_Qtair_Restaurant_%2832046167998%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Bu_Qtair_Restaurant_%2832046167998%29.jpg",
+     "credit": "Ankur P from Pune, India",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bu_Qtair_Restaurant_(32046167998).jpg",
+     "caption": "Bu Qtair Restaurant, Umm Suqeim"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Bu_Qtair_Restaurant_%2826253675861%29.jpg/1280px-Bu_Qtair_Restaurant_%2826253675861%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/41/Bu_Qtair_Restaurant_%2826253675861%29.jpg",
+     "credit": "tutu from Budapest, Hungary",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bu_Qtair_Restaurant_(26253675861).jpg",
+     "caption": "Bu Qtair, Dubai"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Bu_Qtair_Restaurant_%2825717145503%29.jpg/1280px-Bu_Qtair_Restaurant_%2825717145503%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Bu_Qtair_Restaurant_%2825717145503%29.jpg",
+     "credit": "tutu from Budapest, Hungary",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Bu_Qtair_Restaurant_(25717145503).jpg",
+     "caption": "Bu Qtair, Dubai"
+    }
+   ],
+   "geo": {
+    "lat": 25.1516,
+    "lng": 55.1982
+   },
    "areaId": "dubai-jumeirah"
   },
   "logma": {
@@ -4065,6 +6726,30 @@
     "https://www.visitdubai.com/articles/emirati-food-in-dubai"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Lugainat.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Lugainat.jpg",
+     "credit": "Jasmine57",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lugainat.jpg",
+     "caption": "Luqaimat, the Emirati sweet dumplings Logma is known for (not taken at Logma)",
+     "fallback": true
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Dubai_Mall%2C_2013_%28Ank_Kumar%29_04.jpg/1280px-Dubai_Mall%2C_2013_%28Ank_Kumar%29_04.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Dubai_Mall%2C_2013_%28Ank_Kumar%29_04.jpg",
+     "credit": "Ank Kumar",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_Mall,_2013_(Ank_Kumar)_04.jpg",
+     "caption": "Inside The Dubai Mall",
+     "fallback": true
+    }
+   ],
+   "geo": {
+    "lat": 25.1975,
+    "lng": 55.27917
+   },
    "areaId": "dubai-downtown"
   },
   "calicut-paragon": {
@@ -4105,6 +6790,21 @@
     "https://thenationalnews.com/lifestyle/food/2023/06/26/kerala-restaurant-paragon-ranks-11th-in-worlds-most-legendary-list"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Al_Karama_dubai_street.jpg/1280px-Al_Karama_dubai_street.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Al_Karama_dubai_street.jpg",
+     "credit": "Vicharam",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Karama_dubai_street.jpg",
+     "caption": "A street in Al Karama, the neighbourhood of Calicut Paragon (no Commons photo of the restaurant)",
+     "fallback": true
+    }
+   ],
+   "geo": {
+    "lat": 25.245,
+    "lng": 55.302
+   },
    "areaId": "dubai-old"
   },
   "karachi-darbar": {
@@ -4144,6 +6844,30 @@
     "https://wheretoeatdubai.pages.dev/cuisines/pakistani"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/AlKarama_Dubai.jpg/1280px-AlKarama_Dubai.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/5d/AlKarama_Dubai.jpg",
+     "credit": "Pravin Premkumar",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:AlKarama_Dubai.jpg",
+     "caption": "Al Karama, Dubai, home of the original Karachi Darbar (no Commons photo of the restaurant)",
+     "fallback": true
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Al_Karama.jpg/1280px-Al_Karama.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/3/36/Al_Karama.jpg",
+     "credit": "Liji Jinaraj",
+     "license": "CC BY-SA 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Karama.jpg",
+     "caption": "Al Karama, Bur Dubai",
+     "fallback": true
+    }
+   ],
+   "geo": {
+    "lat": 25.2455,
+    "lng": 55.3015
+   },
    "areaId": "dubai-old"
   },
   "al-mrzab": {
@@ -4183,6 +6907,30 @@
     "https://guide.michelin.com/en/abu-dhabi-emirate/abu-dhabi/restaurant/al-mrzab"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Machboos.JPG/1280px-Machboos.JPG",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/8/81/Machboos.JPG",
+     "credit": "Miansari66",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Machboos.JPG",
+     "caption": "Machboos, the spiced rice dish Emirati restaurants like Al Mrzab serve (not taken there)",
+     "fallback": true
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Harees.JPG/1280px-Harees.JPG",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Harees.JPG",
+     "credit": "Miansari66",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Harees.JPG",
+     "caption": "Harees, a traditional Emirati dish (not taken at Al Mrzab)",
+     "fallback": true
+    }
+   ],
+   "geo": {
+    "lat": 24.452,
+    "lng": 54.395
+   },
    "areaId": "abu-dhabi"
   },
   "meylas": {
@@ -4222,6 +6970,30 @@
     "https://hotels.com/go/united-arab-emirates/best-local-restaurants-abu-dhabi"
    ],
    "isNew": true,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Al_Raha_Beach%2C_Abu_Dhabi.jpg/1280px-Al_Raha_Beach%2C_Abu_Dhabi.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/1/15/Al_Raha_Beach%2C_Abu_Dhabi.jpg",
+     "credit": "Oleg Yunakov",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Raha_Beach,_Abu_Dhabi.jpg",
+     "caption": "Al Raha Beach, Abu Dhabi, where Meylas is (no Commons photo of the restaurant)",
+     "fallback": true
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Al_Bandar_Marina_Al_Raha_Abu_Dhabi.jpg/1280px-Al_Bandar_Marina_Al_Raha_Abu_Dhabi.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/90/Al_Bandar_Marina_Al_Raha_Abu_Dhabi.jpg",
+     "credit": "Xcuneo",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Bandar_Marina_Al_Raha_Abu_Dhabi.jpg",
+     "caption": "Al Bandar marina, Al Raha Beach",
+     "fallback": true
+    }
+   ],
+   "geo": {
+    "lat": 24.4483,
+    "lng": 54.6006
+   },
    "areaId": "abu-dhabi"
   },
   "g-arrive": {
@@ -5269,35 +8041,30 @@
    ]
   },
   "2026-12-17": {
-   "title": "Abu Dhabi · Saadiyat museums",
-   "note": "Car day: about 1h45 from Al Qusais, so leave by 8am to skip the worst traffic. Emirati breakfast at Meylas (Al Raha) on the way in. Guggenheim opened Dec 11 (AED 70). Saadiyat Museum Pass (AED 170) covers Louvre + Zayed National + Natural History — two museums is plenty for one day. Evening with friends at Sheikh Zayed Festival, Al Wathba (AED 10). Overnight in Abu Dhabi.",
+   "title": "Sharjah homecoming",
+   "note": "Zulfiya's city, seen properly: the Museum of Islamic Civilization, then the restored Heart of Sharjah lanes, House of Wisdom in the afternoon, and Al Majaz Waterfront at sunset. Dad can meet you there after work for dinner. About 20 min from home; avoid the 5–9pm border jam by staying in Sharjah for dinner.",
    "morning": [
-    "g-drive-adh",
-    "meylas"
+    "sharjah-islamic-civilization",
+    "heart-sharjah"
    ],
    "afternoon": [
-    "guggenheim-abu-dhabi",
-    "louvre"
+    "house-of-wisdom"
    ],
    "evening": [
-    "sheikh-zayed-festival",
-    "g-friends-dinner"
+    "al-majaz"
    ]
   },
   "2026-12-18": {
-   "title": "Abu Dhabi · Qasr Al Hosn & Grand Mosque",
-   "note": "Friday. Breakfast at Al Mrzab, then Qasr Al Hosn (where the city began). Jumu'ah at the Grand Mosque ~12:45 (worshippers free), visitor tour from 2:30pm (AED 10, book). Corniche at sunset, drive home (~1.5 hrs).",
-   "routeFrom": "none",
+   "title": "Friday brunch · Global Village",
+   "note": "Slow start and Jumu'ah (~12:45), then a proper Dubai Friday brunch. Global Village opens at 4pm. Dad finishes early on Fridays, so the whole family can come. Fridays are busy, so arrive near opening.",
    "morning": [
-    "al-mrzab",
-    "qasr-al-hosn"
+    "g-slow-morning"
    ],
    "afternoon": [
-    "grand-mosque"
+    "friday-brunch"
    ],
    "evening": [
-    "corniche",
-    "g-drive-back"
+    "global-village"
    ]
   },
   "2026-12-19": {
@@ -5327,35 +8094,8 @@
    ]
   },
   "2026-12-21": {
-   "title": "Sharjah homecoming",
-   "note": "Weekday, so Sharjah museums keep normal hours (on Fridays they only open 4–8pm). Home is right by the border, about 20 min to the Heart of Sharjah. Head in after 10am to miss the morning rush. Route: Islamic Civilization (AED 10) → Heart of Sharjah (Bait Al Naboodah exhibition runs until the end of Dec) → House of Wisdom (free). The family can join us at Al Majaz for sunset and dinner after work; allow extra time for evening border traffic.",
-   "morning": [
-    "sharjah-islamic-civilization",
-    "heart-sharjah"
-   ],
-   "afternoon": [
-    "house-of-wisdom"
-   ],
-   "evening": [
-    "al-majaz"
-   ]
-  },
-  "2026-12-22": {
-   "title": "Slow day · Global Village night",
-   "note": "Global Village opens 4pm; Tuesdays are families/couples/ladies only and weekday tickets are AED 25 — dad can join after work. Go at opening to beat the crowds; buy tickets online.",
-   "morning": [
-    "g-cafe-morning"
-   ],
-   "afternoon": [
-    "g-downtime"
-   ],
-   "evening": [
-    "global-village"
-   ]
-  },
-  "2026-12-23": {
-   "title": "Recharge · breakfast & hammam",
-   "note": "SMCCU cultural breakfast Wed 9am (AED 130, book ahead). Hammam afternoon — Talise Ottoman Spa's Wednesday Ladies Spa Day (AED 890) or a standard hammam; confirm the day when booking.",
+   "title": "Recharge · Emirati breakfast & hammam",
+   "note": "Cultural breakfast at SMCCU in Al Fahidi (Mondays 9am, book ahead), then a hammam afternoon. Pack an overnight bag for Abu Dhabi tomorrow.",
    "morning": [
     "smccu-breakfast"
    ],
@@ -5364,6 +8104,38 @@
    ],
    "evening": [
     "g-family-dinner-home"
+   ]
+  },
+  "2026-12-22": {
+   "title": "Abu Dhabi · Qasr Al Hosn, Grand Mosque, Corniche",
+   "note": "Leave around 9:30, after the morning rush (about 1h40 to Abu Dhabi). Qasr Al Hosn, his childhood city's oldest building, then the Grand Mosque from about 4pm so you see it at sunset (modest dress, Zulfiya needs a headscarf). Corniche walk and dinner with friends. Book one night near the Corniche or on Saadiyat.",
+   "hint": "Overnight in Abu Dhabi",
+   "morning": [
+    "g-drive-adh",
+    "qasr-al-hosn"
+   ],
+   "afternoon": [
+    "grand-mosque"
+   ],
+   "evening": [
+    "corniche",
+    "g-friends-dinner"
+   ]
+  },
+  "2026-12-23": {
+   "title": "Abu Dhabi · Saadiyat museums, drive home",
+   "note": "Breakfast, then the Louvre when it opens (10am), and the new Guggenheim next door in the afternoon. Drive back by 4:30, or after 8pm to dodge the evening jam. The Guggenheim's hours aren't published yet, so check before going.",
+   "hint": "Overnight in Abu Dhabi",
+   "routeFrom": "none",
+   "morning": [
+    "meylas",
+    "louvre"
+   ],
+   "afternoon": [
+    "guggenheim-abu-dhabi"
+   ],
+   "evening": [
+    "g-drive-back"
    ]
   },
   "2026-12-24": {
