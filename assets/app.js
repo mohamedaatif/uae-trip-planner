@@ -971,7 +971,7 @@ async function boot() {
     if (k === "log") S.log = Object.values(v || {});
     saveCache(); scheduleRender();
   }, errored);
-  listen("meta"); listen("trip"); listen("catalog", { heal: ["catalog", "areas", "trip", "meta"] }); listen("areas");
+  listen("meta"); listen("trip"); listen("catalog", { heal: ["catalog", "areas", "trip", "meta"] }); listen("areas", { heal: ["areas"] });
   listen("days", { heal: ["days"] }); listen("bookings"); listen("votes"); listen("comments"); listen("presence");
   api.onValue(api.query(R("log"), api.limitToLast(150)), (s) => { S.log = Object.values(s.val() || {}); scheduleRender(); });
   if (ui.view === "activity") loadSnapshots();

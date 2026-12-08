@@ -4,7 +4,7 @@
   "title": "UAE · December 2026",
   "startDate": "2026-12-13",
   "endDate": "2026-12-27",
-  "updatedAt": 1796700731772,
+  "updatedAt": 1796700961963,
   "updatedBy": "Claude (setup)"
  },
  "trip": {
@@ -81,7 +81,7 @@
     "Photograph the Burj Al Arab from the shoreline"
    ],
    "summary": "Free public beach in Umm Suqeim with direct views of the Burj Al Arab.",
-   "areaId": "dubai-downtown"
+   "areaId": "dubai-jumeirah"
   },
   "jbr-marina": {
    "area": "Dubai",
@@ -546,7 +546,7 @@
     "Ask questions in the open Q&A session"
    ],
    "summary": "One of the few mosques in the UAE open to non-Muslim visitors, run by the SMCCU under its 'Open Doors, Open Minds' programme.",
-   "areaId": "dubai-marina"
+   "areaId": "dubai-jumeirah"
   },
   "hammam-spa": {
    "area": "Dubai",
@@ -585,7 +585,7 @@
     "https://www.jumeirah.com/en/offers/category-offers/wellness/jumeirah-zabeel-saray/talise-ottoman-spa-offers",
     "https://issuu.com/jumeirahzs/docs/talise_ottoman_spa_menu_2025"
    ],
-   "areaId": "dubai-marina"
+   "areaId": "dubai-jumeirah"
   },
   "alserkal": {
    "area": "Dubai",
@@ -669,7 +669,7 @@
     "https://www.jumeirah.com/en/stay/dubai/jumeirah-mina-a-salam/experiences/abra-tours",
     "https://www.propertyfinder.ae/blog/souk-madinat-jumeirah/"
    ],
-   "areaId": "dubai-marina"
+   "areaId": "dubai-jumeirah"
   },
   "view-palm": {
    "area": "Dubai",
@@ -723,6 +723,8 @@
     "See the wheel's LED light show after dark"
    ],
    "summary": "The world's tallest observation wheel at 250 m on Bluewaters Island, with 48 air-conditioned cabins and a ~38-minute rotation.",
+   "status": "check",
+   "statusNote": "Reported temporarily closed in 2026 with no announced reopening date — check before planning.",
    "areaId": "dubai-marina"
   },
   "friday-brunch": {
@@ -761,7 +763,7 @@
     "https://www.khaleejtimes.com/uae/new-uae-weekend-thousands-visit-sharjah-aquarium-museums",
     "https://www.dubaitripguide.com/sheikh-mohammed-centre-for-cultural-understanding/"
    ],
-   "areaId": "dubai-marina"
+   "areaId": "dubai-jumeirah"
   },
   "ravis": {
    "area": "Dubai",
@@ -788,7 +790,7 @@
     "Finish with doodh patti chai"
    ],
    "summary": "A legendary no-frills Pakistani diner in Al Satwa, running since the late 1970s and beloved by residents and visiting celebrities alike.",
-   "areaId": "dubai-old"
+   "areaId": "dubai-jumeirah"
   },
   "arabian-tea-house": {
    "area": "Dubai",
@@ -845,7 +847,7 @@
     "Grab dessert from the pastry vendors"
    ],
    "summary": "A 43,000 sq ft food hall in Souk Al Bahar, Downtown Dubai, with 17 chef-led kitchens and three bars curated by Time Out's editors.",
-   "areaId": "dubai-old"
+   "areaId": "dubai-downtown"
   },
   "aquaventure": {
    "area": "Dubai",
@@ -901,7 +903,7 @@
     "Ride the chairlift for the view"
    ],
    "summary": "The Middle East's first indoor ski resort, inside Mall of the Emirates, with 22,500 sqm of real snow, five slopes including an indoor black run, and a Snow Park with sled",
-   "areaId": "dubai-downtown"
+   "areaId": "dubai-jumeirah"
   },
   "deep-dive": {
    "area": "Dubai",
@@ -1092,7 +1094,7 @@
     "Watch the reversed waterfalls at The Falls"
    ],
    "summary": "A 40,000 sq ft immersive light-and-sound park at Wafi City with 12 interactive zones — projection-mapped gardens, mirrored chambers and cosmic art you can walk through an",
-   "areaId": "dubai-jumeirah"
+   "areaId": "dubai-old"
   },
   "skydive": {
    "area": "Dubai",
@@ -1201,7 +1203,7 @@
     "Watch a feeding session"
    ],
    "summary": "An indoor tropical rainforest biodome at City Walk housing 3,000+ plants and animals across four levels — from canopy birds down to the flooded rainforest floor.",
-   "areaId": "dubai-downtown"
+   "areaId": "dubai-jumeirah"
   },
   "al-qudra-cycling": {
    "area": "Dubai",
@@ -2623,6 +2625,8 @@
     "Stop for mountain-view cafés on the descent"
    ],
    "summary": "Jebel Jais is the UAE's tallest mountain (1,934m), home to the Guinness-record Jebel Jais Flight — the world's longest zipline at 2,832m, launched belly-down in a 'superm",
+   "status": "check",
+   "statusNote": "Partially open from Dec 8, 2026: viewing deck (AED 20, booking required) and Red Rock BBQ only. The zipline, Via Ferrata and 1484 by Puro have no reopening date.",
    "areaId": "ras-al-khaimah"
   },
   "pearl-farm": {
@@ -3872,7 +3876,7 @@
     "https://thenationalnews.com/lifestyle/food/2023/06/26/kerala-restaurant-paragon-ranks-11th-in-worlds-most-legendary-list"
    ],
    "isNew": true,
-   "areaId": "dubai-jumeirah"
+   "areaId": "dubai-old"
   },
   "karachi-darbar": {
    "id": "karachi-darbar",
@@ -3910,7 +3914,7 @@
     "https://wheretoeatdubai.pages.dev/cuisines/pakistani"
    ],
    "isNew": true,
-   "areaId": "dubai-jumeirah"
+   "areaId": "dubai-old"
   },
   "al-mrzab": {
    "id": "al-mrzab",
@@ -4037,7 +4041,949 @@
    "hidden": true
   }
  },
- "areas": {},
+ "areas": {
+  "dubai-old": {
+   "id": "dubai-old",
+   "name": "Old Dubai",
+   "emirate": "Dubai",
+   "tagline": "Where Dubai began: creek, souks, wind-towers",
+   "summary": "Before the towers there was the Creek. On the Bur Dubai bank, the coral-stone lanes and wind-towers of Al Fahidi lead to Al Fahidi Fort, Dubai's oldest building, which reopened as a museum in late November 2026 after a multi-year restoration, and on to Al Shindagha, the UAE's largest heritage museum. A traditional abra ride crosses the water to Deira's spice, gold and perfume souks, while Al Seef's promenade wraps old-style architecture around creek-side cafés. Both of you grew up in trading-coast towns, and this is the part of Dubai that will feel most like those childhoods.",
+   "vibe": [
+    "heritage",
+    "bustling",
+    "atmospheric",
+    "walkable"
+   ],
+   "highlights": [
+    "Al Fahidi Fort Museum: Dubai's oldest building, reopened Nov 2026 with six galleries and 700+ artefacts (Dh25, includes the Coins Museum)",
+    "Al Shindagha Museum: 22 themed pavilions in restored heritage houses at the Creek mouth (10am–8pm, last entry 7pm)",
+    "Wandering the wind-tower lanes, courtyards and small galleries of Al Fahidi Historical Neighbourhood",
+    "Abra crossing between Bur Dubai and the Deira Old Souq stations",
+    "Deira Spice Souk, Gold Souk and the perfume lanes",
+    "Al Seef promenade at sunset, with dhows moored along the Creek",
+    "Bur Dubai Textile Souk under its wooden-arcaded roof"
+   ],
+   "eat": [
+    {
+     "name": "Al Fanar (Al Seef)",
+     "what": "Michelin-listed Emirati cooking in a 1960s-style setting, with a creek-view terrace"
+    },
+    {
+     "name": "Arabian Tea House (Al Fahidi)",
+     "what": "Courtyard café in the old quarter since 1997; Emirati breakfast trays, gahwa and karak"
+    },
+    {
+     "name": "Al Ustad Special Kabab",
+     "what": "Bur Dubai's Iranian kebab institution, serving the same yogurt-marinated grills since 1978"
+    },
+    {
+     "name": "Local House (Al Bastakiya)",
+     "what": "Arabian dishes, including camel biryani and mixed grills, in one of the area's oldest buildings"
+    }
+   ],
+   "tips": [
+    "Take the metro instead of driving: the Green Line stops at Al Fahidi, Al Ghubaiba and Al Ras. Parking near the Deira souks is scarce, and Al Seef has paid parking.",
+    "Mornings from about 9am are calmest for the museums. The souks are liveliest after 4pm, when it is also cooler for walking.",
+    "On Fridays many souk shops slow down or close around midday prayers (roughly 12–2pm). Museums keep their normal hours.",
+    "Dress modestly (shoulders and knees covered) in the souks and heritage areas.",
+    "The Dubai Shopping Festival runs 4 Dec 2026–17 Jan 2027, so expect crowded abra stations and souks on weekend evenings during your trip.",
+    "Haggling is normal in the souks. Gold is sold by weight, plus a separate making charge."
+   ],
+   "gettingThere": "15–20 min by taxi from Downtown, longer in evening traffic. Metro: Red Line to BurJuman, then the Green Line to Al Fahidi or Al Ghubaiba (Bur Dubai side) or Al Ras (Deira). Cross the Creek by abra.",
+   "bestFor": "A heritage day that links both your childhoods to the old trading-coast story.",
+   "geo": {
+    "lat": 25.2637,
+    "lng": 55.2972
+   },
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Al_Fahidi_Historical_Neighbourhood%2C_Dubai.jpg/1920px-Al_Fahidi_Historical_Neighbourhood%2C_Dubai.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/3/32/Al_Fahidi_Historical_Neighbourhood%2C_Dubai.jpg",
+     "credit": "Delta.jpg",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Fahidi_Historical_Neighbourhood,_Dubai.jpg",
+     "caption": "Wind-towers of the Al Fahidi Historical Neighbourhood"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Abra_ferry_boats%2C_Dubai_Creek.jpg/1920px-Abra_ferry_boats%2C_Dubai_Creek.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/1/10/Abra_ferry_boats%2C_Dubai_Creek.jpg",
+     "credit": "Jpbowen",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Abra_ferry_boats,_Dubai_Creek.jpg",
+     "caption": "Traditional abras waiting to cross Dubai Creek"
+    }
+   ],
+   "sources": [
+    "https://www.thenationalnews.com/arts-culture/2026/11/26/inside-al-fahidi-fort-museum-dubais-oldest-building-reopens-with-a-new-story-to-tell/",
+    "https://www.khaleejtimes.com/uae/dubai-al-fahidi-fort-reopens-today-700-artefacts",
+    "https://alshindagha.dubaiculture.gov.ae/en/PlanYourVisit/Pages/default.aspx",
+    "https://guide.michelin.com/en/dubai-emirate/dubai/restaurant/al-fanar",
+    "https://www.khaleejtimes.com/lifestyle/food/dubai-have-you-visited-these-emirati-restaurants-in-the-city?amp=1",
+    "https://cairoscene.com/LifeStyle/This-40-Year-Old-Kebab-House-in-Dubai-Has-an-Unofficial-Wall-of-Fame",
+    "https://www.wam.ae/en/article/c3kz7md-dubai-unveils-its-2027-retail-calendar",
+    "https://tradearabia.com/News/487977/Dubai-Shopping-Festival-returns-for-32nd-edition-from-December-4-to-January-17/TTN"
+   ],
+   "order": 0
+  },
+  "dubai-downtown": {
+   "id": "dubai-downtown",
+   "name": "Downtown & Business Bay",
+   "emirate": "Dubai",
+   "tagline": "Burj Khalifa, fountains and the glittering centre",
+   "summary": "Downtown is Dubai at its most superlative. The Burj Khalifa rises over the Dubai Fountain, the vast Dubai Mall sits at its feet, and the Boulevard loops past Souk Al Bahar and the Opera District. Next door, Business Bay's canal-side towers and the Dubai Water Canal boardwalk make a calmer evening stroll, and a short hop up Sheikh Zayed Road brings you to the calligraphy-wrapped Museum of the Future. During the late-December Shopping Festival this is the busiest, brightest corner of the city.",
+   "vibe": [
+    "iconic",
+    "glitzy",
+    "lively",
+    "family-friendly"
+   ],
+   "highlights": [
+    "At the Top, Burj Khalifa (levels 124/125). Book a sunset slot well ahead.",
+    "Dubai Fountain shows about every 30 minutes, roughly 6–11pm: free from the promenade, extra for the boardwalk or a lake abra ride",
+    "Dubai Mall's Aquarium & Underwater Zoo and indoor waterfall",
+    "Museum of the Future on Sheikh Zayed Road",
+    "Souk Al Bahar's arabesque arcades facing the Burj",
+    "Evening walk on the Dubai Water Canal boardwalk in Business Bay",
+    "Dubai Frame in Zabeel Park, 10 minutes away, framing old Dubai and new"
+   ],
+   "eat": [
+    {
+     "name": "Logma (Dubai Mall)",
+     "what": "Emirati café for luqaimat, khameer sandwiches and karak, on the mall's third floor near Fashion Avenue"
+    },
+    {
+     "name": "Karak House",
+     "what": "Casual Emirati comfort food and cheap karak, a few minutes from the Burj"
+    },
+    {
+     "name": "Operation: Falafel (The Boulevard)",
+     "what": "Quick, inexpensive Levantine street food. Easy for kids"
+    },
+    {
+     "name": "Em Sherif Café",
+     "what": "Polished Lebanese mezze and grills for a special family meal"
+    },
+    {
+     "name": "Al Baik (Dubai Mall)",
+     "what": "Saudi Arabia's cult fried-chicken chain, a favourite with kids"
+    }
+   ],
+   "tips": [
+    "Burj Khalifa time slots, especially around sunset, sell out days ahead in late December, so book online early.",
+    "Weekday mornings are calmest. Friday–Sunday evenings and Shopping Festival nights around the fountain are packed, so arrive 20–30 minutes before a show to get a promenade spot.",
+    "From the Burj Khalifa/Dubai Mall metro station, a long air-conditioned link bridge leads into the mall. Allow 10–15 minutes to walk to the fountain.",
+    "Mall parking is paid after a free period, and queues to exit after the evening shows can be long. A taxi or the metro is often quicker.",
+    "Malls ask for respectful dress (shoulders and knees covered)."
+   ],
+   "gettingThere": "You are probably staying nearby. Metro Red Line to Burj Khalifa/Dubai Mall or Business Bay. About 15–20 min by taxi from Old Dubai or Jumeirah.",
+   "bestFor": "Iconic skyline evenings and easy mall days with the kids.",
+   "geo": {
+    "lat": 25.1972,
+    "lng": 55.2744
+   },
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/The_Dubai_Fountain_%26_Burj_Khalifa_Pixabay.jpg/1920px-The_Dubai_Fountain_%26_Burj_Khalifa_Pixabay.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/b8/The_Dubai_Fountain_%26_Burj_Khalifa_Pixabay.jpg",
+     "credit": "Christian Raggini",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Dubai_Fountain_%26_Burj_Khalifa_Pixabay.jpg",
+     "caption": "Burj Khalifa above the Dubai Fountain lake at dusk"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Dubai_Skyline_mit_Burj_Khalifa_%28cropped%29.jpg/1920px-Dubai_Skyline_mit_Burj_Khalifa_%28cropped%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/46/Dubai_Skyline_mit_Burj_Khalifa_%28cropped%29.jpg",
+     "credit": "Tim Reckmann from Hamm, Deutschland",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_Skyline_mit_Burj_Khalifa_(cropped).jpg",
+     "caption": "Downtown and Business Bay skyline led by the Burj Khalifa"
+    }
+   ],
+   "sources": [
+    "https://www.khaleejtimes.com/travel/uae-attractions/dubai-fountain-a-complete-guide-to-free-show-timings-best-viewing-spots-ticket-options",
+    "https://thedubaimall.com/en/shop/logma",
+    "https://wheretoeatdubai.pages.dev/blog/best-halal-downtown-dubai",
+    "https://www.thenationalnews.com/lifestyle/food/al-baik-saudi-arabia-s-famous-chicken-brand-is-now-open-in-the-dubai-mall-1.1238537",
+    "https://www.wam.ae/en/article/c3kz7md-dubai-unveils-its-2027-retail-calendar"
+   ],
+   "order": 1
+  },
+  "dubai-jumeirah": {
+   "id": "dubai-jumeirah",
+   "name": "Jumeirah, City Walk & Al Quoz",
+   "emirate": "Dubai",
+   "tagline": "Beach villas, union history and warehouse art",
+   "summary": "Between Downtown and the Burj Al Arab, Jumeirah is low-rise Dubai: villa streets, public beaches and the cream-stone Jumeirah Mosque, one of the few mosques in Dubai open to non-Muslim visitors through guided tours. On Jumeirah Road, Union House and the Etihad Museum mark the spot where the UAE's founding rulers signed the federation in December 1971, a natural stop for a family with roots in two emirates. Inland, City Walk and the Al Wasl Road strip mix boutiques with cafés, and Al Quoz's Alserkal Avenue fills old warehouses with galleries and concept spaces.",
+   "vibe": [
+    "relaxed",
+    "local",
+    "creative",
+    "beachy"
+   ],
+   "highlights": [
+    "Etihad Museum and Union House, where the UAE was founded (daily 10am–8pm, last entry 7pm)",
+    "Jumeirah Mosque guided tours with the SMCCU (Sat–Thu, 10am and 2pm, none on Fridays)",
+    "Kite Beach and Jumeirah public beaches with Burj Al Arab views at sunset",
+    "Alserkal Avenue galleries, studios and cafés in Al Quoz",
+    "City Walk's open-air streets and The Green Planet indoor rainforest",
+    "Souk Madinat Jumeirah's waterways in the evening",
+    "Umm Suqeim fishing harbour, home of the Bu Qtair fish shack"
+   ],
+   "eat": [
+    {
+     "name": "Bu Qtair (Umm Suqeim)",
+     "what": "Famous no-frills fish shack. Pick fresh fish, pay by weight, and it is marinated and fried for you"
+    },
+    {
+     "name": "Arabian Tea House (Jumeirah)",
+     "what": "Jumeirah branch of the Emirati café, for breakfast trays, chebab pancakes and gahwa"
+    },
+    {
+     "name": "Allo Beirut (City Walk)",
+     "what": "Casual Lebanese street food: manakish, shawarma and grills"
+    },
+    {
+     "name": "KAVE (Alserkal Avenue)",
+     "what": "Restaurant, bookshop and grocery under one roof. Comfort food between galleries"
+    }
+   ],
+   "tips": [
+    "Jumeirah Mosque: no tours on Fridays. Register at the SMCCU desk 30 minutes before a session. Wear long, loose clothing, and women cover their hair.",
+    "Alserkal gallery opening days vary, and many close one day a week, so check before going.",
+    "Kite Beach is best from late afternoon to sunset. The beach is free, but nearby parking is paid and fills up on weekends.",
+    "Bu Qtair gets busy at peak meal times, so go before 1pm or early in the evening.",
+    "Late-December weekends are busy on Jumeirah Beach Road. Weekday mornings are calmer for the beach."
+   ],
+   "gettingThere": "10–20 min by car from Downtown along Al Wasl Road or Jumeirah Beach Road. Metro Red Line stations on Sheikh Zayed Road (e.g. Business Bay) are about a 10-minute taxi ride from most spots.",
+   "bestFor": "A slower local day: union history, the beach and a fish lunch.",
+   "geo": {
+    "lat": 25.2155,
+    "lng": 55.256
+   },
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Jumeirah_Mosque_-_panoramio_%282%29.jpg/1920px-Jumeirah_Mosque_-_panoramio_%282%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Jumeirah_Mosque_-_panoramio_%282%29.jpg",
+     "credit": "trolvag",
+     "license": "CC BY-SA 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Jumeirah_Mosque_-_panoramio_(2).jpg",
+     "caption": "Jumeirah Mosque's twin minarets"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Dubai_Alserkal_Avenue_2024-11-17.jpg/1920px-Dubai_Alserkal_Avenue_2024-11-17.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/4/44/Dubai_Alserkal_Avenue_2024-11-17.jpg",
+     "credit": "Fuzheado",
+     "license": "CC0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_Alserkal_Avenue_2024-11-17.jpg",
+     "caption": "Warehouse galleries at Alserkal Avenue, Al Quoz"
+    }
+   ],
+   "sources": [
+    "https://thebettervacation.com/dubai/jumeirah-mosque/amp/",
+    "https://pickyourtrail.com/attractions/dubai/etihad-museum-dubai",
+    "https://www.thenationalnews.com/arts-culture/2025/08/29/dubai-visit-etihad-museum-highlights",
+    "https://www.emirates.com/uk/english/dubai-experience/restaurants/2152/bu-qtair/",
+    "https://visitdubai.com/cs/places-to-visit/arabian-tea-house",
+    "https://www.bbcgoodfoodme.com/news/enjoy-lebanese-street-food-allo-beirut-city-walk-and-jbr/",
+    "https://www.bayut.com/mybayut/restaurants-alserkal-avenue/"
+   ],
+   "order": 2
+  },
+  "dubai-marina": {
+   "id": "dubai-marina",
+   "name": "Marina, JBR, Palm & Bluewaters",
+   "emirate": "Dubai",
+   "tagline": "Waterfront towers, beach walks and island views",
+   "summary": "Dubai's newer coast is a canyon of towers wrapped around a man-made marina, opening onto the sandy beach and outdoor promenade of JBR. Offshore, the Palm Jumeirah fans out into the Gulf with Atlantis at its crown and The View at The Palm halfway along the trunk. Bluewaters Island is home to the giant Ain Dubai wheel, which was reported temporarily closed in 2026 with no confirmed reopening date. This is the easiest part of Dubai for a pram-friendly evening walk, a beach morning and plenty of casual places to eat.",
+   "vibe": [
+    "coastal",
+    "modern",
+    "buzzy",
+    "outdoorsy"
+   ],
+   "highlights": [
+    "Dubai Marina Walk at dusk, plus a short water-taxi or dhow ride",
+    "JBR beach and the outdoor promenade of The Walk and The Beach",
+    "The View at The Palm observation deck for the Palm's full shape",
+    "Atlantis The Palm: Aquaventure waterpark and The Lost Chambers aquarium",
+    "Sunset on Palm West Beach",
+    "Dubai Tram and Palm Monorail rides, fun for kids",
+    "Bluewaters promenade. Ain Dubai was reported closed in 2026, so check its status first"
+   ],
+   "eat": [
+    {
+     "name": "Allo Beirut (JBR)",
+     "what": "Lebanese street food on The Walk with a big terrace, open around the clock"
+    },
+    {
+     "name": "Operation: Falafel (JBR)",
+     "what": "Budget-friendly falafel, saj and shawarma. Easy with kids"
+    },
+    {
+     "name": "Bait Maryam (JLT)",
+     "what": "Michelin Bib Gourmand 2026 home-style Levantine cooking, a short hop from the Marina"
+    }
+   ],
+   "tips": [
+    "Parking around JBR and the Marina is tight and paid. The Metro Red Line plus the Dubai Tram avoids the hassle.",
+    "JBR beach is busiest on weekend afternoons and Shopping Festival evenings. Weekday mornings are calm and good for swimming.",
+    "The Gulf is still comfortable for a swim in December. Swim at lifeguarded beach sections and wear modest swimwear, and cover up on the promenade.",
+    "Book Atlantis and Aquaventure tickets in advance for the holiday weeks.",
+    "Ain Dubai's opening status is uncertain, so check aindubai.com before planning around it."
+   ],
+   "gettingThere": "25–35 min by car from Downtown via Sheikh Zayed Road. Metro Red Line to the Marina/JLT stations, then the Dubai Tram. The Palm Monorail runs from the Palm Gateway station on the Palm's trunk, which has a tram connection.",
+   "bestFor": "Beach mornings and breezy waterfront evenings with the family.",
+   "geo": {
+    "lat": 25.079,
+    "lng": 55.139
+   },
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Dubai_Marina_Skyline.jpg/1920px-Dubai_Marina_Skyline.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Dubai_Marina_Skyline.jpg",
+     "credit": "Norlando Pobre",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dubai_Marina_Skyline.jpg",
+     "caption": "Dubai Marina towers across the water"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Vereinigte_Arabische_Emirate_-_Dubai_-_Palm_Jumeirah_und_Dubai_Marina_-_im_Vordergrund_das_Hotel_Atlantis_-_panoramio.jpg/1920px-Vereinigte_Arabische_Emirate_-_Dubai_-_Palm_Jumeirah_und_Dubai_Marina_-_im_Vordergrund_das_Hotel_Atlantis_-_panoramio.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Vereinigte_Arabische_Emirate_-_Dubai_-_Palm_Jumeirah_und_Dubai_Marina_-_im_Vordergrund_das_Hotel_Atlantis_-_panoramio.jpg",
+     "credit": "giggel",
+     "license": "CC BY 3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Vereinigte_Arabische_Emirate_-_Dubai_-_Palm_Jumeirah_und_Dubai_Marina_-_im_Vordergrund_das_Hotel_Atlantis_-_panoramio.jpg",
+     "caption": "Palm Jumeirah from the air, with Atlantis in the foreground and the Marina beyond"
+    }
+   ],
+   "sources": [
+    "https://curlytales.com/middle-east/experiences/ain-dubai-temporarily-closed-heres-how-to-check-your-bookings-refunds/",
+    "https://aindubai.com",
+    "https://www.bbcgoodfoodme.com/news/enjoy-lebanese-street-food-allo-beirut-city-walk-and-jbr/",
+    "https://wheretoeatdubai.pages.dev/blog/best-family-restaurants-jbr",
+    "https://guide.michelin.com/en/dubai-emirate/dubai/restaurant/bait-maryam",
+    "https://www.thenationalnews.com/lifestyle/food/2026/10/07/michelin-guide-dubai-2026-closed-restaurants-retain-stars-as-new-winners-emerge/"
+   ],
+   "order": 3
+  },
+  "dubai-expo": {
+   "id": "dubai-expo",
+   "name": "Expo City & South Dubai",
+   "emirate": "Dubai",
+   "tagline": "Expo legacy, family parks and the new train",
+   "summary": "The Expo 2020 site in Dubai South is now Expo City Dubai, a car-free district built around Al Wasl Plaza's giant projection dome. The public areas are free to wander. Legacy pavilions like Terra (sustainability) and Vision, Rashid's Adventures Playground and Taqa Island fill an easy family day. South Dubai also has Dubai Parks and Resorts, and Al Yalayis station, Dubai's Etihad Rail stop at Jumeirah Golf Estates since 30 September 2026, puts Abu Dhabi about an hour away by train. Global Village's 31st season (Oct 2026–May 2027) is a short drive inland in Dubailand.",
+   "vibe": [
+    "futuristic",
+    "spacious",
+    "family-friendly",
+    "green"
+   ],
+   "highlights": [
+    "Al Wasl Plaza and its projection dome (free entry)",
+    "Terra, the Sustainability Pavilion (about AED 100)",
+    "Vision Dubai pavilion (about AED 75) and the Expo 2020 Dubai Museum",
+    "Rashid's Adventures Playground and Taqa Island for younger kids",
+    "Global Village Season 31, with pavilions and street food from around the world (from 4pm)",
+    "Dubai Parks and Resorts theme parks",
+    "Etihad Rail from Al Yalayis station for a train day-trip to Abu Dhabi"
+   ],
+   "eat": [
+    {
+     "name": "Al Baik (Expo City)",
+     "what": "Saudi fried-chicken favourite in the Opportunity District, opposite the Saudi pavilion"
+    },
+    {
+     "name": "Grand Beirut (Expo City)",
+     "what": "Lebanese grills and mezze in Mangrove Quarter, Sustainability District"
+    },
+    {
+     "name": "PXB Café (Terra)",
+     "what": "Vegetarian café inside the Terra pavilion, handy mid-visit"
+    }
+   ],
+   "tips": [
+    "Expo City attractions run roughly 10am–6pm (last entry 5:15pm), so come in the morning. Public areas are free.",
+    "The Attractions Pass, which gives full-day access to several venues, is the best value if you plan to visit two or more pavilions.",
+    "A ticketed seasonal winter event takes over Al Wasl Plaza from 4–10pm, 11–31 Dec. Daytime visits avoid it and the evening crowds.",
+    "Expo City is car-free inside. Use the signposted car parks or the Metro Red Line's Expo 2020 station.",
+    "Global Village opens at 4pm and is packed on weekend and Shopping Festival nights. Arrive at opening or go midweek."
+   ],
+   "gettingThere": "35–45 min by car from Downtown via Sheikh Zayed Road (E11). The Metro Red Line runs direct to Expo 2020 station, about an hour from Downtown. Al Yalayis (Etihad Rail) is a 5-minute walk via footbridge from Jumeirah Golf Estates metro.",
+   "bestFor": "A relaxed, kid-led day out, plus the new train to Abu Dhabi.",
+   "geo": {
+    "lat": 24.9636,
+    "lng": 55.15
+   },
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Evening_Two_at_the_Expo_%2851733837998%29.jpg/1920px-Evening_Two_at_the_Expo_%2851733837998%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/50/Evening_Two_at_the_Expo_%2851733837998%29.jpg",
+     "credit": "Dennis Sylvester Hurd from Vancouver, Canada",
+     "license": "CC BY 2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Evening_Two_at_the_Expo_(51733837998).jpg",
+     "caption": "Under the trellis dome of Al Wasl Plaza, Expo City Dubai"
+    }
+   ],
+   "sources": [
+    "https://expocitydubai.com/en/things-to-do/",
+    "https://www.expocitydubai.com/en/eat-and-drink/",
+    "https://dubai.platinumlist.net/event-tickets/109164/winter-city-disney-present-once-upon-a-holiday",
+    "https://www.khaleejtimes.com/uae/dubai-global-village-open-october-14-season-31",
+    "https://www.khaleejtimes.com/uae/transport/etihad-rail-dubai-station-al-yalayis-now-open-landmarks-distance",
+    "https://mena.entrepreneur.com/business-news/etihad-rail-launches-passenger-service-linking-the-uaes-two-biggest-business-hubs-by-rail"
+   ],
+   "order": 4
+  },
+  "abu-dhabi": {
+   "id": "abu-dhabi",
+   "name": "Abu Dhabi",
+   "emirate": "Abu Dhabi",
+   "tagline": "The capital he grew up in, rediscovered",
+   "summary": "The capital he grew up in has changed shape. The Corniche still curves along the old city's waterfront, but Saadiyat Island's Cultural District can now fill days: the Louvre Abu Dhabi, Zayed National Museum (opened December 2025), the Natural History Museum Abu Dhabi, and the Frank Gehry-designed Guggenheim Abu Dhabi, which opens on 11 December 2026, two days before you arrive. Sheikh Zayed Grand Mosque's white marble domes remain the emotional centrepiece. Yas Island's theme parks and Al Maryah Island's promenades cover the fun and the food.",
+   "vibe": [
+    "grand",
+    "cultural",
+    "spacious",
+    "nostalgic"
+   ],
+   "highlights": [
+    "Sheikh Zayed Grand Mosque (visitor tickets since Sept 2026, free for worshippers and over-60s)",
+    "Zayed National Museum on Saadiyat, telling the UAE's own story",
+    "Guggenheim Abu Dhabi, opening 11 Dec 2026, the largest museum in the Guggenheim network",
+    "Louvre Abu Dhabi's 'rain of light' dome over the water",
+    "Natural History Museum Abu Dhabi and 'Stan' the T. rex",
+    "Qasr Al Hosn (the city's oldest stone building) and the Qasr Al Watan palace",
+    "Corniche beach and promenade at sunset",
+    "Yas Island: Ferrari World, Warner Bros. World and SeaWorld"
+   ],
+   "eat": [
+    {
+     "name": "Al Fanar (Yas Mall)",
+     "what": "Family-favourite Emirati restaurant at The Fountains, Yas Mall, with big sharing portions"
+    },
+    {
+     "name": "Meylas (Al Muneera, Al Raha Beach)",
+     "what": "Relaxed Emirati home-style breakfasts, snacks, tea and coffee. Suits all ages"
+    },
+    {
+     "name": "Mezlai (Emirates Palace)",
+     "what": "Fine-dining Emirati cuisine in a Bedouin-tent-style room (Wed–Sun)"
+    }
+   ],
+   "tips": [
+    "Grand Mosque on Fridays: open only 9–11:30am and 2:30–8:30pm. Buy visitor tickets online. Long, loose clothing, and headscarves for women.",
+    "The Guggenheim opens 11 Dec, so expect heavy demand in its first weeks and book timed tickets as early as possible.",
+    "Saadiyat's museums are linked by a walkway. With kids, two museums a day is plenty.",
+    "Etihad Rail from Dubai (Al Yalayis) arrives at Mohamed bin Zayed City station. Take a taxi from there to the Grand Mosque or Saadiyat.",
+    "Abu Dhabi's Darb road tolls apply at weekday peak hours, and rental cars bill them afterwards."
+   ],
+   "gettingThere": "1h20–1h45 by car from Downtown via E11. Etihad Rail runs from Al Yalayis station (5-min walk from Jumeirah Golf Estates metro) to Mohamed bin Zayed City in about an hour, then a taxi onward.",
+   "bestFor": "A homecoming day that mixes his childhood haunts with world-class new museums.",
+   "geo": {
+    "lat": 24.4539,
+    "lng": 54.3773
+   },
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Sheikh_Zayed_Mosque_Silhouette.jpg/1920px-Sheikh_Zayed_Mosque_Silhouette.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/0/01/Sheikh_Zayed_Mosque_Silhouette.jpg",
+     "credit": "PotatoWitch",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sheikh_Zayed_Mosque_Silhouette.jpg",
+     "caption": "Sheikh Zayed Grand Mosque silhouetted at sunset"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Abu_Dhabi_skyline_-_corniche_2.jpg/1920px-Abu_Dhabi_skyline_-_corniche_2.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/6/69/Abu_Dhabi_skyline_-_corniche_2.jpg",
+     "credit": "Sabithnav",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Abu_Dhabi_skyline_-_corniche_2.jpg",
+     "caption": "Abu Dhabi's Corniche skyline at night"
+    }
+   ],
+   "sources": [
+    "https://szgmc.gov.ae/en/FAQs",
+    "https://thenationalnews.com/news/uae/2026/09/17/sheikh-zayed-grand-mosque-abu-dhabi-visitor-entry-fee",
+    "https://www.khaleejtimes.com/uae/guggenheim-abu-dhabi-opening-date-december-11-2026-saadiyat-cultural-district",
+    "https://www.mediaoffice.abudhabi/en/arts-culture/department-of-culture-and-tourism-abu-dhabi-announces-opening-of-guggenheim-abu-dhabi-on-11-december-2026/",
+    "https://www.thenationalnews.com/arts-culture/2025/11/30/abu-dhabis-cultural-vision-enters-new-phase-with-two-landmark-museum-openings",
+    "https://www.factmagazines.com/uae/abu-dhabi/food-abu-dhabi/the-best-restaurants-in-abu-dhabi",
+    "https://www.etihad.com/en-it/abu-dhabi/dining-and-nightlife/meylas-abu-dhabi",
+    "https://www.opentable.com/r/mezlai-abu-dhabi",
+    "https://gulfnews.com/uae/transport/etihad-rail-passenger-train-completes-abu-dhabi-dubai-journey-1.500691485"
+   ],
+   "order": 5
+  },
+  "sharjah": {
+   "id": "sharjah",
+   "name": "Sharjah",
+   "emirate": "Sharjah",
+   "tagline": "Her home emirate: heritage, art and lagoons",
+   "summary": "The emirate she grew up in wears its culture openly: the restored coral-stone houses and souks of the Heart of Sharjah, a dense cluster of museums, and the Sharjah Art Foundation's courtyards. Around Khalid Lagoon, the fountains of Al Majaz Waterfront, the canal-side restaurants of Al Qasba and the butterfly house on Al Noor Island make for gentle family evenings, while Al Noor Mosque glows on the waterfront. Sharjah is an alcohol-free emirate with a public decency code. About an hour inland, Mleiha's Archaeological Centre and Fossil Rock reveal tens of thousands of years of human history in the dunes.",
+   "vibe": [
+    "cultural",
+    "traditional",
+    "family-oriented",
+    "unhurried"
+   ],
+   "highlights": [
+    "Heart of Sharjah heritage quarter: Souq Al Arsah, restored merchant houses and Al Hisn Fort",
+    "Sharjah Museum of Islamic Civilization",
+    "Al Noor Mosque (public visits Mon and Thu, 10–11am)",
+    "Al Noor Island's butterfly house and art installations",
+    "Evening fountains at Al Majaz Waterfront",
+    "Al Qasba canal promenade and restaurants",
+    "Sharjah Art Foundation's spaces around Al Mureijah",
+    "Mleiha Archaeological Centre and Fossil Rock, about 1 hr inland"
+   ],
+   "eat": [
+    {
+     "name": "Arabian Tea House (Heart of Sharjah)",
+     "what": "Courtyard café in Souq Al Shanasiyah for Emirati breakfast trays, khabisah and karak"
+    },
+    {
+     "name": "Shababeek (Al Qasba)",
+     "what": "Lebanese grills and mezze with canal views"
+    },
+    {
+     "name": "Turkish Village (Al Qasba)",
+     "what": "Family Turkish restaurant with outdoor seating and kid-friendly options"
+    },
+    {
+     "name": "Bystro Café (Mleiha Archaeological Centre)",
+     "what": "Café with desert views at the end of the Mleiha museum route. A bit pricey"
+    }
+   ],
+   "tips": [
+    "Sharjah's decency code is stricter than Dubai's. Cover shoulders and knees, and wear swimwear only on beaches and at pools.",
+    "On Fridays many museums open only in the afternoon (Mleiha: 4–8pm). Al Noor Mosque public visits are Mondays and Thursdays only.",
+    "Traffic between Dubai and Sharjah is notorious at rush hours (roughly 7–10am and 5–9pm). Travel mid-morning or late evening.",
+    "Al Noor Island and Al Majaz are best after 4pm, when it is cool and lit up. Food on Al Noor Island is limited, so eat at Al Qasba.",
+    "Check times before heading to Mleiha. The Archaeological Centre is open 8am–8pm Sat–Thu, and fees have varied between sources."
+   ],
+   "gettingThere": "30–60 min by car or taxi from Downtown via E11 or E311, depending heavily on traffic. No metro link. Mleiha is about an hour further inland via the E102/E55 roads.",
+   "bestFor": "Her homecoming: heritage souks by day, lagoon lights by night.",
+   "geo": {
+    "lat": 25.3575,
+    "lng": 55.387
+   },
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/AL_NOORISLAND_AND_SHARJAH_AL_MAJAZ.jpg/1920px-AL_NOORISLAND_AND_SHARJAH_AL_MAJAZ.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/3/3d/AL_NOORISLAND_AND_SHARJAH_AL_MAJAZ.jpg",
+     "credit": "SHARON VISHAKHAM",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:AL_NOORISLAND_AND_SHARJAH_AL_MAJAZ.jpg",
+     "caption": "Sharjah's Al Majaz skyline across Khalid Lagoon"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Heart_of_sharjah_.jpg/1920px-Heart_of_sharjah_.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/98/Heart_of_sharjah_.jpg",
+     "credit": "Wael Mohammed Al-Masri",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Heart_of_sharjah_.jpg",
+     "caption": "Restored coral-stone buildings in the Heart of Sharjah"
+    }
+   ],
+   "sources": [
+    "https://bayut.com/mybayut/museums-heritage-sites-historic-areas-sharjah",
+    "https://planetware.com/tourist-attractions-/sharjah-city-uae-sha-sharj.htm",
+    "https://www.ghmhotels.com/en/the-chedi-al-bait-sharjah/destination/art-culture/",
+    "https://comingsoon.ae/venues/arabian-tea-house-sharjah",
+    "https://www.lonelyplanet.com/articles/sharjah-for-foodies",
+    "https://www.propertyfinder.ae/blog/?p=177958",
+    "https://wanderlog.com/place/details/18083/mleiha-archaeological-centre"
+   ],
+   "order": 6
+  },
+  "hatta": {
+   "id": "hatta",
+   "name": "Hatta",
+   "emirate": "Dubai",
+   "tagline": "Dubai's mountain enclave of dams and wadis",
+   "summary": "Tucked into the Hajar Mountains, Hatta is Dubai's highland exclave: turquoise dam water ringed by jagged brown peaks, date-palm wadis and a reconstructed mountain heritage village with stone watchtowers. Kayaks, pedal boats and paddleboards glide across Hatta Dam, and Hatta Wadi Hub adds zip-lining, archery, wall-climbing and tube slides. December's cool, clear days are the ideal time, and it is a classic weekend escape for UAE families.",
+   "vibe": [
+    "mountainous",
+    "adventurous",
+    "scenic",
+    "fresh-air"
+   ],
+   "highlights": [
+    "Kayaking, pedal-boating or paddleboarding on Hatta Dam",
+    "Hatta Wadi Hub: zip lines, archery, wall-climbing and tube sliding",
+    "Hatta Heritage Village and its watchtowers",
+    "Mountain-bike and hiking trails around the Hub",
+    "Sunset views over the dam's reservoir",
+    "Hatta's tourist bus loop linking the dam, Wadi Hub and Heritage Village"
+   ],
+   "eat": [
+    {
+     "name": "Tanoor Restaurant",
+     "what": "Long-standing, traditional local restaurant and a reliable lunch stop"
+    },
+    {
+     "name": "Hatta Wild Café (Hatta Wadi Hub)",
+     "what": "Café at the adventure hub, convenient between activities"
+    },
+    {
+     "name": "Al Hajarain Restaurant",
+     "what": "Simple local eatery on Visit Hatta's official restaurant list"
+    },
+    {
+     "name": "Janam Restaurant",
+     "what": "Casual local restaurant on Visit Hatta's dining list"
+    }
+   ],
+   "tips": [
+    "Leave Dubai by 7–8am. Dam kayaks and parking fill up by late morning on weekends.",
+    "Kayak, pedal-boat and Wadi Hub activities are paid separately. Wear closed shoes for the dam steps.",
+    "Mountain evenings get chilly in December, so bring layers for the kids.",
+    "No car? The RTA Hatta Express (H02) runs from Dubai Mall bus station, AED 25 each way, about every 2 hours from 7am to 7pm.",
+    "Late-December weekends and Shopping Festival events (including a glow run in Hatta) draw crowds. A weekday visit is quieter."
+   ],
+   "gettingThere": "About 1h15–1h30 by car from Downtown via the E44 Dubai–Hatta road. Or take the Hatta Express bus H02 from Dubai Mall (AED 25), then the local tourist bus loop.",
+   "bestFor": "An active mountain day: paddling, zip lines and cool air.",
+   "geo": {
+    "lat": 24.805,
+    "lng": 56.125
+   },
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Spectacular_view_of_Hatta_Dam_surrounded_by_mountains.jpg/1920px-Spectacular_view_of_Hatta_Dam_surrounded_by_mountains.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/54/Spectacular_view_of_Hatta_Dam_surrounded_by_mountains.jpg",
+     "credit": "Clintonrebeiro",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Spectacular_view_of_Hatta_Dam_surrounded_by_mountains.jpg",
+     "caption": "Hatta Dam's turquoise reservoir in the Hajar Mountains"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/A_view_of_the_Hatta_Mountains_in_Hatta_Dam.jpg/1920px-A_view_of_the_Hatta_Mountains_in_Hatta_Dam.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/b/bc/A_view_of_the_Hatta_Mountains_in_Hatta_Dam.jpg",
+     "credit": "Chuck202",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:A_view_of_the_Hatta_Mountains_in_Hatta_Dam.jpg",
+     "caption": "Peaks rising around the Hatta Dam lake"
+    }
+   ],
+   "sources": [
+    "https://visithatta.com/en/dine-and-shop/local-restaurants",
+    "https://headout.com/hatta-wadi-hub/hatta-heritage-guided-tour-with-kayaking-at-hatta-dam-e-31012",
+    "https://bayut.com/mybayut/things-to-do-in-hatta",
+    "https://www.khaleejtimes.com/uae/transport/dh25-dubai-bus-ride-to-hatta-how-long-it-takes-where-to-catch-express-service?amp=1",
+    "https://www.virginradiodubai.com/trending/uae/new-express-bus-from-dubai-to-hatta-launched",
+    "https://tradearabia.com/News/487977/Dubai-Shopping-Festival-returns-for-32nd-edition-from-December-4-to-January-17/TTN"
+   ],
+   "order": 7
+  },
+  "al-ain": {
+   "id": "al-ain",
+   "name": "Al Ain",
+   "emirate": "Abu Dhabi",
+   "tagline": "The Garden City of oases and forts",
+   "summary": "Abu Dhabi's inland 'Garden City' is the UAE's oasis heartland, a UNESCO World Heritage city of falaj-watered palm groves, mud-brick forts and Bronze Age tombs, closely tied to the early life and rule of Sheikh Zayed. Shaded paths wind through Al Ain Oasis, the UAE's oldest museum, Al Ain Museum, reopened in October 2025 after a major redevelopment, and the switchback road up Jebel Hafeet ends with sunset views across the plain. For a family that grew up on the coast, it shows a gentler, greener side of the country.",
+   "vibe": [
+    "green",
+    "historic",
+    "peaceful",
+    "slow-paced"
+   ],
+   "highlights": [
+    "Al Ain Oasis's shaded falaj walks (free)",
+    "Al Ain Museum and Sultan Fort, reopened Oct 2025 with live excavations on the visitor route",
+    "Al Jahili Fort",
+    "Qasr Al Muwaiji, a restored mud-brick fort",
+    "Jebel Hafeet's mountain road at sunset, plus Green Mubazzarah park at its foot",
+    "Hili Archaeological Park's Bronze Age tomb",
+    "Al Ain Zoo for the kids",
+    "Al Ain camel market (go early)"
+   ],
+   "eat": [
+    {
+     "name": "Al Fanar (Al Jimi)",
+     "what": "Family-run Emirati restaurant with a 1960s-nostalgia setting, near Souq Al Zafarana"
+    },
+    {
+     "name": "Em Sherif Deli (Al Mutarid Lifestyle Centre)",
+     "what": "Casual Lebanese deli, its first branch outside Dubai (opened 2026)"
+    },
+    {
+     "name": "Qasr Al Mansaf",
+     "what": "Jordanian mansaf and grills, good for a big family meal"
+    }
+   ],
+   "tips": [
+    "Start by 8am to fit in the camel market, the oasis and the forts before lunch, then drive up Jebel Hafeet for sunset.",
+    "Al Ain Oasis, Al Jahili Fort, Qasr Al Muwaiji and Hili Archaeological Park are free to enter.",
+    "Check Friday hours before you go, since some heritage sites open later around midday prayers.",
+    "Jebel Hafeet's road has viewpoints but little shade or food. Fill the tank and bring water.",
+    "Dress modestly in the oasis, souqs and forts."
+   ],
+   "gettingThere": "About 1h30 by car from Downtown via the E66 Dubai–Al Ain road. Intercity buses exist, but a car is far easier for hopping between sites.",
+   "bestFor": "A calm heritage day trip with palm-grove walks and a mountain sunset.",
+   "geo": {
+    "lat": 24.2147,
+    "lng": 55.766
+   },
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Falaj_in_Al_Ain_Oasis.jpg/1920px-Falaj_in_Al_Ain_Oasis.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Falaj_in_Al_Ain_Oasis.jpg",
+     "credit": "Flounder Lee",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Falaj_in_Al_Ain_Oasis.jpg",
+     "caption": "A falaj channel running through the palm groves of Al Ain Oasis"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Jebel_hafeet_wide_shot.jpg/1920px-Jebel_hafeet_wide_shot.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Jebel_hafeet_wide_shot.jpg",
+     "credit": "Zainmaniyar",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Jebel_hafeet_wide_shot.jpg",
+     "caption": "The winding road up Jebel Hafeet"
+    }
+   ],
+   "sources": [
+    "https://www.hostelworld.com/blog/?p=1304978",
+    "https://visitabudhabi.ae/en/plan-your-trip/article-hub/the-ancient-world-of-al-ain-abu-dhabis-unesco-heritage",
+    "https://gulfnews.com/uae/people/al-ain-museum-reopens-blending-heritage-with-innovation-1.500317882",
+    "https://www.thenationalnews.com/arts-culture/2025/10/15/al-ain-museum-to-reopen-following-extensive-redevelopment",
+    "https://www.alfanarrestaurant.com/al-ain",
+    "https://www.khaleejtimes.com/lifestyle/restaurant-reviews/em-sherif-deli-al-ain",
+    "https://engineering.careem.com/posts/careem-food-al-ain"
+   ],
+   "order": 8
+  },
+  "desert": {
+   "id": "desert",
+   "name": "Desert & Conservation Reserves",
+   "emirate": "Dubai",
+   "tagline": "Red dunes, oryx and starlit desert nights",
+   "summary": "Beyond the city's last roundabouts, Dubai and Sharjah give way to rolling red-gold dunes. Al Marmoom Desert Conservation Reserve, the UAE's first unfenced reserve and about a tenth of Dubai's land, wraps around the Al Qudra Lakes, where waterbirds gather and cyclists ride the desert track. The Dubai Desert Conservation Reserve off the Hatta road protects Arabian oryx and gazelles and can be visited only with a small number of licensed operators. Sharjah's Mleiha and Fossil Rock add archaeology to the dunes. For the ultimate sand sea, Liwa's Moreeb Dune hosts the Liwa International Festival from 11 December 2026 to 2 January 2027.",
+   "vibe": [
+    "wild",
+    "serene",
+    "adventurous",
+    "starry"
+   ],
+   "highlights": [
+    "Sunrise or sunset at the Al Qudra Lakes in Al Marmoom",
+    "Al Qudra cycle track through the dunes",
+    "Conservation safari in the Dubai Desert Conservation Reserve with a licensed operator (oryx and gazelles)",
+    "Bab Al Shams desert resort and the Al Hadheerah dinner show",
+    "Fossil Rock and the Mleiha Archaeological Centre (Sharjah)",
+    "Liwa International Festival at Moreeb Dune (11 Dec 2026–2 Jan 2027): dune races, falcon racing, family village",
+    "Stargazing away from the city lights"
+   ],
+   "eat": [
+    {
+     "name": "Al Hadheerah (Bab Al Shams)",
+     "what": "Open-air Arabic buffet in a fort-style desert setting with live entertainment (from about AED 399)"
+    },
+    {
+     "name": "Al Faya Retreat restaurant (Mleiha)",
+     "what": "Restaurant in a restored 1960s building near Fossil Rock"
+    },
+    {
+     "name": "Bystro Café (Mleiha Archaeological Centre)",
+     "what": "Café with desert views after the museum"
+    }
+   ],
+   "tips": [
+    "Camping, bonfires, barbecues and dog-walking are banned at Al Qudra Lake itself (AED 500 fine). Use designated areas only.",
+    "You cannot self-drive inside the Dubai Desert Conservation Reserve. Book with one of its licensed operators.",
+    "Drive on the dunes only with a 4x4, recovery gear and a second car. A guided safari is far safer with kids.",
+    "December desert nights get cold, so pack fleeces and blankets.",
+    "Liwa is about 3.5–4 hours from Dubai and very busy on festival weekends. Treat it as an overnight trip."
+   ],
+   "gettingThere": "Al Qudra Lakes: about 45 min by car from Downtown via Al Qudra Road. Dubai Desert Conservation Reserve: about 45–60 min via the E44 Hatta road. Mleiha and Fossil Rock: about 1 hr. Liwa: about 3.5–4 hrs via E11 and Abu Dhabi's Al Dhafra region. No public transport.",
+   "bestFor": "Golden-hour dunes, wildlife spotting and a memorable desert dinner.",
+   "geo": {
+    "lat": 24.8389,
+    "lng": 55.3743
+   },
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/A_herd_of_Arabian_Oryx_in_Dubai_Desert_Conservation_Reserve_Picture_02.jpg/1920px-A_herd_of_Arabian_Oryx_in_Dubai_Desert_Conservation_Reserve_Picture_02.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/0/0c/A_herd_of_Arabian_Oryx_in_Dubai_Desert_Conservation_Reserve_Picture_02.jpg",
+     "credit": "Sobiarahim",
+     "license": "CC BY 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:A_herd_of_Arabian_Oryx_in_Dubai_Desert_Conservation_Reserve_Picture_02.jpg",
+     "caption": "Arabian oryx in the Dubai Desert Conservation Reserve"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Sunset_captured_on_Dubai_Dunes_%28Wide_Angle%29.jpg/1920px-Sunset_captured_on_Dubai_Dunes_%28Wide_Angle%29.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Sunset_captured_on_Dubai_Dunes_%28Wide_Angle%29.jpg",
+     "credit": "iMahesh",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sunset_captured_on_Dubai_Dunes_(Wide_Angle).jpg",
+     "caption": "Sunset over Dubai's red dunes"
+    }
+   ],
+   "sources": [
+    "https://www.wikipedia.org/wiki/Al_Marmoom",
+    "https://www.khaleejtimes.com/nation/dubai/no-more-camping-barbecue-at-al-qudra-lake-in-dubai",
+    "https://gulfnews.com/uae/environment/ban-on-camping-bonfire-barbecue-dog-walking-in-al-qudra-lake-1.2139118",
+    "https://www.businessdubai.ae/blogs/desert-safari-tour-operator-dubai",
+    "https://www.arabian-adventures.com/ae/english/sustainable-tourism.html",
+    "https://eatapp.co/al-hadheerah-bab-al-shams-desert-resort",
+    "https://www.khaleejtimes.com/shurooq-expand-al-faya-retreat-five-rooms-twenty",
+    "https://www.wam.ae/en/article/c2szuiq-liwa-international-festival-2027-take-place-dhafra",
+    "https://gulfnews.com/uae/abu-dhabi/liwa-festival-2027-dates-nitro-circus-and-top-attractions-in-abu-dhabi-1.500715332"
+   ],
+   "order": 9
+  },
+  "fujairah": {
+   "id": "fujairah",
+   "name": "Fujairah & the East Coast",
+   "emirate": "Fujairah",
+   "tagline": "Where the Hajar Mountains meet the sea",
+   "summary": "Across the Hajar Mountains, the UAE's only coast on the Gulf of Oman feels a world away from Dubai: craggy peaks drop to long, quieter beaches and clearer water. Al Bidya Mosque, a small four-domed mosque thought to be the oldest in the UAE, sits beneath its hilltop watchtowers, and Fujairah's restored fort guards the old town. Snorkelling off Snoopy Island and Dibba Rock turns it into a full day or an easy overnight. In the north, Dibba is shared by three jurisdictions: Fujairah, Sharjah and Oman's Musandam.",
+   "vibe": [
+    "rugged",
+    "coastal",
+    "quiet",
+    "historic"
+   ],
+   "highlights": [
+    "Al Bidya Mosque and its hilltop watchtowers",
+    "Fujairah Fort and the old town around it",
+    "Sheikh Zayed Mosque, Fujairah, one of the country's largest mosques",
+    "Snorkelling at Snoopy Island (Al Aqah)",
+    "Dibba Rock reefs and dhow cruises toward Musandam's fjords",
+    "Khor Fakkan corniche and Al Rafisah Dam on the drive down the coast",
+    "Masafi 'Friday Market' roadside stalls for pottery, plants and rugs"
+   ],
+   "eat": [
+    {
+     "name": "Al Meshwar (Fujairah city)",
+     "what": "Popular Lebanese/Arabic restaurant known for its mixed grill, with a ground-floor café"
+    },
+    {
+     "name": "Al Hamoor (Dibba)",
+     "what": "Well-known, budget-friendly family seafood restaurant"
+    },
+    {
+     "name": "Emirates Sea Restaurant (Fujairah)",
+     "what": "Local seafood spot on the coast for grilled hammour and prawns"
+    }
+   ],
+   "tips": [
+    "Snorkelling is best Oct–Apr, and mornings are calmest. Book boats to Snoopy Island through the Al Aqah beach hotels or operators.",
+    "Al Bidya Mosque is an active mosque. Visit outside prayer times, especially Friday midday, take shoes off, and women should cover their hair.",
+    "Allow about 2 hours to Dibba over the mountain roads, and fuel up before leaving.",
+    "Musandam trips cross into Oman, so bring passports and check current entry rules before booking.",
+    "Late-December weekends bring Dubai crowds to Al Aqah's beaches. Weekdays are noticeably quieter."
+   ],
+   "gettingThere": "About 1h30 to Fujairah city and 2h to Dibba by car from Downtown via E611 and the mountain roads through Masafi. Etihad Rail also links Dubai (Al Yalayis) with Fujairah. Check current timetables.",
+   "bestFor": "A scenic east-coast escape: old mosques, forts and reef snorkelling.",
+   "geo": {
+    "lat": 25.1288,
+    "lng": 56.3265
+   },
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Al-Bidya_Mosque.jpg/1920px-Al-Bidya_Mosque.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Al-Bidya_Mosque.jpg",
+     "credit": "Dashauvarkina8",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Al-Bidya_Mosque.jpg",
+     "caption": "Al Bidya Mosque below its hilltop watchtower"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Fujairah_Fort_evening_view.jpg/1920px-Fujairah_Fort_evening_view.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Fujairah_Fort_evening_view.jpg",
+     "credit": "Jpbowen",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fujairah_Fort_evening_view.jpg",
+     "caption": "Fujairah Fort in the evening light"
+    }
+   ],
+   "sources": [
+    "https://www.traveldojo.com/fujairah",
+    "https://www.traveldojo.com/dibba-al-fujairah",
+    "https://www.propertyfinder.ae/blog/?p=178042",
+    "https://www.bayut.com/mybayut/dibba-fujairah-restaurants-cafes/",
+    "https://uk.trip.com/travel-guide/foods/Fujairah-1664-restaurant/Al%20Meshwar%20Restaurant-19877598",
+    "https://insurancemarket.ae/lifestyle/a-guide-to-the-6-best-restaurants-in-fujairah",
+    "https://gulfnews.com/uae/transport/etihad-rail-reveals-first-passenger-routes-linking-abu-dhabi-dubai-and-fujairah-1.500415431"
+   ],
+   "order": 10
+  },
+  "ras-al-khaimah": {
+   "id": "ras-al-khaimah",
+   "name": "Ras Al Khaimah",
+   "emirate": "Ras Al Khaimah",
+   "tagline": "Highest peak, hill forts and pearling past",
+   "summary": "The UAE's northernmost emirate packs the country's highest mountain, Jebel Jais, alongside mangrove creeks, a heritage ghost town and a long resort coastline. Jebel Jais is only partly open this season. Heavy rain in December 2025 damaged its roads, and from 8 December 2026 only the viewing deck and Red Rock BBQ have reopened, by advance booking. The zipline and 1484 by Puro have no confirmed reopening date. On the plain, the abandoned coral-stone pearling village of Al Jazirat Al Hamra and the hilltop Dhayah Fort tell the story of the old coast.",
+   "vibe": [
+    "mountainous",
+    "historic",
+    "laid-back",
+    "coastal"
+   ],
+   "highlights": [
+    "Jais Viewing Deck Park (Dh20, pre-booked: 8am–5pm until 13 Dec, then until 7pm)",
+    "Al Jazirat Al Hamra, an abandoned pearling and fishing village",
+    "Climbing Dhayah Fort's 239 steps at sunset",
+    "Suwaidi Pearls farm boat tour on the lagoon",
+    "Al Marjan Island beaches",
+    "RAK Corniche walk along the creek"
+   ],
+   "eat": [
+    {
+     "name": "Skeek Restaurant & Café",
+     "what": "Emirati and Arabic sharing plates, plus modern Emirati desserts the kids will like"
+    },
+    {
+     "name": "Red Rock BBQ (Jebel Jais)",
+     "what": "Mountain barbecue spot reopened 8 Dec, Tue–Sun 8am–7pm. Book ahead"
+    },
+    {
+     "name": "Bakerist",
+     "what": "Bakery-café recommended by Visit Ras Al Khaimah for families"
+    }
+   ],
+   "tips": [
+    "Jebel Jais: show a confirmed booking at the mountain checkpoint. The zipline, Via Ferrata and 1484 by Puro were still closed as of early December, so check visitjebeljais.com.",
+    "It is much colder on Jebel Jais than on the coast, so bring jackets.",
+    "Climb Dhayah Fort in the late afternoon in grippy shoes. There is no shade on the steps.",
+    "Al Jazirat Al Hamra is unlit and partly ruined. Visit in daylight and keep kids off crumbling walls.",
+    "Weekends bring Dubai day-trippers. Weekdays are quieter on the mountain road."
+   ],
+   "gettingThere": "About 1h–1h15 by car from Downtown via E311/E611. Jebel Jais adds roughly 45–60 min. Intercity buses also run from Dubai to RAK.",
+   "bestFor": "Mountain views and a hands-on look at the pearling-era coast.",
+   "geo": {
+    "lat": 25.7895,
+    "lng": 55.9432
+   },
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Sunrise_on_the_Jebel_Jais_Mountain_on_a_Chilly_Winter_Morning.jpg/1920px-Sunrise_on_the_Jebel_Jais_Mountain_on_a_Chilly_Winter_Morning.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/9/91/Sunrise_on_the_Jebel_Jais_Mountain_on_a_Chilly_Winter_Morning.jpg",
+     "credit": "Clintonrebeiro",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sunrise_on_the_Jebel_Jais_Mountain_on_a_Chilly_Winter_Morning.jpg",
+     "caption": "Winter sunrise over the Jebel Jais mountain road"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Dahyah_Fort_Sunset.jpg/1920px-Dahyah_Fort_Sunset.jpg",
+     "full": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Dahyah_Fort_Sunset.jpg",
+     "credit": "Ansari M Joshi",
+     "license": "CC BY-SA 4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Dahyah_Fort_Sunset.jpg",
+     "caption": "Dhayah Fort at sunset above the palm groves"
+    }
+   ],
+   "sources": [
+    "https://thenationalnews.com/news/uae/2026/12/04/jebel-jais-attractions-to-reopen-after-nearly-a-year",
+    "https://www.khaleejtimes.com/uae/uae-some-jebel-jais-attractions-reope-december-8-advance-booking-needed",
+    "https://visitrasalkhaimah.com/blog/top-attractions-to-experience-in-ras-al-khaimah/",
+    "https://visitrasalkhaimah.com/blog/best-family-friendly-restaurants-in-rak/",
+    "https://visitrasalkhaimah.com/blog/best-family-restaurant-in-ras-al-khaimah-5-options/",
+    "https://wow-rak.com/things-to-do-in-ras-al-khaimah/"
+   ],
+   "order": 11
+  }
+ },
  "days": {
   "2026-12-13": {
    "title": "Arrive · welcome home",
