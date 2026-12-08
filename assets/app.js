@@ -33,7 +33,26 @@ const AREA_GRAD = {
   "Al Ain": ["#8a5a2b", "#c48d55"], Desert: ["#c2410c", "#f08a4b"], Fujairah: ["#0f6b8f", "#3ca3c9"], "Ras Al Khaimah": ["#6b4fb3", "#9e86e3"],
   "Umm Al Quwain": ["#1f7a8c", "#58abba"], "Al Dhafra": ["#a16207", "#d9a23a"], _: ["#5b6170", "#8b91a0"],
 };
-const TAGS = ["family", "couple", "friends", "culture", "food", "adventure", "rest", "chill"];
+const VIBES = {
+  culture: { label: "Culture", c: "#7c3aed" }, food: { label: "Food", c: "#c47f00" }, adventure: { label: "Adventure", c: "#dc2626" },
+  nature: { label: "Nature", c: "#16a34a" }, scenic: { label: "Scenic", c: "#0284c7" }, shopping: { label: "Shopping", c: "#db2777" },
+  fun: { label: "Fun", c: "#ea580c" }, relaxing: { label: "Relaxing", c: "#0d9488" },
+};
+const CATEGORIES = {
+  museum: { one: "Museum", many: "Museums & galleries" }, heritage: { one: "Heritage site", many: "Heritage & old towns" },
+  landmark: { one: "Landmark", many: "Landmarks & views" }, food: { one: "Restaurant / café", many: "Restaurants & cafés" },
+  market: { one: "Souk / mall", many: "Souks & malls" }, outdoors: { one: "Outdoors", many: "Outdoors & nature" },
+  tour: { one: "Tour / experience", many: "Tours & experiences" }, themepark: { one: "Attraction", many: "Theme parks & attractions" },
+  show: { one: "Show / event", many: "Shows & events" }, wellness: { one: "Spa", many: "Spa & wellness" },
+  wildlife: { one: "Wildlife", many: "Zoos & aquariums" },
+};
+const catOf = (p) => (p && CATEGORIES[p.category] ? CATEGORIES[p.category].one : "");
+const WHO = { family: "Family", couple: "Couple", friends: "Friends" };
+const LEGACY_VIBE = { rest: "relaxing", chill: "relaxing" };
+const vibesOf = (p) => [...new Set((p && p.tags || []).map((t) => LEGACY_VIBE[t] || t).filter((t) => VIBES[t]))];
+const whoOf = (p) => (p && p.tags || []).filter((t) => WHO[t]);
+const vibeChips = (p, max = 9) => { const v = vibesOf(p); return v.length ? `<span class="vbs">${v.slice(0, max).map((t) => `<span class="vb" style="--c:${VIBES[t].c}">${VIBES[t].label}</span>`).join("")}${v.length > max ? `<span class="vb more">+${v.length - max}</span>` : ""}</span>` : ""; };
+const vibeDots = (p) => vibesOf(p).map((t) => `<i class="vd" style="--c:${VIBES[t].c}" title="${VIBES[t].label}"></i>`).join("");
 const AV_COLORS = ["#0e7468", "#c2410c", "#2f5fb3", "#6a54d1", "#b7791f", "#be185d", "#3f7d3a", "#0f6b8f"];
 const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -76,7 +95,7 @@ const ui = {
   view: (location.hash.replace("#", "") || "plan").split("/")[0],
   drawer: null, galleryIdx: 0,
   lib: { q: "", show: "all" }, libOpen: localStorage.getItem("uaeTrip2:lib") !== "0",
-  ex: { q: "", emirate: "", tag: "", show: "all" },
+  ex: { q: "", emirate: "", tag: "", cat: "", show: "all" },
   drag: null, me: localStorage.getItem(NAME_KEY) || "",
 };
 if (!["plan", "explore", "bookings", "activity"].includes(ui.view)) ui.view = "plan";
@@ -141,7 +160,7 @@ function areaGuideFor(p) {
 function pace(iso) {
   const d = dayData(iso);
   let w = 0;
-  for (const s of SLOTS) for (const id of d[s]) { const p = place(id); if (!p) continue; if (p.hidden && (p.tags || []).some((t) => t === "rest" || t === "chill")) continue; w += WEIGHT[p.duration] || 1; }
+  for (const s of SLOTS) for (const id of d[s]) { const p = place(id); if (!p) continue; if (p.hidden && vibesOf(p).includes("relaxing")) continue; w += WEIGHT[p.duration] || 1; }
   if (w <= 2) return { cls: "easy", label: "Easy", n: Math.max(1, w ? 1 : 0) };
   if (w <= 4) return { cls: "balanced", label: "Balanced", n: 2 };
   return { cls: "full", label: "Full", n: 3 };
@@ -158,13 +177,16 @@ function dayHints(iso) {
   return out;
 }
 function routeUrl(iso) {
-  const d = dayData(iso);
+  const d = dayData(iso); const raw = S.days[iso] || {};
   const pts = [];
   for (const s of SLOTS) for (const id of d[s]) { const p = place(id); if (p && !p.hidden && p.geo && isFinite(p.geo.lat) && isFinite(p.geo.lng)) pts.push(`${p.geo.lat},${p.geo.lng}`); }
   const uniq = pts.filter((x, i) => pts.indexOf(x) === i);
   if (!uniq.length) return "";
-  if (uniq.length === 1) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(uniq[0])}`;
-  return `https://www.google.com/maps/dir/${uniq.map(encodeURIComponent).join("/")}`;
+  // start from home (trip.home.mapsQuery) unless the day says otherwise (days/<d>/routeFrom: "<query>" | "none")
+  const from = raw.routeFrom === "none" ? "" : raw.routeFrom || (S.trip && S.trip.home && S.trip.home.mapsQuery) || "";
+  const dest = uniq[uniq.length - 1], via = uniq.slice(0, -1);
+  if (!from && !via.length) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dest)}`;
+  return `https://www.google.com/maps/dir/?api=1&travelmode=driving${from ? "&origin=" + encodeURIComponent(from) : ""}&destination=${encodeURIComponent(dest)}${via.length ? "&waypoints=" + encodeURIComponent(via.join("|")) : ""}`;
 }
 function mapsUrl(p) {
   if (safeUrl(p.mapsUrl)) return p.mapsUrl;
@@ -399,7 +421,7 @@ function renderSlot(iso, slot, ids) {
 function renderItem(id, iso, slot, idx) {
   const p = place(id);
   if (!p) return `<div class="item closed" data-id="${esc(id)}"><div class="tx"><div class="nm">Unknown: ${esc(id)}</div></div><button class="rm" data-act="rm" data-id="${esc(id)}" data-date="${iso}" data-slot="${slot}" data-idx="${idx}" title="Remove">${icon("x", "sm")}</button></div>`;
-  const meta = p.hidden ? "" : `<div class="mt">${esc(p.neighborhood || p.area)} · ${esc(DURATION[p.duration] || p.duration || "")} ${bookChip(p)} ${statusChip(p)}</div>`;
+  const meta = p.hidden ? "" : `<div class="mt">${esc([catOf(p), p.neighborhood || p.area].filter(Boolean).join(" · "))} ${bookChip(p)} ${statusChip(p)}</div><div class="mt">${vibeChips(p, 3)}</div>`;
   return `<div class="item ${p.hidden ? "block" : ""} ${p.status === "closed" ? "closed" : ""}" draggable="true" data-act="open" data-id="${esc(id)}" data-date="${iso}" data-slot="${slot}" data-idx="${idx}">
     ${thumb(p)}<div class="tx"><div class="nm">${esc(p.name)}</div>${meta}</div>
     <button class="rm" data-act="rm" data-id="${esc(id)}" data-date="${iso}" data-slot="${slot}" data-idx="${idx}" title="Remove from day">${icon("x", "sm")}</button>
@@ -418,7 +440,7 @@ function renderLib() {
 }
 function matchQ(p, q) {
   if (!q) return true;
-  const hay = [p.name, p.area, p.neighborhood, p.category, p.summary, (p.tags || []).join(" ")].join(" ").toLowerCase();
+  const hay = [p.name, p.area, p.neighborhood, p.category, p.summary, (p.tags || []).join(" "), vibesOf(p).join(" "), catOf(p), (CATEGORIES[p.category] || {}).many].join(" ").toLowerCase();
   return q.toLowerCase().split(/\s+/).every((w) => hay.includes(w));
 }
 function renderLibList() {
@@ -437,7 +459,7 @@ function renderLibList() {
     const pl = placements(p.id); const lk = likesOf(p.id).length;
     html += `<div class="lrow" draggable="true" data-act="open" data-id="${esc(p.id)}">
       ${thumb(p)}<div class="tx"><div class="nm">${esc(p.name)}</div>
-      <div class="mt">${pl.length ? `<span class="used">${esc(dayLabel(pl[0].date))}</span> · ` : ""}${esc(DURATION[p.duration] || "")}${lk ? ` · ♥ ${lk}` : ""}${p.status === "closed" ? ` · <span style="color:var(--bad)">closed</span>` : ""}</div></div>
+      <div class="mt"><span class="vds">${vibeDots(p)}</span>${pl.length ? `<span class="used">${esc(dayLabel(pl[0].date))}</span> · ` : ""}${esc([catOf(p), DURATION[p.duration]].filter(Boolean).join(" · "))}${lk ? ` · ♥ ${lk}` : ""}${p.status === "closed" ? ` · <span style="color:var(--bad)">closed</span>` : ""}</div></div>
       <button class="iconbtn add" data-act="add-to" data-id="${esc(p.id)}" title="Add to a day">${icon("plus", "sm")}</button></div>`;
   }
   if (!list.length) html += `<div class="empty" style="margin:8px">Nothing matches.</div>`;
@@ -449,7 +471,8 @@ function exploreList() {
   const f = ui.ex;
   let list = visiblePlaces().filter((p) => matchQ(p, f.q.trim()));
   if (f.emirate) list = list.filter((p) => p.area === f.emirate);
-  if (f.tag) list = list.filter((p) => (p.tags || []).includes(f.tag));
+  if (f.cat) list = list.filter((p) => p.category === f.cat);
+  if (f.tag) list = list.filter((p) => vibesOf(p).includes(f.tag) || whoOf(p).includes(f.tag));
   if (f.show === "unplanned") list = list.filter((p) => !placements(p.id).length);
   if (f.show === "planned") list = list.filter((p) => placements(p.id).length);
   if (f.show === "liked") list = list.filter((p) => likesOf(p.id).length);
@@ -475,7 +498,8 @@ function renderExplore() {
   <div class="filters">
     <label class="search">${icon("search", "sm")}<input data-fk="exq" id="exq" placeholder="Search…" value="${esc(ui.ex.q)}" autocomplete="off"></label>
     <select class="select" data-ex="emirate"><option value="">All areas</option>${emirates.map((e) => `<option ${ui.ex.emirate === e ? "selected" : ""}>${esc(e)}</option>`).join("")}</select>
-    <select class="select" data-ex="tag"><option value="">Any vibe</option>${TAGS.map((t) => `<option value="${t}" ${ui.ex.tag === t ? "selected" : ""}>${t[0].toUpperCase() + t.slice(1)}</option>`).join("")}</select>
+    <select class="select" data-ex="cat"><option value="">All categories</option>${Object.entries(CATEGORIES).filter(([k]) => visiblePlaces().some((p) => p.category === k)).map(([k, c]) => `<option value="${k}" ${ui.ex.cat === k ? "selected" : ""}>${c.many}</option>`).join("")}</select>
+    <select class="select" data-ex="tag"><option value="">Any vibe</option><optgroup label="Vibe">${Object.entries(VIBES).map(([t, v]) => `<option value="${t}" ${ui.ex.tag === t ? "selected" : ""}>${v.label}</option>`).join("")}</optgroup><optgroup label="Good for">${Object.entries(WHO).map(([t, l]) => `<option value="${t}" ${ui.ex.tag === t ? "selected" : ""}>${l}</option>`).join("")}</optgroup></select>
     <select class="select" data-ex="show">${[["all", "Everything"], ["unplanned", "Not in plan"], ["planned", "In the plan"], ["liked", "Liked"], ["book", "Needs booking"], ["new", "Newly added"]].map(([k, l]) => `<option value="${k}" ${ui.ex.show === k ? "selected" : ""}>${l}</option>`).join("")}</select>
   </div>
   <div class="grid" id="exgrid">${renderExGrid()}</div>`;
@@ -488,8 +512,8 @@ function renderExGrid() {
     return `<article class="pcard" data-act="open" data-id="${esc(p.id)}" style="position:relative">
       ${thumb(p)}
       <div class="ov">${p.status === "closed" ? `<span class="chip bad">Closed</span>` : ""}${pl.length ? `<span class="chip accent">${esc(dayLabel(pl[0].date))}</span>` : ""}${p.isNew ? `<span class="chip">New</span>` : ""}</div>
-      <div class="bd"><div class="nm">${esc(p.name)}</div><div class="sm">${esc(p.summary || p.description || "")}</div>
-      <div class="ft"><span class="chip">${esc(p.neighborhood || p.area)}</span><span class="chip">${esc(DURATION[p.duration] || "")}</span>${bookChip(p)}
+      <div class="bd">${catOf(p) ? `<div class="cat">${esc(catOf(p))}</div>` : ""}<div class="nm">${esc(p.name)}</div><div class="sm">${esc(p.summary || p.description || "")}</div>
+      ${vibeChips(p)}<div class="ft"><span class="chip">${esc(p.neighborhood || p.area)}</span><span class="chip">${esc(DURATION[p.duration] || "")}</span>${bookChip(p)}
       <button class="likes ${mine ? "on" : ""}" data-act="like" data-id="${esc(p.id)}" title="${esc(lk.join(", ") || "Like")}">${icon("heart")}${lk.length || ""}</button></div></div>
     </article>`;
   }).join("");
@@ -621,11 +645,12 @@ function drawerPlace(id) {
   <div class="dr-scroll">
     ${gallery(photosOf(p), thumb(p, "hero-ph"))}
     <div class="dr-body">
-      <div class="dr-kicker">${ag ? `<button data-act="area" data-id="${esc(ag.id)}">${esc(ag.name)}</button>` : esc(p.hidden ? "Quick block" : p.area)}${p.neighborhood && !ag ? ` · ${esc(p.neighborhood)}` : ""}</div>
+      <div class="dr-kicker">${ag ? `<button data-act="area" data-id="${esc(ag.id)}">${esc(ag.name)}</button>` : esc(p.hidden ? "Quick block" : p.area)}${p.neighborhood && !ag ? ` · ${esc(p.neighborhood)}` : ""}${catOf(p) ? `<span class="kcat">${esc(catOf(p))}</span>` : ""}</div>
       <div class="dr-title">${esc(p.name)}</div>
-      <div class="dr-chips">${p.duration ? `<span class="chip">${icon("clock")}${esc(DURATION[p.duration] || p.duration)}</span>` : ""}${(p.tags || []).map((t) => `<span class="chip">${esc(t)}</span>`).join("")}${bookChip(p)}${p.isNew ? `<span class="chip agent">${icon("spark")}New</span>` : ""}</div>
+      <div class="dr-chips">${p.duration ? `<span class="chip">${icon("clock")}${esc(DURATION[p.duration] || p.duration)}</span>` : ""}${bookChip(p)}${p.isNew ? `<span class="chip agent">${icon("spark")}New</span>` : ""}</div>
       ${p.status === "closed" ? `<div class="alert bad">${icon("alert")}<div><b>Closed during the trip.</b> ${esc(p.statusNote || "")}</div></div>` : ""}
       ${p.status === "check" ? `<div class="alert warn">${icon("alert")}<div>${esc(p.statusNote || "Check opening details before going.")}</div></div>` : ""}
+      ${vibesOf(p).length || whoOf(p).length ? `<div class="vibe-row">${vibeChips(p)}${whoOf(p).length ? `<span class="who-for">Good for ${esc(whoOf(p).map((t) => WHO[t].toLowerCase()).join(" · "))}</span>` : ""}</div>` : ""}
       ${p.summary ? `<p class="lead">${esc(p.summary)}</p>` : ""}
 
       <div class="planbox"><h4>In the plan</h4>
@@ -713,7 +738,7 @@ function openPicker(date, slot) {
     const draw = () => {
       const q = $("#pickq", m).value.trim();
       const list = [...(q ? [] : blocks()), ...visiblePlaces().filter((p) => matchQ(p, q)).sort((a, b) => (placements(a.id).length - placements(b.id).length) || (likesOf(b.id).length - likesOf(a.id).length) || emirateRank(a.area) - emirateRank(b.area))];
-      $("#picklist", m).innerHTML = list.slice(0, 80).map((p) => `<div class="lrow" data-act="pick-place" data-id="${esc(p.id)}" data-date="${date}" data-slot="${slot}" style="cursor:pointer">${thumb(p)}<div class="tx"><div class="nm">${esc(p.name)}</div><div class="mt">${p.hidden ? "Quick block" : esc(p.area + " · " + (DURATION[p.duration] || ""))}${placements(p.id).length ? ` · <span class="used">${esc(dayLabel(placements(p.id)[0].date))}</span>` : ""}</div></div></div>`).join("") || `<div class="empty">Nothing matches.</div>`;
+      $("#picklist", m).innerHTML = list.slice(0, 80).map((p) => `<div class="lrow" data-act="pick-place" data-id="${esc(p.id)}" data-date="${date}" data-slot="${slot}" style="cursor:pointer">${thumb(p)}<div class="tx"><div class="nm">${esc(p.name)}</div><div class="mt">${p.hidden ? "Quick block" : `<span class="vds">${vibeDots(p)}</span>` + esc([catOf(p), p.area].filter(Boolean).join(" · "))}${placements(p.id).length ? ` · <span class="used">${esc(dayLabel(placements(p.id)[0].date))}</span>` : ""}</div></div></div>`).join("") || `<div class="empty">Nothing matches.</div>`;
     };
     $("#pickq", m).addEventListener("input", draw); draw();
   });
@@ -734,6 +759,11 @@ function openPlaceForm(id) {
       <label>Name</label><input type="text" name="name" required maxlength="80" value="${esc(p ? p.name : "")}">
       <div class="row2"><div><label>Area</label><select name="area">${emirates.map((e) => `<option ${p && p.area === e ? "selected" : ""}>${e}</option>`).join("")}</select></div>
       <div><label>How long</label><select name="duration">${Object.entries(DURATION).map(([k, l]) => `<option value="${k}" ${p && p.duration === k ? "selected" : !p && k === "half-day" ? "selected" : ""}>${l}</option>`).join("")}</select></div></div>
+      <label>Category</label><select name="category"><option value="">—</option>${Object.entries(CATEGORIES).map(([k, c]) => `<option value="${k}" ${p && p.category === k ? "selected" : ""}>${c.many}</option>`).join("")}</select>
+      <label>Vibes <span style="font-weight:500;color:var(--muted)">(pick all that fit)</span></label>
+      <div class="pickchips">${Object.entries(VIBES).map(([k, v]) => `<label class="pc" style="--c:${v.c}"><input type="checkbox" name="vibe" value="${k}" ${vibesOf(p).includes(k) ? "checked" : ""}><span>${v.label}</span></label>`).join("")}</div>
+      <label>Good for</label>
+      <div class="pickchips">${Object.entries(WHO).map(([k, l]) => `<label class="pc" style="--c:var(--ink-2)"><input type="checkbox" name="who" value="${k}" ${whoOf(p).includes(k) ? "checked" : ""}><span>${l}</span></label>`).join("")}</div>
       <label>One-line summary</label><input type="text" name="summary" maxlength="160" value="${esc(p ? p.summary || "" : "")}">
       <label>Description</label><textarea name="description" rows="3">${esc(p ? p.description || "" : "")}</textarea>
       <div class="row2"><div><label>Price</label><input type="text" name="fee" value="${esc(pr.fee || "")}"></div><div><label>Hours</label><input type="text" name="hours" value="${esc(pr.hours || "")}"></div></div>
@@ -840,11 +870,12 @@ function savePlaceForm(id, fd) {
     description: String(fd.get("description") || "").trim() || null, link: safeUrl(String(fd.get("link") || "")) || null,
     "practical/fee": String(fd.get("fee") || "").trim() || null, "practical/hours": String(fd.get("hours") || "").trim() || null,
     "practical/bookingUrl": safeUrl(String(fd.get("bookingUrl") || "")) || null, "practical/bookAhead": !!fd.get("bookAhead"),
+    category: fd.get("category") || null, tags: [...fd.getAll("vibe"), ...fd.getAll("who")],
     updatedBy: me(), updatedAt: Date.now(),
   };
   if (!id) {
     let nid = slug(name) || "place"; let k = 2; while (S.catalog[nid]) nid = `${slug(name)}-${k++}`;
-    const p = { id: nid, tags: [], todo: [], isNew: true, addedBy: me(), photos: photo ? [{ url: photo, credit: `added by ${me()}` }] : [] };
+    const p = { id: nid, todo: [], isNew: true, addedBy: me(), photos: photo ? [{ url: photo, credit: `added by ${me()}` }] : [] };
     for (const [k2, v] of Object.entries(fields)) setPathLocal(p, k2, v);
     patch({ [`catalog/${nid}`]: p }, `added a new place: ${name}`, nid);
     closeModal(); openDrawer({ type: "place", id: nid });

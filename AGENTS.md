@@ -2,7 +2,7 @@
 
 This is for AI agents (Claude, Codex, or any other) that help plan this trip. Read it before you change anything.
 
-The trip is a family visit to the UAE, Sun 13 to Sun 27 Dec 2026, staying at the family home in Dubai.
+The trip is a family visit to the UAE, Sun 13 to Sun 27 Dec 2026. Home base is with family in Al Qusais, east Dubai, right by the Sharjah border, about 15 min from DXB.
 The live app is at <https://mohamedaatif.github.io/uae-trip-planner/>. People use it at the same time you edit, and every change shows up on their screens right away.
 
 ## How it works
@@ -43,9 +43,9 @@ These come from the travellers. The live copy is at `plans/dubai-dec-2026/trip/r
 2. **Her dad works Monday to Friday.** Full-family plans go on weekday evenings or on Saturday and Sunday. The Abu Dhabi leg stays on weekdays.
 3. **Friday prayer is about 12:45pm.** Deira and Bur Dubai souks are quiet or closed on Friday mornings. Sharjah museums open only 4–8pm on Fridays.
 4. **Rest days are low-key but active:** cultural breakfasts, hammam or spa, cafés, gentle sightseeing, food. Not pool or beach days.
-5. **Transport:** the family car about half the days, no rental, otherwise metro and taxis. Dubai↔Sharjah traffic from 5 to 8pm is very heavy.
+5. **Transport:** the family car is likely free for the whole trip, so plan driving days freely. For Old Dubai and Deira, prefer the Metro Green Line from Al Qusais. Roads across the Dubai–Sharjah border jam from about 7 to 10am and 5 to 9pm. Day routes in the app start from `trip.home.mapsQuery`. Set `days/<d>/routeFrom` to `"none"` (or another start point) on days that begin away from home.
 6. **Homecoming angle:** he grew up in Abu Dhabi and she grew up in Sharjah. Neither explored much, so favour discovery.
-7. **Fixed times:** land DXB Sun 13 Dec at 20:55; fly out Sun 27 Dec at 17:00 (leave home about 13:30).
+7. **Fixed times:** land DXB Sun 13 Dec at 20:55; fly out Sun 27 Dec at 17:00 (leave home about 13:45).
 
 ## Guardrails
 
@@ -63,7 +63,7 @@ These come from the travellers. The live copy is at `plans/dubai-dec-2026/trip/r
 
 ```jsonc
 meta:   { schema: 2, title, startDate: "2026-12-13", endDate: "2026-12-27", updatedAt, updatedBy }
-trip:   { title, subtitle, base, travelers: {key:{name}}, flights: {outbound|arrive|depart: {date, label}},
+trip:   { title, subtitle, base, home: {label, mapsQuery}, travelers: {key:{name}}, flights: {outbound|arrive|depart: {date, label}},
           weekdayHints: {"0".."6": "chip text"}, rules: [string] }
 
 days/<YYYY-MM-DD>: {
@@ -72,13 +72,15 @@ days/<YYYY-MM-DD>: {
   afternoon?: [placeId],
   evening?:   [placeId],
   note?: string,               // timings, caveats, who's joining
-  hint?: string                // optional extra chip in the day header
+  hint?: string,               // optional extra chip in the day header
+  routeFrom?: string           // start of the day's Google Maps route; defaults to trip.home.mapsQuery, "none" = no origin
 }
 
 catalog/<id>: {
   id, name, area,              // area ∈ Dubai | Abu Dhabi | Sharjah | Hatta | Desert | Al Ain | Fujairah | Ras Al Khaimah | Umm Al Quwain | Al Dhafra
   areaId?,                     // links to an area guide: dubai-old | dubai-downtown | dubai-jumeirah | dubai-marina | dubai-expo | abu-dhabi | sharjah | hatta | al-ain | desert | fujairah | ras-al-khaimah
-  neighborhood?, category?,    // category ∈ culture | food | nature | adventure | shopping | show | family | wellness | landmark
+  neighborhood?,
+  category,                    // ONE of: museum | heritage | landmark | food | market | outdoors | tour | themepark | show | wellness | wildlife
   summary,                     // one line, shown on cards
   description,                 // 2–4 sentences
   duration,                    // morning | afternoon | half-day | full-day | evening | 1-2h
@@ -87,7 +89,8 @@ catalog/<id>: {
   link?: url|null, mapsUrl?: url,
   photos?: [{ url, full?, credit?, license?, source?, caption?, fallback? }],
   practical: { bookAhead: bool, fee?, hours?, note?, bookingUrl? },
-  tags: [family|couple|friends|rest|adventure|culture|food|chill],
+  tags: [...vibes, ...goodFor], // vibes (ALL that fit): culture | food | adventure | nature | scenic | shopping | fun | relaxing
+                               // goodFor: family | couple | friends   e.g. ["culture","scenic","family","couple"]
   todo?: [string],             // "Don't miss" list
   tips?: [string],
   status?: open|closed|check, statusNote?,
@@ -134,6 +137,7 @@ curl -s -X POST "$DB/log.json" -d '{"by":"Claude","kind":"agent","text":"moved H
 
 ## Ideas for what to work on
 
+- Keep vibes honest and complete: a place gets **every** vibe that fits (the Louvre is culture + scenic; Bu Qtair is food + scenic) and exactly one category.
 - Fill gaps: places without `photos`, `geo`, `practical.hours` or `bookingUrl` (`node tools/trip.mjs validate` and `plan` help you spot them).
 - Re-check `status: "check"` items close to their date, for example Hatta fireworks, Guggenheim hours and Qasr Al Hosn hours.
 - Watch for weather, closures and event changes during the trip, and leave a comment on the affected place.

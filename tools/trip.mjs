@@ -11,7 +11,10 @@ const DB = "https://dubai-trip-planner-default-rtdb.firebaseio.com";
 const SLOTS = ["morning", "afternoon", "evening"];
 const DURATIONS = ["morning", "afternoon", "half-day", "full-day", "evening", "1-2h"];
 const AREAS = ["Dubai", "Abu Dhabi", "Sharjah", "Hatta", "Desert", "Al Ain", "Fujairah", "Ras Al Khaimah", "Umm Al Quwain", "Al Dhafra"];
-const TAGS = ["family", "couple", "friends", "rest", "adventure", "culture", "food", "chill"];
+const VIBES = ["culture", "food", "adventure", "nature", "scenic", "shopping", "fun", "relaxing"];
+const WHO = ["family", "couple", "friends"];
+const TAGS = [...VIBES, ...WHO];
+const CATEGORIES = ["museum", "heritage", "landmark", "food", "market", "outdoors", "tour", "themepark", "show", "wellness", "wildlife"];
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 // ---- args
@@ -64,12 +67,15 @@ function validatePlace(p, { partial = false } = {}) {
     if (!AREAS.includes(p.area)) errs.push(`area must be one of: ${AREAS.join(", ")}`);
     if (!DURATIONS.includes(p.duration)) errs.push(`duration must be one of: ${DURATIONS.join(", ")}`);
     if (!p.description) errs.push("description required");
+    if (!p.hidden && !CATEGORIES.includes(p.category)) errs.push(`category must be one of: ${CATEGORIES.join(", ")}`);
+    if (!p.hidden && !(p.tags || []).some((x) => VIBES.includes(x))) errs.push(`tags need at least one vibe (${VIBES.join(", ")}) — add every vibe that fits`);
   } else {
     if ("area" in p && !AREAS.includes(p.area)) errs.push(`area must be one of: ${AREAS.join(", ")}`);
     if ("duration" in p && !DURATIONS.includes(p.duration)) errs.push(`duration must be one of: ${DURATIONS.join(", ")}`);
     if ("id" in p) errs.push("id cannot be changed");
+    if ("category" in p && !CATEGORIES.includes(p.category)) errs.push(`category must be one of: ${CATEGORIES.join(", ")}`);
   }
-  if (p.tags && (!Array.isArray(p.tags) || p.tags.some((t) => !TAGS.includes(t)))) errs.push(`tags must be from: ${TAGS.join(", ")}`);
+  if (p.tags && (!Array.isArray(p.tags) || p.tags.some((t) => !TAGS.includes(t)))) errs.push(`tags must be from vibes [${VIBES.join(", ")}] and good-for [${WHO.join(", ")}]`);
   for (const k of ["link"]) if (p[k] != null && !isUrl(p[k])) errs.push(`${k} must be an http(s) URL or null`);
   if (p.practical && p.practical.bookingUrl != null && p.practical.bookingUrl !== "" && !isUrl(p.practical.bookingUrl)) errs.push("practical.bookingUrl must be a URL");
   if (p.photos && (!Array.isArray(p.photos) || p.photos.some((x) => !x || !isUrl(x.url)))) errs.push("photos must be [{url, credit?, license?, source?, caption?}]");
