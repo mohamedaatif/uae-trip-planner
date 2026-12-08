@@ -1,0 +1,11 @@
+{
+  "rules": {
+    "plans": {
+      "$room": {
+        ".read": true,
+        ".write": true,
+        "log": { ".indexOn": [".key"] }
+      }
+    }
+  }
+}

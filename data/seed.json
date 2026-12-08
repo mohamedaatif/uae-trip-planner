@@ -1,0 +1,4238 @@
+{
+ "meta": {
+  "schema": 2,
+  "title": "UAE · December 2026",
+  "startDate": "2026-12-13",
+  "endDate": "2026-12-27",
+  "updatedAt": 1796700731772,
+  "updatedBy": "Claude (setup)"
+ },
+ "trip": {
+  "title": "UAE · December 2026",
+  "subtitle": "Sun 13 – Sun 27 Dec · Dubai base",
+  "base": "Staying at the family home in Dubai. Friends in Abu Dhabi.",
+  "travelers": {
+   "aatif": {
+    "name": "Aatif"
+   },
+   "zulfiya": {
+    "name": "Zulfiya"
+   }
+  },
+  "flights": {
+   "outbound": {
+    "date": "2026-12-12",
+    "label": "Sat 12 Dec — leave Montreal (Qatar Airways via Doha)"
+   },
+   "arrive": {
+    "date": "2026-12-13",
+    "label": "Land DXB 20:55 · QR1014"
+   },
+   "depart": {
+    "date": "2026-12-27",
+    "label": "Fly 17:00 to India · leave home ~13:30"
+   }
+  },
+  "weekdayHints": {
+   "0": "Weekend · family day",
+   "1": "Weekday · dad at work",
+   "2": "Weekday · dad at work",
+   "3": "Weekday · dad at work",
+   "4": "Weekday · dad at work",
+   "5": "Friday · prayer ~12:45",
+   "6": "Weekend · family day"
+  },
+  "rules": [
+   "No Christmas-themed activities. Plan Dec 24–25 neutrally — malls and Expo City will be at their busiest.",
+   "Her dad works Mon–Fri: full-family plans go on weekday evenings or on Sat–Sun. Weekday daytime is for the two of us.",
+   "Friday: prayer ~12:45pm. Old Dubai souks (Deira, Bur Dubai) are quiet or shut on Friday mornings.",
+   "Rest days stay low-key but active — cultural breakfasts, hammam/spa, cafés, gentle sightseeing, food. Not pool or beach days.",
+   "Transport: the family car about half the days (no rental); otherwise metro and taxis.",
+   "He grew up in Abu Dhabi, she grew up in Sharjah — favour discovering what neither of us ever explored.",
+   "Anything that needs tickets or a slot goes on the Bookings tab; mark it booked and add the reference.",
+   "AI agents: read AGENTS.md first and log every change."
+  ]
+ },
+ "catalog": {
+  "kite-beach": {
+   "area": "Dubai",
+   "description": "Free public beach in Umm Suqeim with direct views of the Burj Al Arab. Known for kitesurfing, a long running track, skate park, beach volleyball, and a strip of food trucks and cafés. Entry is free; lifeguards on duty sunrise to sunset.",
+   "duration": "morning",
+   "id": "kite-beach",
+   "link": null,
+   "location": "Umm Suqeim 1, off Jumeirah Beach Road — about 15 minutes by car from Downtown Dubai, near the Burj Al Arab.",
+   "name": "Kite Beach morning",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free entry; rentals and lessons extra",
+    "note": "Go early morning for cooler weather and parking."
+   },
+   "tags": [
+    "family",
+    "friends",
+    "adventure",
+    "chill"
+   ],
+   "todo": [
+    "Take a kitesurfing lesson or watch riders from the sand",
+    "Jog or walk the beachfront running track",
+    "Grab breakfast at a beach café or food truck",
+    "Swim in the marked swimming zones",
+    "Photograph the Burj Al Arab from the shoreline"
+   ],
+   "summary": "Free public beach in Umm Suqeim with direct views of the Burj Al Arab.",
+   "areaId": "dubai-downtown"
+  },
+  "jbr-marina": {
+   "area": "Dubai",
+   "description": "The Walk at JBR is a 1.7 km beachfront promenade lined with restaurants, cafés and shops, backed by the JBR residential towers. Next to it, Dubai Marina Walk loops the marina basin past yachts and towers. Both come alive after sunset with street performers and outdoor dining.",
+   "duration": "evening",
+   "id": "jbr-marina",
+   "link": null,
+   "location": "Jumeirah Beach Residence / Dubai Marina. Dubai Tram to JBR 1 or JBR 2 stations, or Metro Red Line to DMCC then tram.",
+   "name": "JBR & Dubai Marina evening",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Beach_%40_Jumeirah_Beach_Residence_%40_Dubai_Marina_%2815664747178%29.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free to wander",
+    "note": "Best from late afternoon into evening."
+   },
+   "tags": [
+    "family",
+    "couple",
+    "friends",
+    "food",
+    "chill"
+   ],
+   "todo": [
+    "Sunset stroll along The Walk at JBR",
+    "Dinner at a beachfront restaurant with sea views",
+    "Walk the Marina Walk promenade past the yachts",
+    "See Ain Dubai lit up across the water",
+    "Browse the shops and street performers on The Walk"
+   ],
+   "summary": "The Walk at JBR is a 1.7 km beachfront promenade lined with restaurants, cafés and shops, backed by the JBR residential towers.",
+   "areaId": "dubai-marina"
+  },
+  "old-dubai": {
+   "area": "Dubai",
+   "description": "Al Fahidi Historical Neighbourhood is Dubai's preserved 19th-century quarter of wind-tower houses, museums and cultural centres along Dubai Creek. A traditional wooden abra water taxi crosses the creek between Bur Dubai and Deira for AED 1, passing working cargo dhows.",
+   "duration": "half-day",
+   "id": "old-dubai",
+   "link": null,
+   "location": "Al Fahidi, Bur Dubai, along Dubai Creek. Metro Red Line to Al Fahidi station; abra stations at Bur Dubai and Deira creekside.",
+   "name": "Old Dubai — Al Fahidi, souks & abra",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Dubai_Museum_and_Al_Fahidi_Fort.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free to wander; Al Fahidi Fort Museum AED 25 (incl. Coins Museum); traditional abra AED 1 per crossing",
+    "note": "BIG CHANGE: Al Fahidi Fort (the old Dubai Museum) REOPENED 26 Nov 2026 as Al Fahidi Fort Museum after ~5-6 years - 700+ artefacts, new underground galleries. Abra AED 1 per RTA (cash; Gulf News says nol also accepted at Old Souq station).",
+    "hours": "Al Fahidi Fort Museum daily 10am-8pm; abras run day and evening",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "family",
+    "couple",
+    "culture"
+   ],
+   "todo": [
+    "Wander the wind-tower lanes and art galleries of Al Fahidi",
+    "Visit the Coins Museum and the SMCCU cultural centre",
+    "Take tea at the Arabian Tea House",
+    "Ride an abra across Dubai Creek (AED 1, cash)",
+    "Watch the wooden dhows loading cargo on the creek"
+   ],
+   "summary": "Al Fahidi Historical Neighbourhood is Dubai's preserved 19th-century quarter of wind-tower houses, museums and cultural centres along Dubai Creek.",
+   "status": "open",
+   "statusNote": "Al Fahidi Fort Museum newly reopened (Nov 26, 2026). Combine with Al Shindagha Museum and Al Seef (new catalog entries).",
+   "tips": [
+    "Start at the reopened Al Fahidi Fort Museum at 10am before tour groups",
+    "Carry AED 1 coins for the abra in case nol isn't accepted",
+    "Lunch at Al Ustad Special Kebab or Arabian Tea House; dinner at Al Fanar Al Seef"
+   ],
+   "sources": [
+    "https://www.khaleejtimes.com/dubai-al-fahidi-fort-reopens-today-700-artefacts",
+    "https://www.thenationalnews.com/arts-culture/2026/11/26/inside-al-fahidi-fort-museum-dubais-oldest-building-reopens-with-a-new-story-to-tell/",
+    "https://rta.ae/wps/portal/rta/ae/public-transport/marine/about-marine?lang=en",
+    "https://gulfnews.com/living-in-uae/transport/explore-dubais-creek-by-abra-deira-old-souq-station-reopens-1.1708527469683"
+   ],
+   "areaId": "dubai-old"
+  },
+  "gold-spice-souq": {
+   "area": "Dubai",
+   "description": "Two historic covered markets in Deira, a short walk apart. The Gold Souq has hundreds of shop windows glittering with gold jewellery; the Spice Souq is piled with saffron, sumac, dried fruits, oud and perfumes. Haggling is expected and part of the experience.",
+   "duration": "half-day",
+   "id": "gold-spice-souq",
+   "link": null,
+   "location": "Deira, near Al Ras Metro station (Green Line); or cross Dubai Creek by abra from Bur Dubai.",
+   "name": "Gold Souq & Spice Souq",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Dubai_Gold_Souk_on_31_May_2007_Pict_2.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free entry",
+    "note": "Mostly open Sat–Thu ~10am–10pm; closed Friday mornings, reopening around 4pm."
+   },
+   "tags": [
+    "family",
+    "couple",
+    "culture"
+   ],
+   "todo": [
+    "Browse the gold shop windows and compare the daily gold rate",
+    "Buy saffron, spices and dates at the Spice Souq",
+    "Haggle — start around half the asking price",
+    "Sample Arabic coffee and dates from vendors",
+    "Arrive by abra for the classic old-Dubai approach"
+   ],
+   "summary": "Two historic covered markets in Deira, a short walk apart.",
+   "areaId": "dubai-old"
+  },
+  "global-village": {
+   "area": "Dubai",
+   "description": "Seasonal open-air park running Season 31 from 14 October 2026 to May 2027, with 29 country pavilions representing 90+ cultures, street food from around the world, the Carnaval rides area and tens of thousands of shows across the season. Open evenings only, from 4pm.",
+   "duration": "evening",
+   "id": "global-village",
+   "link": "https://www.globalvillage.ae/",
+   "location": "Sheikh Mohammed Bin Zayed Road (E311), Dubailand. No metro — RTA buses run from Mall of the Emirates; taxi ~25–30 min from Downtown.",
+   "name": "Global Village",
+   "practical": {
+    "bookAhead": false,
+    "fee": "AED 25 weekdays; AED 30 weekends & public holidays (sources say Fri-Sun = weekend); under 3 free",
+    "note": "Season 31: Oct 14, 2026 - May 2027. Tuesdays (non-holiday) are families, couples and ladies only. Parking: free lots P1/P3/P5; paid AED 75-200. Buses 102/103/104/106 from metro stations. Winter programme launched Dec 9 with a tree lighting - expect festive decor in places.",
+    "hours": "Sun-Wed 4pm-midnight; Thu-Sat & public holidays 4pm-1am",
+    "bookingUrl": "https://www.globalvillage.ae/en/buy"
+   },
+   "tags": [
+    "family",
+    "friends",
+    "food",
+    "culture"
+   ],
+   "todo": [
+    "Pavilion-hop through country pavilions (Turkey, India, Japan, Egypt)",
+    "Do a street-food crawl",
+    "Ride the Carnaval attractions",
+    "Catch a main-stage or stunt show",
+    "Collect stamps in the Season 31 pavilion passport"
+   ],
+   "summary": "Seasonal open-air park running Season 31 from 14 October 2026 to May 2027, with 29 country pavilions representing 90+ cultures, street food from around the world, the Car",
+   "status": "open",
+   "statusNote": "Open; fireworks schedule for Dec not officially published.",
+   "tips": [
+    "A Tuesday evening (e.g. Dec 15 or 22) is calmer and cheaper than Friday",
+    "Arrive at 4pm opening to see pavilions before the crowds"
+   ],
+   "sources": [
+    "https://www.globalvillage.ae/en/plan-your-visit",
+    "https://www.khaleejtimes.com/uae/dubai-global-village-season-31-opening-key-rules-timings-guide",
+    "https://viewit.ae/blogs/global-village-dubai-2026-27-tickets-timings-parking",
+    "https://www.newsminimalist.com/articles/dubais-global-village-kicks-off-winter-festivities-with-drone-shows-and-fireworks-00bdd378"
+   ],
+   "areaId": "dubai-expo"
+  },
+  "burj-khalifa": {
+   "area": "Dubai",
+   "description": "The world's tallest building at 828 m. At The Top (levels 124 and 125) has indoor galleries and an open-air terrace with 360-degree views over Dubai. Sunset slots are the most popular and sell out well ahead.",
+   "duration": "evening",
+   "id": "burj-khalifa",
+   "link": "https://www.burjkhalifa.ae",
+   "location": "Downtown Dubai; entrance inside Dubai Mall (lower ground level). Metro Red Line to Burj Khalifa/Dubai Mall.",
+   "name": "Burj Khalifa — At The Top sunset",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/7/7f/View_of_Dubay_from_145th_floor_of_Burdj_al_Khalifa_6.jpg",
+   "practical": {
+    "bookAhead": true,
+    "fee": "Reseller listings: At the Top (L124/125) non-peak from ~AED 159-188; prime/sunset higher; SKY L148 from ~AED 319 (Platinumlist Gold). No official 2026 price sheet found.",
+    "note": "Sunset mid-Dec is ~5:31pm, so a 4:30-5:00pm entry slot catches it. Arrive 20-30 min before your printed time.",
+    "hours": "Prime (most expensive) slots ~4:00-6:30pm; non-peak 7:30am-12:30pm and 7:30-11pm (Platinumlist)",
+    "bookingUrl": "https://www.burjkhalifa.ae"
+   },
+   "tags": [
+    "couple",
+    "family"
+   ],
+   "todo": [
+    "Book a sunset time slot online well in advance",
+    "Watch golden hour from the level 124 outdoor terrace",
+    "Spot the Dubai Fountain shows from above in the evening",
+    "Stay on as the city lights come up",
+    "Visit the exhibits on the tower's construction on level 125"
+   ],
+   "summary": "The world's tallest building at 828 m.",
+   "status": "open",
+   "statusNote": "Open. Prices are reseller-sourced (unverified against official site).",
+   "tips": [
+    "If her dad works Wed Dec 16, a cheaper non-peak 7:30pm+ night slot lets the whole family join after work",
+    "Book directly on the official site and compare with resellers"
+   ],
+   "sources": [
+    "https://dubai.platinumlist.net/event-tickets/73366/at-the-top-burj-khalifa",
+    "https://www.tiqets.com/en/burj-khalifa-tickets-l145628/?partner=parcal",
+    "https://sunrise-sunset.org/calendar?location=dubai",
+    "https://dubai.platinumlist.net/event-tickets/106053/at-the-top-burj-khalifa-sky-level-148"
+   ],
+   "areaId": "dubai-downtown"
+  },
+  "dubai-mall": {
+   "area": "Dubai",
+   "description": "One of the world's largest malls with 1,200+ shops, the Dubai Aquarium, an Olympic ice rink and the indoor waterfall with diving figures. It sits beside the Burj Khalifa and the Burj Lake fountain promenade. The Dubai Shopping Festival is expected to run through the trip dates.",
+   "duration": "half-day",
+   "id": "dubai-mall",
+   "link": "https://thedubaimall.com/",
+   "location": "Downtown Dubai, next to the Burj Khalifa. Metro Red Line to Burj Khalifa/Dubai Mall.",
+   "name": "Dubai Mall & DSF wandering",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/1/15/Dubai_MALL_Waterfalls.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free entry; attractions ticketed separately",
+    "note": "DSF confirmed 4 Dec 2026 - 17 Jan 2027 (32nd edition). Hours vary by source; confirm on thedubaimall.com.",
+    "hours": "Shops ~10am-midnight (to ~1am weekends per one guide); Dubai Fountain shows every 30 min 6-11pm plus ~1pm/1:30pm afternoon shows",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "family",
+    "friends",
+    "food",
+    "chill"
+   ],
+   "todo": [
+    "See the indoor waterfall with its silver diver sculptures",
+    "Walk through the Dubai Aquarium tunnel",
+    "Watch the Dubai Fountain evening shows from the promenade",
+    "Browse DSF sale deals across the mall",
+    "Dinner with fountain views on the waterfront terrace"
+   ],
+   "summary": "One of the world's largest malls with 1,200+ shops, the Dubai Aquarium, an Olympic ice rink and the indoor waterfall with diving figures.",
+   "status": "open",
+   "statusNote": "Open; DSF dates corrected to Dec 4, 2026 - Jan 17, 2027 (catalog said Jan 11, TBC).",
+   "tips": [
+    "Eat at Logma (3rd floor, Fashion Avenue area) for Emirati balaleet/luqaimat with fountain views",
+    "Watch a 6pm fountain show before heading up the Burj"
+   ],
+   "sources": [
+    "https://gulfnews.com/uae/dubai/dubai-shopping-festival-kicks-off-today-45-days-of-deals-drone-shows-and-events-1.500770782",
+    "https://www.bayut.com/mybayut/dubai-mall-faqs",
+    "https://thedubaimall.com/en/entertain-detail/dubai-fountain"
+   ],
+   "areaId": "dubai-downtown"
+  },
+  "dubai-frame": {
+   "area": "Dubai",
+   "description": "A 150 m tall golden picture frame in Zabeel Park. The Sky Deck's glass floor looks straight down 150 m to the park; one side frames old Dubai to the north, the other the modern skyline to the south. The visit runs through a Past Gallery on Dubai's history and a Future Gallery.",
+   "duration": "morning",
+   "id": "dubai-frame",
+   "link": null,
+   "location": "Zabeel Park, Gate 4. Metro Red Line to Al Jafiliya, then ~10 min walk or short taxi to Gate 4.",
+   "name": "Dubai Frame",
+   "practical": {
+    "bookAhead": true,
+    "fee": "AED 50 adult; AED 20 child (3-12); under 3 free; people of determination + 2 companions free",
+    "note": "Official page; hours can change in Ramadan/holidays. Book a slot online to skip the counter.",
+    "hours": "Daily 8:00am-9:00pm (incl. weekends & public holidays)",
+    "bookingUrl": "https://ticketingsales.dubaiframe.ae"
+   },
+   "tags": [
+    "family",
+    "couple",
+    "culture"
+   ],
+   "todo": [
+    "Walk the glass-floored Sky Deck bridge",
+    "Compare the old-Dubai and new-Dubai panoramas from each side",
+    "Go through the Past Gallery's multimedia history of Dubai",
+    "Ride the panoramic glass elevator up 48 floors",
+    "Finish in the Future Gallery's vision of Dubai in 50 years"
+   ],
+   "summary": "A 150 m tall golden picture frame in Zabeel Park.",
+   "status": "open",
+   "statusNote": "Open daily; no closure found for Dec 13-27, 2026. Official page was last updated 2021, so prices are 'as listed', not freshly confirmed.",
+   "tips": [
+    "Go at 8am opening on a weekday (Mon Dec 14) for the emptiest glass bridge",
+    "Reseller prices vary (from ~AED 52.5 adult on Platinumlist) - book on the official ticketing site"
+   ],
+   "sources": [
+    "https://www.dubaiframe.ae/en/plan-your-visit",
+    "https://bayut.com/mybayut/dubai-frame",
+    "https://dubai.platinumlist.net/event-tickets/dubai-frame"
+   ],
+   "areaId": "dubai-downtown"
+  },
+  "miracle-garden": {
+   "area": "Dubai",
+   "description": "The world's largest natural flower garden, open for Season 15 from 8 October 2026 to 31 May 2027. Over 150 million flowers form giant sculptures including a full-size Emirates A380, the heart-shaped tunnel and a floral castle. Flat, shaded paths make it an easy half-day.",
+   "duration": "morning",
+   "id": "miracle-garden",
+   "link": "https://www.dubaimiraclegarden.com",
+   "location": "Al Barsha South 3, Dubailand. No nearby metro — taxi ~20–25 min from Marina/Downtown, or RTA bus 105 from Mall of the Emirates. Free parking.",
+   "name": "Miracle Garden",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Miracle_garden.jpg",
+   "practical": {
+    "bookAhead": true,
+    "fee": "Season 15: AED 100 adult, AED 90 child (KT table incl. VAT; other reports say AED 80); UAE residents AED 70 adult / AED 50 child with Emirates ID; under 3 free; combo with Butterfly Garden AED 140",
+    "note": "Season 15 runs Oct 8, 2026 - May 31, 2027. Visits capped at 3 hours inside. Residents in the family should bring Emirates ID for resident rates.",
+    "hours": "Daily 9am-9pm, last entry 8:30pm (KT; earlier reports had weekends to 11pm)",
+    "bookingUrl": "https://www.dubaimiraclegarden.com"
+   },
+   "tags": [
+    "family",
+    "couple",
+    "chill"
+   ],
+   "todo": [
+    "See the flower-covered Emirates A380",
+    "Walk the heart-shaped tunnel",
+    "Explore the floral castle and Disney Avenue",
+    "Add the Butterfly Garden next door (combo ticket AED 140)",
+    "Go at 9am opening for empty paths or after 5pm for the lights"
+   ],
+   "summary": "The world's largest natural flower garden, open for Season 15 from 8 October 2026 to 31 May 2027.",
+   "status": "open",
+   "statusNote": "Open (Season 15).",
+   "tips": [
+    "Go at 9am opening on Sun Dec 20 - cooler and quieter, frees the afternoon",
+    "Max 3-hour stay - no need to block a full afternoon"
+   ],
+   "sources": [
+    "https://www.khaleejtimes.com/travel/uae-attractions/dubai-miracle-garden-season-15-ticket-prices-opening-hours-best-time-to-visit",
+    "https://gulfnews.com/uae/dubai-miracle-garden-season-15-opening-date-announced-heres-when-the-attraction-will-reopen-1.500682598"
+   ],
+   "areaId": "dubai-expo"
+  },
+  "motf": {
+   "area": "Dubai",
+   "description": "The torus-shaped landmark on Sheikh Zayed Road wrapped in Arabic calligraphy, housing immersive exhibitions on space, climate and future technology (OSS Hope space station, Al Waha wellness floor). IMPORTANT: reported closed since 1 Sept 2026 for a major exhibition overhaul, reopening Q1 2027 — likely closed during this trip.",
+   "duration": "morning",
+   "id": "motf",
+   "link": "https://museumofthefuture.ae",
+   "location": "Sheikh Zayed Road, next to Emirates Towers. Metro Red Line to Emirates Towers.",
+   "name": "Museum of the Future",
+   "practical": {
+    "bookAhead": true,
+    "fee": "n/a while closed",
+    "note": "Closed since early Sept 2026 for a full exhibition overhaul; reopening expected Q1 2027 (no exact date; tied to 5th anniversary, 22 Feb 2027).",
+    "hours": "CLOSED",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "family",
+    "couple",
+    "culture"
+   ],
+   "todo": [
+    "Check the official site for reopening status before planning",
+    "If open: book a timed slot online (they sell out weeks ahead)",
+    "Tour the OSS Hope space station exhibit",
+    "Visit the Al Waha wellness floor",
+    "Photograph the calligraphy facade at night"
+   ],
+   "summary": "The torus-shaped landmark on Sheikh Zayed Road wrapped in Arabic calligraphy, housing immersive exhibitions on space, climate and future technology (OSS Hope space statio",
+   "status": "closed",
+   "statusNote": "CLOSED for the whole trip (Sept 2026 - Q1 2027). Remove from Dec 24.",
+   "tips": [
+    "Photograph the building from outside (Sheikh Zayed Rd / Emirates Towers metro) - but don't plan a visit"
+   ],
+   "sources": [
+    "https://www.khaleejtimes.com/uae/museum-of-the-future-close-temporarily-on-september-1-2026",
+    "https://www.thenationalnews.com/arts-culture/2026/07/15/dubais-museum-of-the-future-to-close-in-september-ahead-of-2027-relaunch/",
+    "https://www.khaleejtimes.com/uae/dubai-museum-of-the-future-reopen-2027-what-visitors-can-expect?amp=1"
+   ],
+   "areaId": "dubai-downtown"
+  },
+  "expo-city": {
+   "area": "Dubai",
+   "description": "The legacy site of Expo 2020, now a permanent district. Al Wasl Plaza's giant dome hosts 360-degree projection shows; the Terra (sustainability) and Alif (mobility) pavilions remain open. Public areas, parks and the Surreal water feature are free and open around the clock.",
+   "duration": "half-day",
+   "id": "expo-city",
+   "link": "https://www.expocitydubai.com/",
+   "location": "Dubai South, off the E77. Metro Red Line to Expo City station.",
+   "name": "Expo City Dubai",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Public areas free; Terra / Alif ~AED 50 each; Garden in the Sky ~AED 30 (older 2022-23 prices)",
+    "note": "Dec 11-31, 4-10pm Al Wasl Plaza hosts 'Winter City' - Disney+ 'Once Upon A Holiday' with Santa meet-and-greet, carols and snowfall (Christmas-themed, ticketed from AED 60). Conflicts with the no-Christmas rule: if visiting, go in daytime for Terra/Alif and leave before 4pm.",
+    "hours": "Pavilions ~10am-6pm; Garden in the Sky ~2-10pm; public areas 24/7",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "family",
+    "culture",
+    "chill"
+   ],
+   "todo": [
+    "See the Al Wasl Plaza dome and its projection show",
+    "Tour Terra — the Sustainability Pavilion",
+    "Tour Alif — the Mobility Pavilion",
+    "Watch the Surreal water-fire-music feature",
+    "Ride the Garden in the Sky rotating observation tower"
+   ],
+   "summary": "The legacy site of Expo 2020, now a permanent district.",
+   "status": "check",
+   "statusNote": "Open, but evenings Dec 11-31 are dominated by Christmas-themed Winter City; prices are dated.",
+   "tips": [
+    "Expo City Mosque and Terra pavilion make a good daytime visit; skip evenings this month"
+   ],
+   "sources": [
+    "https://gulfnews.com/uae/revealed-ticket-prices-for-expo-city-dubai-attractions-1.90192708",
+    "https://expocitydubai.com/en/things-to-do/attractions",
+    "https://dubai.platinumlist.net/event-tickets/109164/winter-city-disney-present-once-upon-a-holiday",
+    "https://tradearabia.com/News/490393/Winter-City-2026-returns-to-Dubai-with-five-immersive-Disney-experiences"
+   ],
+   "areaId": "dubai-expo"
+  },
+  "smccu-breakfast": {
+   "area": "Dubai",
+   "description": "The Sheikh Mohammed Centre for Cultural Understanding hosts a traditional Emirati breakfast in its wind-tower house in Al Fahidi. Over 1.5 hours, Emirati presenters serve local dishes and lead an open Q&A on Emirati culture, customs and Islam — 'open doors, open minds'.",
+   "duration": "morning",
+   "id": "smccu-breakfast",
+   "link": "https://www.cultures.ae",
+   "location": "SMCCU wind-tower house, Al Fahidi Historical Neighbourhood, Bur Dubai. Metro Red Line to Al Fahidi.",
+   "name": "SMCCU cultural breakfast",
+   "practical": {
+    "bookAhead": true,
+    "fee": "AED 130 per adult (breakfast/brunch); lunch ~AED 145",
+    "note": "Third-party sources (official cultures.ae not reachable) - confirm on cultures.ae. Weekend brunch means the whole family incl. her dad can go (e.g. Sat Dec 26).",
+    "hours": "Breakfast Mon & Wed 9am; brunch Fri-Sun 10:30am (~1.5 hrs)",
+    "bookingUrl": "https://www.cultures.ae"
+   },
+   "tags": [
+    "culture",
+    "food",
+    "family",
+    "couple"
+   ],
+   "todo": [
+    "Book ahead — sessions run Monday and Wednesday at 9am",
+    "Enjoy the Emirati breakfast spread with Arabic coffee and dates",
+    "Ask the Emirati presenter anything in the open Q&A",
+    "Tour the traditional wind-tower house",
+    "Combine with a walk through Al Fahidi afterwards"
+   ],
+   "summary": "The Sheikh Mohammed Centre for Cultural Understanding hosts a traditional Emirati breakfast in its wind-tower house in Al Fahidi.",
+   "status": "open",
+   "statusNote": "Running per Gulf News (Sept 2026) and DubaiTripGuide; book now - small groups.",
+   "tips": [
+    "House 26, Al Fahidi; metro Al Fahidi",
+    "Consider the Fri-Sun 10:30am brunch so her dad can join"
+   ],
+   "sources": [
+    "https://www.dubaitripguide.com/sheikh-mohammed-centre-for-cultural-understanding/",
+    "https://gulfnews.com/lifestyle/the-emirati-edit-breakfast-in-al-fahidi-al-sadu-weaving-and-rare-gulf-maps-1.500683541"
+   ],
+   "areaId": "dubai-old"
+  },
+  "jumeirah-mosque": {
+   "area": "Dubai",
+   "description": "One of the few mosques in the UAE open to non-Muslim visitors, run by the SMCCU under its 'Open Doors, Open Minds' programme. The white-stone Fatimid-style mosque with twin minarets hosts guided tours covering the five pillars of Islam, with Emirati refreshments and open Q&A.",
+   "duration": "morning",
+   "id": "jumeirah-mosque",
+   "link": "https://www.jumeirahmosque.ae/",
+   "location": "Jumeirah Beach Road, Jumeirah 1. Best reached by taxi; on the coastal road between the old town and the Marina.",
+   "name": "Jumeirah Mosque guided tour",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Moschea_Jumeirah.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "AED 45 incl. refreshments",
+    "note": "Tours Sat–Thu at 10am and 2pm; closed Fridays. No booking needed for public visits. Modest dress required — women should bring a headscarf; abayas available to borrow."
+   },
+   "tags": [
+    "culture",
+    "family",
+    "couple"
+   ],
+   "todo": [
+    "Join the 10am guided tour (registration 30 min before)",
+    "Learn about the five pillars of Islam from the guide",
+    "Enjoy Arabic coffee, dates and light refreshments",
+    "Photograph the domes and minarets inside and out",
+    "Ask questions in the open Q&A session"
+   ],
+   "summary": "One of the few mosques in the UAE open to non-Muslim visitors, run by the SMCCU under its 'Open Doors, Open Minds' programme.",
+   "areaId": "dubai-marina"
+  },
+  "hammam-spa": {
+   "area": "Dubai",
+   "description": "A traditional hammam afternoon — the standout is Talise Ottoman Spa at Jumeirah Zabeel Saray on Palm Jumeirah, one of the Middle East's largest spas, built like an Ottoman palace with marble hammam suites, thalassotherapy pools and a snow room. A low-key, active rest-day option.",
+   "duration": "half-day",
+   "id": "hammam-spa",
+   "link": "https://www.jumeirah.com",
+   "location": "Talise Ottoman Spa, Jumeirah Zabeel Saray, West Crescent, Palm Jumeirah. Taxi or Palm Monorail.",
+   "name": "Hammam / spa afternoon",
+   "practical": {
+    "bookAhead": true,
+    "fee": "Royal Ottoman hammam 60 min AED 920; Ladies Spa Day (45-min hammam + 60-min massage + refreshments) AED 890 pp on Wednesdays (one language version says Mondays); Turkish Hammam & Massage ~AED 1,000-1,050 + VAT",
+    "note": "Offers page says valid through 31 Dec 2026. Contact +971 4 453 0455.",
+    "hours": "Daily 9am-9:30pm (Jumeirah page)",
+    "bookingUrl": "https://www.jumeirah.com/en/offers/category-offers/wellness/jumeirah-zabeel-saray/talise-ottoman-spa-offers"
+   },
+   "tags": [
+    "rest",
+    "couple",
+    "chill"
+   ],
+   "todo": [
+    "Book the Royal Ottoman Hammam (kese scrub and foam massage)",
+    "Float in the thalassotherapy pools",
+    "Try the snow room between heat sessions",
+    "Unwind in the relaxation lounges with herbal tea",
+    "Add a massage or afternoon tea to round out the visit"
+   ],
+   "summary": "A traditional hammam afternoon — the standout is Talise Ottoman Spa at Jumeirah Zabeel Saray on Palm Jumeirah, one of the Middle East's largest spas, built like an Ottoma",
+   "status": "open",
+   "statusNote": "Open; Wed Dec 23 matches the Wednesday Ladies Spa Day offer (confirm day when booking).",
+   "tips": [
+    "For the women in the family, the Wednesday Ladies Spa Day is better value than the a-la-carte hammam"
+   ],
+   "sources": [
+    "https://www.jumeirah.com/en/offers/category-offers/wellness/jumeirah-zabeel-saray/talise-ottoman-spa-offers",
+    "https://issuu.com/jumeirahzs/docs/talise_ottoman_spa_menu_2025"
+   ],
+   "areaId": "dubai-marina"
+  },
+  "alserkal": {
+   "area": "Dubai",
+   "description": "Dubai's contemporary arts district in the Al Quoz industrial area — converted warehouses holding 90+ galleries, studios, an indie cinema (Cinema Akil), design shops, cafés and a chocolate factory. Gallery entry is generally free; exhibitions rotate every few months.",
+   "duration": "half-day",
+   "id": "alserkal",
+   "link": "https://alserkal.online/",
+   "location": "17th Street, Al Quoz 1, behind Times Square Center. Taxi easiest; nearest metro Noor Bank then a short taxi.",
+   "name": "Alserkal Avenue",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free entry to galleries",
+    "note": "Hours are per-gallery and from undated listings - check alserkal.online for current shows. Weekdays (e.g. Mon Dec 14) are ideal.",
+    "hours": "Varies by gallery; most ~10am-6/7pm Mon-Sat. Green Art Gallery Sat-Thu (closed Fri); Tashkeel Alserkal Sun-Thu 10am-7pm, Fri 9am-12pm (closed Sat)",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "culture",
+    "chill",
+    "friends",
+    "couple"
+   ],
+   "todo": [
+    "Gallery-hop the warehouse spaces (check what's on that week)",
+    "Catch a film at the indie Cinema Akil",
+    "Coffee at a warehouse café",
+    "Visit the Mirzam chocolate factory",
+    "Browse the design and book shops"
+   ],
+   "summary": "Dubai's contemporary arts district in the Al Quoz industrial area — converted warehouses holding 90+ galleries, studios, an indie cinema (Cinema Akil), design shops, café",
+   "status": "open",
+   "statusNote": "No Avenue-wide closure found; Alserkal Art Month 2026 ran in spring and is over. Per-gallery hours unverified for Dec 2026.",
+   "tips": [
+    "Avoid Friday/Saturday if you want every gallery open",
+    "Pair with lunch at the Avenue cafes and Ishara Art Foundation (Mon-Sat 10am-7pm)"
+   ],
+   "sources": [
+    "https://ocula.com/cities/uae/dubai-art-galleries/map/",
+    "https://tashkeel.org/calendar",
+    "https://www.e-flux.com/clients/253856/ishara-art-foundation/",
+    "https://alserkal.online"
+   ],
+   "areaId": "dubai-jumeirah"
+  },
+  "souk-madinat": {
+   "area": "Dubai",
+   "description": "An Arabian-style bazaar inside the Madinat Jumeirah resort, with wind towers, lantern-lit lanes and 3 km of waterways crossed by traditional abra boats. Over 20 restaurants and cafés line the canals, many with terraces facing the Burj Al Arab. Free to enter and wander.",
+   "duration": "evening",
+   "id": "souk-madinat",
+   "link": "https://www.jumeirah.com/en/collection/madinat-jumeirah",
+   "location": "Madinat Jumeirah resort, King Salman Bin Abdulaziz Al Saud St, Umm Suqeim. Taxi; ~20 min from Dubai Marina. Self-parking and valet available.",
+   "name": "Souk Madinat Jumeirah",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free entry; abra tour AED 100 adult / AED 50 child (~20 min); private abra AED 650 for 2",
+    "note": "Abra tickets at the booth in the souk; private tours need 24h notice.",
+    "hours": "Shops ~10am-11pm; abras day and night",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "couple",
+    "family",
+    "food",
+    "chill"
+   ],
+   "todo": [
+    "Browse the boutiques for souvenirs, oud and jewellery",
+    "Take an abra ride along the resort waterways",
+    "Dinner on a canal-side terrace",
+    "Photograph the Burj Al Arab from the waterfront",
+    "Check the Madinat Theatre programme for evening shows"
+   ],
+   "summary": "An Arabian-style bazaar inside the Madinat Jumeirah resort, with wind towers, lantern-lit lanes and 3 km of waterways crossed by traditional abra boats.",
+   "status": "open",
+   "statusNote": "Open. On Fri Dec 25, expect heavy festive crowds and holiday decor in the Jumeirah resort area - consider swapping to another day.",
+   "tips": [
+    "Go at dusk for the lit-up waterways",
+    "Bu Qtair (cash-only fish shack) is ~5 min away in Umm Suqeim for an early dinner"
+   ],
+   "sources": [
+    "https://www.jumeirah.com/en/stay/dubai/jumeirah-mina-a-salam/experiences/abra-tours",
+    "https://www.propertyfinder.ae/blog/souk-madinat-jumeirah/"
+   ],
+   "areaId": "dubai-marina"
+  },
+  "view-palm": {
+   "area": "Dubai",
+   "description": "Observation deck on level 52 of the Palm Tower, 240 m up — the only viewpoint showing the full palm-tree shape of Palm Jumeirah at once. The visit starts with the View Exhibition and an immersive theatre on how the island was built, then the 360-degree indoor/outdoor deck.",
+   "duration": "evening",
+   "id": "view-palm",
+   "link": null,
+   "location": "The Palm Tower, via Nakheel Mall, Palm Jumeirah. Palm Monorail to Nakheel Mall station, or taxi.",
+   "name": "The View at the Palm",
+   "practical": {
+    "bookAhead": true,
+    "fee": "Standard from ~AED 100 (non-prime); prime sunset hours higher",
+    "note": "From Oct 2026 hours reported as 9am–7pm; prime hours ~3:30–6:30pm. Sunset slots sell out — book online ahead."
+   },
+   "tags": [
+    "couple",
+    "family"
+   ],
+   "todo": [
+    "Book a sunset prime-hour slot online",
+    "Watch the immersive theatre on the Palm's construction",
+    "Spot Atlantis, the fronds and the Dubai skyline from the terrace",
+    "Time it to see the island light up after dark",
+    "Grab coffee at the deck café"
+   ],
+   "summary": "Observation deck on level 52 of the Palm Tower, 240 m up — the only viewpoint showing the full palm-tree shape of Palm Jumeirah at once.",
+   "areaId": "dubai-marina"
+  },
+  "ain-dubai": {
+   "area": "Dubai",
+   "description": "The world's tallest observation wheel at 250 m on Bluewaters Island, with 48 air-conditioned cabins and a ~38-minute rotation. Views span Palm Jumeirah, Dubai Marina, the Burj Al Arab and the skyline; the wheel runs a LED light show at night.",
+   "duration": "evening",
+   "id": "ain-dubai",
+   "link": null,
+   "location": "Bluewaters Island, off JBR. Walk the pedestrian bridge from The Beach at JBR, or taxi.",
+   "name": "Ain Dubai",
+   "practical": {
+    "bookAhead": true,
+    "fee": "From AED 145 (Views); premium/VIP cabins higher",
+    "note": "Open daily ~10am–9pm (last entry ~8:15pm). Bookings must be made at least 72 hours ahead; sunset slots go first."
+   },
+   "tags": [
+    "couple",
+    "family"
+   ],
+   "todo": [
+    "Book a sunset slot for day-to-night views",
+    "Ride the full ~38-minute rotation",
+    "Spot Palm Jumeirah, the Marina and Burj Al Arab from the top",
+    "Dinner at a Bluewaters restaurant after the ride",
+    "See the wheel's LED light show after dark"
+   ],
+   "summary": "The world's tallest observation wheel at 250 m on Bluewaters Island, with 48 air-conditioned cabins and a ~38-minute rotation.",
+   "areaId": "dubai-marina"
+  },
+  "friday-brunch": {
+   "area": "Dubai",
+   "description": "Dubai's signature brunch ritual: a multi-hour social meal, typically 12:30/1-4pm, hosted by hotels and restaurants citywide. Since January 2022 the UAE weekend is Saturday-Sunday (Friday is a half working day), so many brunches now also run on Saturdays and Sundays. Expect lavish buffets and live cooking stations, from family-friendly to full party mode.",
+   "duration": "half-day",
+   "id": "friday-brunch",
+   "link": null,
+   "location": "Citywide — hotels and restaurants; popular brunch hubs in Jumeirah, Dubai Marina, Palm Jumeirah and Downtown Dubai",
+   "name": "Friday brunch",
+   "practical": {
+    "bookAhead": true,
+    "fee": "Varies widely by venue",
+    "note": "UAE weekend has been Sat-Sun since 2022; Friday is a half day (Jumu'ah ~12:45pm). Choose alcohol-free/family packages where relevant; reserve days ahead."
+   },
+   "tags": [
+    "family",
+    "friends",
+    "food",
+    "chill"
+   ],
+   "todo": [
+    "Pick a venue matching your vibe and book ahead",
+    "Dress smart-casual",
+    "Arrive hungry — plan 3+ hours",
+    "Book a table near a terrace or view if available"
+   ],
+   "summary": "Dubai's signature weekend ritual: since the UAE weekend runs Friday–Saturday, Friday brunch is a multi-hour social lunch, typically 1–4pm, hosted by hotels and restaurant",
+   "status": "open",
+   "statusNote": "Description corrected (weekend is Sat-Sun, not Fri-Sat).",
+   "tips": [
+    "For a family with a working dad, a Saturday or Sunday brunch fits better than Friday",
+    "SMCCU's Fri-Sun 10:30am cultural brunch is a heritage alternative"
+   ],
+   "sources": [
+    "https://www.khaleejtimes.com/uae/new-uae-weekend-thousands-visit-sharjah-aquarium-museums",
+    "https://www.dubaitripguide.com/sheikh-mohammed-centre-for-cultural-understanding/"
+   ],
+   "areaId": "dubai-marina"
+  },
+  "ravis": {
+   "area": "Dubai",
+   "description": "A legendary no-frills Pakistani diner in Al Satwa, running since the late 1970s and beloved by residents and visiting celebrities alike. Famous for rich curries, kebabs and fresh tandoori bread at budget prices, served in a humble dining room and on the pavement outside.",
+   "duration": "evening",
+   "id": "ravis",
+   "link": null,
+   "location": "8 9th St, Al Satwa — by Satwa bus station; reachable by bus or taxi, no nearby metro",
+   "name": "Ravi's, Al Satwa",
+   "practical": {
+    "bookAhead": false,
+    "fee": null,
+    "note": "Budget spot; open very late (till ~2–3am); walk-ins only"
+   },
+   "tags": [
+    "family",
+    "friends",
+    "food"
+   ],
+   "todo": [
+    "Order the chicken kadai or mutton peshawari",
+    "Get daal fry with fresh naan",
+    "Try the lentils-and-bread breakfast if going early",
+    "Finish with doodh patti chai"
+   ],
+   "summary": "A legendary no-frills Pakistani diner in Al Satwa, running since the late 1970s and beloved by residents and visiting celebrities alike.",
+   "areaId": "dubai-old"
+  },
+  "arabian-tea-house": {
+   "area": "Dubai",
+   "description": "A traditional Emirati restaurant and café set in a wind-tower house in the Al Fahidi historic district, established in 1997. Its white-and-blue courtyard serves Emirati breakfasts, mezze, grills and karak chai in one of the most photogenic old-Dubai settings.",
+   "duration": "half-day",
+   "id": "arabian-tea-house",
+   "link": "http://www.arabianteahouse.com/",
+   "location": "Al Fahidi St, Al Bastakiya, Bur Dubai — opposite Musalla Post Office; Al Fahidi metro (Green Line), then a short walk",
+   "name": "Arabian Tea House",
+   "practical": {
+    "bookAhead": false,
+    "fee": null,
+    "note": "Open daily 7am–11pm; walk-ins welcome, reservable for groups"
+   },
+   "tags": [
+    "couple",
+    "family",
+    "culture",
+    "food",
+    "chill"
+   ],
+   "todo": [
+    "Order the Emirati breakfast spread",
+    "Sip karak chai in the courtyard",
+    "Try hummus with freshly baked bread",
+    "Stroll the Bastakiya lanes and Dubai Creek after"
+   ],
+   "summary": "A traditional Emirati restaurant and café set in a wind-tower house in the Al Fahidi historic district, established in 1997.",
+   "areaId": "dubai-old"
+  },
+  "timeout-market": {
+   "area": "Dubai",
+   "description": "A 43,000 sq ft food hall in Souk Al Bahar, Downtown Dubai, with 17 chef-led kitchens and three bars curated by Time Out's editors. Its wraparound terrace overlooks the Dubai Fountain and Burj Khalifa, making it ideal for grazing across cuisines in one evening.",
+   "duration": "evening",
+   "id": "timeout-market",
+   "link": "https://www.timeout.com/time-out-market-dubai",
+   "location": "Souk Al Bahar, Downtown Dubai — beside Dubai Mall; Burj Khalifa/Dubai Mall metro (Red Line)",
+   "name": "Time Out Market Dubai",
+   "practical": {
+    "bookAhead": false,
+    "fee": null,
+    "note": "Free entry; seating is walk-in only, no reservations"
+   },
+   "tags": [
+    "friends",
+    "family",
+    "food",
+    "chill"
+   ],
+   "todo": [
+    "Graze across several kitchens instead of one big meal",
+    "Time your visit for the evening fountain shows from the terrace",
+    "Try homegrown vendors like Pitfire Pizza",
+    "Grab dessert from the pastry vendors"
+   ],
+   "summary": "A 43,000 sq ft food hall in Souk Al Bahar, Downtown Dubai, with 17 chef-led kitchens and three bars curated by Time Out's editors.",
+   "areaId": "dubai-old"
+  },
+  "aquaventure": {
+   "area": "Dubai",
+   "description": "The waterpark at Atlantis The Palm on Palm Jumeirah, with 105+ slides and attractions across three towers. Headliners include the near-vertical Leap of Faith through a shark lagoon, plus a private beach, lazy rivers and the Lost Chambers Aquarium.",
+   "duration": "full-day",
+   "id": "aquaventure",
+   "link": "https://www.atlantis.com/dubai/atlantis-aquaventure",
+   "location": "Atlantis The Palm, Palm Jumeirah — Palm Monorail to Atlantis Aquaventure station",
+   "name": "Aquaventure Waterpark",
+   "practical": {
+    "bookAhead": true,
+    "fee": "From AED 360",
+    "note": "Tickets must be booked online in advance for a specific date; not sold at the gate"
+   },
+   "tags": [
+    "family",
+    "friends",
+    "adventure"
+   ],
+   "todo": [
+    "Ride the Leap of Faith",
+    "Float the 2.3km lazy river",
+    "Try Aquaconda and Poseidon's Revenge",
+    "Visit the Lost Chambers Aquarium",
+    "Unwind on the private beach"
+   ],
+   "summary": "The waterpark at Atlantis The Palm on Palm Jumeirah, with 105+ slides and attractions across three towers.",
+   "areaId": "dubai-marina"
+  },
+  "ski-dubai": {
+   "area": "Dubai",
+   "description": "The Middle East's first indoor ski resort, inside Mall of the Emirates, with 22,500 sqm of real snow, five slopes including an indoor black run, and a Snow Park with sledding, tubing and penguin encounters. All clothing and gear are included with admission.",
+   "duration": "half-day",
+   "id": "ski-dubai",
+   "link": "https://www.skidxb.com/",
+   "location": "Mall of the Emirates, Sheikh Zayed Rd, Al Barsha — Mall of the Emirates metro (Red Line)",
+   "name": "Ski Dubai",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/8/87/Dubai-Ski-Dubai-11.JPG",
+   "practical": {
+    "bookAhead": false,
+    "fee": "From AED 240 (2-hour slope pass)",
+    "note": "Gear and winter clothing included; booking online gets discounts"
+   },
+   "tags": [
+    "family",
+    "friends",
+    "adventure"
+   ],
+   "todo": [
+    "Take a 2-hour slope session",
+    "Explore the Snow Park rides",
+    "Book the penguin encounter",
+    "Ride the chairlift for the view"
+   ],
+   "summary": "The Middle East's first indoor ski resort, inside Mall of the Emirates, with 22,500 sqm of real snow, five slopes including an indoor black run, and a Snow Park with sled",
+   "areaId": "dubai-downtown"
+  },
+  "deep-dive": {
+   "area": "Dubai",
+   "description": "The world's deepest diving pool at 60m, in Nad Al Sheba, built as a sunken city with furnished apartments, a car, arcade games and street scenes to explore underwater. Offers scuba, freediving and snorkelling experiences for beginners through to certified divers.",
+   "duration": "half-day",
+   "id": "deep-dive",
+   "link": "https://deepdivedubai.com/",
+   "location": "NAS Sports Complex, Nad Al Sheba 1 — taxi only, no metro access",
+   "name": "Deep Dive Dubai",
+   "practical": {
+    "bookAhead": true,
+    "fee": "From AED 400 (snorkelling)",
+    "note": "Dives run in booked session slots; minimum age 10 for scuba, 6 for snorkelling"
+   },
+   "tags": [
+    "adventure",
+    "friends",
+    "couple"
+   ],
+   "todo": [
+    "Try the Discover scuba session (no certification needed)",
+    "Snorkel the sunken city surface",
+    "Attempt a freediving intro",
+    "Watch divers from the viewing windows/restaurant"
+   ],
+   "summary": "The world's deepest diving pool at 60m, in Nad Al Sheba, built as a sunken city with furnished apartments, a car, arcade games and street scenes to explore underwater.",
+   "areaId": "dubai-expo"
+  },
+  "dhow-cruise": {
+   "area": "Dubai",
+   "description": "An evening dinner cruise aboard a traditional wooden dhow through Dubai Marina, with an international buffet, soft drinks and live Tanoura dance entertainment. The route passes the Marina skyline, JBR and Ain Dubai on a ~2-hour sail.",
+   "duration": "evening",
+   "id": "dhow-cruise",
+   "link": null,
+   "location": "Boarding jetties at Dubai Marina (near JBR waterfront); DMCC or Sobha Realty metro, then tram/taxi",
+   "name": "Marina dhow cruise dinner",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Dhow_restaurant.JPG",
+   "practical": {
+    "bookAhead": true,
+    "fee": "From ~AED 149/person",
+    "note": "Boarding ~8:15pm, sail ~2 hours; smart casual; many operators — no single official site"
+   },
+   "tags": [
+    "couple",
+    "family",
+    "food",
+    "chill"
+   ],
+   "todo": [
+    "Claim an upper-deck spot for skyline photos",
+    "Enjoy the buffet dinner",
+    "Watch the Tanoura dance performance",
+    "Photograph Ain Dubai lit up at night"
+   ],
+   "summary": "An evening dinner cruise aboard a traditional wooden dhow through Dubai Marina, with an international buffet, soft drinks and live Tanoura dance entertainment.",
+   "areaId": "dubai-marina"
+  },
+  "dubai-opera": {
+   "area": "Dubai",
+   "description": "A 2,000-seat multi-format performing arts venue in Downtown Dubai, designed in the shape of a traditional dhow. It hosts opera, ballet, concerts and theatre; the Dec 13–26, 2026 window includes pianist Denis Matsuev (Dec 16) and Gulf theatre production Abracadabra (Dec 18–19).",
+   "duration": "evening",
+   "id": "dubai-opera",
+   "link": "https://www.dubaiopera.com",
+   "location": "Sheikh Mohammed bin Rashid Blvd, Downtown Dubai — by Burj Khalifa/Dubai Mall; metro Burj Khalifa/Dubai Mall",
+   "name": "Dubai Opera show",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/7/77/Dubai_Opera.jpg",
+   "practical": {
+    "bookAhead": true,
+    "fee": null,
+    "note": "Prices vary by show; book via dubaiopera.com; under-16s must be accompanied by an adult"
+   },
+   "tags": [
+    "couple",
+    "culture"
+   ],
+   "todo": [
+    "Check the programme and book seats early",
+    "Arrive early for the foyer and views",
+    "Dine nearby before the show",
+    "Note latecomers are seated only at breaks"
+   ],
+   "summary": "A 2,000-seat multi-format performing arts venue in Downtown Dubai, designed in the shape of a traditional dhow.",
+   "areaId": "dubai-downtown"
+  },
+  "la-perle": {
+   "area": "Dubai",
+   "description": "The region's first permanent aqua show at Al Habtoor City, created by Franco Dragone. 65 artists perform aerial stunts, high dives and aquatics on a 2.7-million-litre water stage in a 90-minute show inspired by Dubai's pearl-diving heritage.",
+   "duration": "evening",
+   "id": "la-perle",
+   "link": "https://www.laperle.com/",
+   "location": "Al Habtoor City, 260 Sheikh Zayed Rd — Business Bay metro (Red Line), then a short taxi",
+   "name": "La Perle show",
+   "practical": {
+    "bookAhead": true,
+    "fee": "From AED 125",
+    "note": "Two shows nightly, Tue–Sat; closed Sun & Mon; smart casual; under-2s not recommended"
+   },
+   "tags": [
+    "family",
+    "couple",
+    "culture"
+   ],
+   "todo": [
+    "Book Bronze/Silver or higher seats",
+    "Arrive 45 minutes early",
+    "Avoid the front splash rows if dressed smart",
+    "Pair with dinner in Al Habtoor City"
+   ],
+   "summary": "The region's first permanent aqua show at Al Habtoor City, created by Franco Dragone.",
+   "areaId": "dubai-downtown"
+  },
+  "motiongate": {
+   "area": "Dubai",
+   "description": "A Hollywood-inspired theme park at Dubai Parks and Resorts with 29 rides and attractions across DreamWorks, Columbia Pictures, Lionsgate and Smurfs zones — from the Dragon Gliders coaster to the Hunger Games Capitol Bullet Train.",
+   "duration": "full-day",
+   "id": "motiongate",
+   "link": "https://www.motiongatedubai.com/",
+   "location": "Dubai Parks and Resorts, Sheikh Zayed Rd (Jebel Ali) — metro to Ibn Battuta or UAE Exchange, then taxi/shuttle",
+   "name": "Motiongate Dubai",
+   "practical": {
+    "bookAhead": false,
+    "fee": "From AED 295",
+    "note": "Season reopens Oct 7, 2026; buy online to skip queues; kids under 3 free"
+   },
+   "tags": [
+    "family",
+    "friends"
+   ],
+   "todo": [
+    "Ride Dragon Gliders and Madagascar Mad Pursuit",
+    "Try the Hunger Games coaster",
+    "Explore the Smurfs Village",
+    "Catch a live character show"
+   ],
+   "summary": "A Hollywood-inspired theme park at Dubai Parks and Resorts with 29 rides and attractions across DreamWorks, Columbia Pictures, Lionsgate and Smurfs zones — from the Drago",
+   "areaId": "dubai-expo"
+  },
+  "img-worlds": {
+   "area": "Dubai",
+   "description": "One of the world's largest indoor theme parks — 1.5M sq ft, fully air-conditioned — on Sheikh Mohammed bin Zayed Road. Six zones include Marvel, Cartoon Network and the dinosaur-themed Lost Valley with the Velociraptor coaster.",
+   "duration": "full-day",
+   "id": "img-worlds",
+   "link": "https://www.imgworlds.com/",
+   "location": "City of Arabia, Sheikh Mohammed bin Zayed Rd (E311) — taxi; no direct metro",
+   "name": "IMG Worlds of Adventure",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Velociraptor_(IMG_Worlds_of_Adventure)_2018_01.jpg",
+   "practical": {
+    "bookAhead": true,
+    "fee": null,
+    "note": "Book in advance, especially weekends; Fast Track passes available for shorter queues"
+   },
+   "tags": [
+    "family",
+    "friends"
+   ],
+   "todo": [
+    "Ride the Velociraptor coaster",
+    "Try the Avengers battle ride",
+    "Explore Lost Valley's animatronic dinosaurs",
+    "Brave the Haunted Hotel"
+   ],
+   "summary": "One of the world's largest indoor theme parks — 1.5M sq ft, fully air-conditioned — on Sheikh Mohammed bin Zayed Road.",
+   "areaId": "dubai-expo"
+  },
+  "aya-universe": {
+   "area": "Dubai",
+   "description": "A 40,000 sq ft immersive light-and-sound park at Wafi City with 12 interactive zones — projection-mapped gardens, mirrored chambers and cosmic art you can walk through and photograph. A relaxed 1–2 hour indoor experience.",
+   "duration": "half-day",
+   "id": "aya-universe",
+   "link": "https://www.aya-universe.com/",
+   "location": "Level One, Main Atrium, Wafi City, Oud Metha Rd — Dubai Healthcare City metro (Green Line), ~6-min walk",
+   "name": "AYA Universe",
+   "practical": {
+    "bookAhead": true,
+    "fee": null,
+    "note": "Open Sun–Thu 10am–10pm, Fri–Sat 10am–midnight; advance online booking recommended"
+   },
+   "tags": [
+    "family",
+    "couple",
+    "friends",
+    "chill"
+   ],
+   "todo": [
+    "Wander the Flora light garden",
+    "Photograph the Luna mirrored chamber",
+    "Play with the Aurora touch-lights",
+    "Watch the reversed waterfalls at The Falls"
+   ],
+   "summary": "A 40,000 sq ft immersive light-and-sound park at Wafi City with 12 interactive zones — projection-mapped gardens, mirrored chambers and cosmic art you can walk through an",
+   "areaId": "dubai-jumeirah"
+  },
+  "skydive": {
+   "area": "Dubai",
+   "description": "A tandem skydive over Palm Jumeirah from up to 13,000 ft, freefalling at ~193 km/h with views of the Palm, Dubai Marina skyline and Atlantis. The flagship Palm Drop Zone package includes professional photos and video of the jump.",
+   "duration": "morning",
+   "id": "skydive",
+   "link": "https://www.skydivedubai.ae",
+   "location": "Al Seyahi St, Dubai Marina — near Zero Gravity; Sobha Realty metro, then tram/taxi",
+   "name": "Skydive Dubai tandem",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Skydiving_over_Palm_Jumeirah.jpg",
+   "practical": {
+    "bookAhead": true,
+    "fee": "AED 2,499 (tandem over the Palm incl. photos & video)",
+    "note": "Weather-dependent — jumps can be rescheduled; book 2–3 weeks ahead; minimum age 18; strict weight limits"
+   },
+   "tags": [
+    "adventure",
+    "friends",
+    "couple"
+   ],
+   "todo": [
+    "Book the tandem over the Palm",
+    "Meet ID, age and weight/BMI requirements",
+    "Pick a morning slot for calmer air",
+    "Arrive at least an hour early for briefing"
+   ],
+   "summary": "A tandem skydive over Palm Jumeirah from up to 13,000 ft, freefalling at ~193 km/h with views of the Palm, Dubai Marina skyline and Atlantis.",
+   "areaId": "dubai-marina"
+  },
+  "creek-harbour": {
+   "area": "Dubai",
+   "description": "Emaar's waterfront district on Dubai Creek, with a 6km promenade, art installations and wide sunset views across the water to the Downtown skyline. Noticeably calmer than the Marina, with cafés along the walk and the under-construction Dubai Creek Tower as a landmark.",
+   "duration": "evening",
+   "id": "creek-harbour",
+   "link": null,
+   "location": "Dubai Creek Harbour, off Ras Al Khor Rd — taxi; ~15 min from Dubai Mall",
+   "name": "Dubai Creek Harbour sunset",
+   "practical": {
+    "bookAhead": false,
+    "fee": null,
+    "note": "Free public promenade; no single attraction website; best experienced at sunset"
+   },
+   "tags": [
+    "couple",
+    "chill",
+    "rest"
+   ],
+   "todo": [
+    "Walk the promenade at golden hour",
+    "Photograph the Downtown skyline across the creek",
+    "Stop at a waterfront café",
+    "Pair with daytime flamingo spotting at nearby Ras Al Khor"
+   ],
+   "summary": "Emaar's waterfront district on Dubai Creek, with a 6km promenade, art installations and wide sunset views across the water to the Downtown skyline.",
+   "areaId": "dubai-downtown"
+  },
+  "dubai-safari-park": {
+   "area": "Dubai",
+   "description": "A 119-hectare wildlife park in Al Warqa with 3,000+ animals across six zones: African and Asian villages, Explorer Village, Arabian Desert Safari, Kids Farm and Al Wadi. Season 8 runs Oct 12, 2026 – May 31, 2027; the park closes over summer.",
+   "duration": "half-day",
+   "id": "dubai-safari-park",
+   "link": "https://dubaisafari.ae",
+   "location": "Al Warqa 5, on E44 (Hatta Rd) opposite Dragon Mart — taxi; no metro access",
+   "name": "Dubai Safari Park",
+   "practical": {
+    "bookAhead": true,
+    "fee": "From AED 50 (Safari Park Pass)",
+    "note": "Open daily 9am–6pm, last entry 5pm; allow 4–5 hours; under-3s free"
+   },
+   "tags": [
+    "family",
+    "couple",
+    "chill"
+   ],
+   "todo": [
+    "Take the Explorer Safari truck ride",
+    "Do the Arabian Desert Safari",
+    "Catch the animal live presentations",
+    "Visit Kids Farm and the giraffe feeding"
+   ],
+   "summary": "A 119-hectare wildlife park in Al Warqa with 3,000+ animals across six zones: African and Asian villages, Explorer Village, Arabian Desert Safari, Kids Farm and Al Wadi.",
+   "areaId": "dubai-expo"
+  },
+  "green-planet": {
+   "area": "Dubai",
+   "description": "An indoor tropical rainforest biodome at City Walk housing 3,000+ plants and animals across four levels — from canopy birds down to the flooded rainforest floor. Offers sloth encounters, a bat cave and zookeeper experiences in a climate-controlled dome.",
+   "duration": "half-day",
+   "id": "green-planet",
+   "link": "https://www.thegreenplanetdubai.com/",
+   "location": "City Walk, Al Wasl Rd — Burj Khalifa/Dubai Mall metro, then taxi or short walk",
+   "name": "The Green Planet",
+   "practical": {
+    "bookAhead": false,
+    "fee": "AED 175 adult day pass",
+    "note": "Open daily 10am–6pm; online ticket sales close 3:30pm"
+   },
+   "tags": [
+    "family",
+    "couple",
+    "chill"
+   ],
+   "todo": [
+    "Walk the canopy level",
+    "Book the sloth encounter",
+    "Explore the bat cave",
+    "Watch a feeding session"
+   ],
+   "summary": "An indoor tropical rainforest biodome at City Walk housing 3,000+ plants and animals across four levels — from canopy birds down to the flooded rainforest floor.",
+   "areaId": "dubai-downtown"
+  },
+  "al-qudra-cycling": {
+   "area": "Dubai",
+   "description": "A dedicated desert cycle track through the Al Marmoom reserve near Bab Al Shams — about 86km of routes with a 50km main loop, popular for sunrise rides past dunes, lakes and wildlife. The on-site Trek store rents bikes and gear.",
+   "duration": "morning",
+   "id": "al-qudra-cycling",
+   "link": null,
+   "location": "Al Qudra Rd, near Bab Al Shams — taxi only; park at the track car park",
+   "name": "Al Qudra cycling track",
+   "practical": {
+    "bookAhead": false,
+    "fee": null,
+    "note": "Track is free and open 24/7; rentals from the on-site Trek store (paid); ride early morning"
+   },
+   "tags": [
+    "adventure",
+    "friends",
+    "couple"
+   ],
+   "todo": [
+    "Ride at sunrise to beat the heat",
+    "Rent a bike at the Trek store",
+    "Detour to Love Lake",
+    "Refuel at the track-side cafés"
+   ],
+   "summary": "A dedicated desert cycle track through the Al Marmoom reserve near Bab Al Shams — about 86km of routes with a 50km main loop, popular for sunrise rides past dunes, lakes ",
+   "areaId": "dubai-expo"
+  },
+  "grand-mosque": {
+   "area": "Abu Dhabi",
+   "description": "One of the world's largest mosques, completed in 2007, with 82 white marble domes and the world's largest hand-knotted carpet. Non-worshipper visits are self-guided or via free guided tours.",
+   "duration": "half-day",
+   "id": "grand-mosque",
+   "link": "https://www.szgmc.gov.ae",
+   "location": "Al Rawdah district on Sheikh Rashid Bin Saeed St (Airport Rd), ~20 minutes from the Corniche by car or taxi.",
+   "name": "Sheikh Zayed Grand Mosque",
+   "practical": {
+    "bookAhead": true,
+    "fee": "Since 1 Sep 2026: AED 10 tourists; AED 5 Emirates ID holders; free for worshippers (no ticket), 60+, under 3 and people of determination",
+    "note": "Book up to one month ahead on the official site or buy at the on-site counter. Worshippers enter free without a ticket - the husband can pray Jumu'ah there on Fri Dec 18.",
+    "hours": "Sat-Thu 9am-8:30pm (catalog value, not re-verified); Fri 9-11:30am and 2:30-8:30pm (official visiting-hours page)",
+    "bookingUrl": "https://www.szgmc.gov.ae"
+   },
+   "tags": [
+    "family",
+    "couple",
+    "culture"
+   ],
+   "todo": [
+    "Walk the reflective marble courtyards and photograph the domes",
+    "See the main prayer hall's chandeliers and the hand-knotted carpet",
+    "Visit the exhibition hall for Islamic art and the mosque's history",
+    "Join a free guided cultural tour at the visitor centre",
+    "Browse Souq Al Jami for an abaya if needed (Dhs45)"
+   ],
+   "summary": "One of the world's largest mosques, completed in 2007, with 82 white marble domes and the world's largest hand-knotted carpet.",
+   "status": "open",
+   "statusNote": "Open; new visitor entry fee in force since Sept 1, 2026.",
+   "tips": [
+    "Homecoming idea: attend Friday prayer (Jumu'ah ~12:45pm) at the Grand Mosque, then tour in the 2:30pm session",
+    "Light & Peace Museum and Diya 360 experience: AED 25 each or AED 40 combined"
+   ],
+   "sources": [
+    "https://gulfnews.com/uae/sheikh-zayed-grand-mosque-in-abu-dhabi-introduces-entry-fee-for-visitors-1.500678430",
+    "https://szgmc.gov.ae/en/FAQs",
+    "https://www.szgmc.gov.ae/en/worshippers/en-to-visiting-hours",
+    "https://thenationalnews.com/news/uae/2026/09/17/sheikh-zayed-grand-mosque-abu-dhabi-visitor-entry-fee"
+   ],
+   "areaId": "abu-dhabi"
+  },
+  "louvre": {
+   "area": "Abu Dhabi",
+   "description": "The largest art museum in the Arabian Peninsula, opened in 2017 and designed by Jean Nouvel with a geometric dome that filters sunlight like palm fronds. Its galleries trace human creativity from prehistory to the present, bridging Eastern and Western art. The waterfront museum sits in the Saadiyat Cultural District.",
+   "duration": "half-day",
+   "id": "louvre",
+   "link": "https://www.louvreabudhabi.ae",
+   "location": "Saadiyat Island Cultural District, ~25 minutes from downtown Abu Dhabi by car, taxi, or public bus.",
+   "name": "Louvre Abu Dhabi",
+   "practical": {
+    "bookAhead": true,
+    "fee": "AED 70 adults (18+); under 18 free; Saadiyat Museum Pass AED 120 (2 museums) / AED 170 (Louvre + Zayed National Museum + Natural History Museum)",
+    "note": "Guggenheim Abu Dhabi opens next door on Dec 11, 2026 (separate AED 70 ticket).",
+    "hours": "Tue-Sun 10am-6:30pm (last pre-booked entry 6pm) per official admission page; closed Mondays. Some sources list Fri-Sun to 8:30pm - unconfirmed.",
+    "bookingUrl": "https://www.louvreabudhabi.ae/en/buy-ticket/admission"
+   },
+   "tags": [
+    "family",
+    "couple",
+    "culture"
+   ],
+   "todo": [
+    "Walk the galleries chronologically from ancient artefacts to contemporary art",
+    "Stand under the dome to watch the light patterns shift",
+    "Stroll the waterfront promenade around the museum",
+    "Eat at the museum cafe with sea views",
+    "Check the temporary exhibition wing for the current show"
+   ],
+   "summary": "The largest art museum in the Arabian Peninsula, opened in 2017 and designed by Jean Nouvel with a geometric dome that filters sunlight like palm fronds.",
+   "status": "open",
+   "statusNote": "Open Tue-Sun; closed Mondays (none of the plan's Louvre days are Mondays).",
+   "tips": [
+    "Thursday Dec 17 is a good Saadiyat day: Louvre + Zayed National Museum on the Museum Pass, or Louvre + new Guggenheim",
+    "Timed tickets are non-refundable - lock the date"
+   ],
+   "sources": [
+    "https://www.louvreabudhabi.ae/en/buy-ticket/admission",
+    "https://www.louvreabudhabi.ae/visit-us",
+    "https://blog.wego.com/louvre-abu-dhabi-exhibition-spices-and-wonders/",
+    "https://www.thenationalnews.com/arts-culture/2026/04/06/abu-dhabi-launches-saadiyat-cultural-district-museum-pass",
+    "https://www.factmagazines.com/uae/abu-dhabi/arts-culture/visit-three-abu-dhabi-museums-with-one-discounted-smart-pass",
+    "https://abudhabiculture.ae/en/Museums-Pass"
+   ],
+   "areaId": "abu-dhabi"
+  },
+  "qasr-al-watan": {
+   "area": "Abu Dhabi",
+   "description": "The UAE's presidential palace, opened to the public in 2019 while still used for state receptions and cabinet meetings. Its Great Hall has one of the world's largest domes, and rooms like the Spirit of Collaboration showcase Emirati craftsmanship and governance. The evening Palace in Motion light show projects the UAE's story onto the facade.",
+   "duration": "half-day",
+   "id": "qasr-al-watan",
+   "link": "https://www.qasralwatan.ae/",
+   "location": "Al Ras Al Akhdar, next to Emirates Palace, ~15 minutes from the Corniche by car or taxi.",
+   "name": "Qasr Al Watan",
+   "practical": {
+    "bookAhead": true,
+    "fee": "AED 65 per adult",
+    "note": "Generally open daily ~10am–6:30pm; Palace in Motion light show at 6:45pm. Some zones close during official state visits."
+   },
+   "tags": [
+    "family",
+    "couple",
+    "culture"
+   ],
+   "todo": [
+    "Tour the Great Hall and its massive mirrored cubes",
+    "See the Spirit of Collaboration circular chamber",
+    "View the presidential gifts and banquet hall exhibits",
+    "Browse the House of Knowledge library collection",
+    "Stay for the Palace in Motion evening light show"
+   ],
+   "summary": "The UAE's presidential palace, opened to the public in 2019 while still used for state receptions and cabinet meetings.",
+   "areaId": "abu-dhabi"
+  },
+  "emirates-palace": {
+   "area": "Abu Dhabi",
+   "description": "A landmark luxury hotel (Mandarin Oriental) on the Corniche's west end, known for its gold-accented domes and grand atrium. Its afternoon tea is a classic Abu Dhabi experience, and the beachfront and gardens are open to non-guests at select venues. Le Café serves the signature camelccino.",
+   "duration": "evening",
+   "id": "emirates-palace",
+   "link": "https://www.mandarinoriental.com/en/abu-dhabi/emirates-palace/explore/afternoon-tea-at-the-palace",
+   "location": "West Corniche Road, Al Ras Al Akhdar, at the western end of the Corniche; best reached by taxi or car.",
+   "name": "Emirates Palace",
+   "practical": {
+    "bookAhead": true,
+    "fee": "Afternoon tea from AED 245 per person",
+    "note": "Afternoon tea requires a reservation. Dress smart-casual; non-guests can use select restaurants and the beach club for a fee."
+   },
+   "tags": [
+    "couple",
+    "food",
+    "chill"
+   ],
+   "todo": [
+    "Book afternoon tea in the atrium",
+    "Try the signature camelccino at Le Café",
+    "Walk the landscaped gardens and private beach frontage",
+    "Photograph the golden domes from the Corniche side",
+    "Browse the hotel's boutique shops"
+   ],
+   "summary": "A landmark luxury hotel (Mandarin Oriental) on the Corniche's west end, known for its gold-accented domes and grand atrium.",
+   "areaId": "abu-dhabi"
+  },
+  "corniche": {
+   "area": "Abu Dhabi",
+   "description": "An 8 km waterfront promenade along Abu Dhabi's west coast with dedicated walking and cycling paths, landscaped gardens, and Blue Flag beach sections. It is the city's most popular sunset walk, lined with cafes and play areas. Entry is free; some beach sections charge a small fee.",
+   "duration": "evening",
+   "id": "corniche",
+   "link": null,
+   "location": "Along the city's northwest coast, from Emirates Palace to Mina Zayed; easy entry points at Marina Mall and the Corniche Beach gates.",
+   "name": "Corniche stroll",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/d/d3/The_Corniche_as_seen_from_the_Marina_Mall%2C_Abu_Dhabi%2C_UAE.JPG",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free promenade",
+    "note": "Not specifically re-verified for Dec 2026; no closures found. ADNOC Abu Dhabi Marathon starts on the Corniche on Sat Dec 12 (before the trip).",
+    "hours": "Public waterfront, open all day",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "family",
+    "couple",
+    "friends",
+    "chill"
+   ],
+   "todo": [
+    "Walk or cycle the promenade at sunset",
+    "Swim at a Blue Flag beach section",
+    "Picnic on the landscaped lawns",
+    "Rent a bike and ride the dedicated cycle path",
+    "Stop for karak tea at a Corniche cafe"
+   ],
+   "summary": "An 8 km waterfront promenade along Abu Dhabi's west coast with dedicated walking and cycling paths, landscaped gardens, and Blue Flag beach sections.",
+   "status": "open",
+   "statusNote": "Public space; nothing found affecting Dec 17-18.",
+   "tips": [
+    "Combine with Qasr Al Hosn (Abu Dhabi's oldest building, ~10 min inland) for the homecoming angle"
+   ],
+   "sources": [
+    "https://blog.wego.com/abu-dhabi-events-december/"
+   ],
+   "areaId": "abu-dhabi"
+  },
+  "ferrari-world": {
+   "area": "Abu Dhabi",
+   "description": "The world's first Ferrari-branded theme park, on Yas Island under an iconic red roof. It hosts Formula Rossa, the world's fastest roller coaster (0–240 km/h), plus simulators, family rides, and Ferrari exhibits. The park is mostly indoors and air-conditioned.",
+   "duration": "full-day",
+   "id": "ferrari-world",
+   "link": "https://www.ferrariworldabudhabi.com/",
+   "location": "Yas Island, next to Yas Mall and Yas Marina Circuit, ~30–40 minutes from downtown Abu Dhabi by car or taxi.",
+   "name": "Ferrari World",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/a/af/Formula_Rossa_Roller_Coaster_%281%29.JPG",
+   "practical": {
+    "bookAhead": true,
+    "fee": "~AED 295–345 per adult online",
+    "note": "Open daily; hours vary (~11am–7/8pm). Height restrictions apply on major coasters; book online for lower prices."
+   },
+   "tags": [
+    "family",
+    "friends",
+    "adventure"
+   ],
+   "todo": [
+    "Ride Formula Rossa, the 240 km/h coaster",
+    "Try the racing simulators and Flying Aces coaster",
+    "Tour the Ferrari factory experience and classic car gallery",
+    "Ride family attractions like Turbo Track",
+    "Shop the Ferrari store for official merchandise"
+   ],
+   "summary": "The world's first Ferrari-branded theme park, on Yas Island under an iconic red roof.",
+   "areaId": "abu-dhabi"
+  },
+  "warner-bros": {
+   "area": "Abu Dhabi",
+   "description": "The world's second-largest indoor theme park, on Yas Island, with 29 rides across six themed lands including Gotham City, Metropolis, and Cartoon Junction. Characters range from Batman and Superman to Bugs Bunny, Tom and Jerry, and Scooby-Doo. Fully indoor and air-conditioned, it runs year-round.",
+   "duration": "full-day",
+   "id": "warner-bros",
+   "link": "https://www.wbworldabudhabi.com/",
+   "location": "Yas Island, beside Ferrari World and Yas Waterworld, ~30–40 minutes from downtown Abu Dhabi by car or taxi.",
+   "name": "Warner Bros. World",
+   "practical": {
+    "bookAhead": true,
+    "fee": "AED 345 per adult",
+    "note": "Open daily ~11am–8pm. Fully indoors, so it works in any weather; arrive at opening to beat ride queues."
+   },
+   "tags": [
+    "family",
+    "friends",
+    "adventure"
+   ],
+   "todo": [
+    "Ride the Batman: Knight Flight coaster in Gotham City",
+    "Explore Metropolis and Cartoon Junction lands",
+    "Meet Looney Tunes characters at the Warner Bros. Plaza",
+    "Watch the live stunt and character shows",
+    "Try the family rides like Tom and Jerry's Swiss Cheese Spin"
+   ],
+   "summary": "The world's second-largest indoor theme park, on Yas Island, with 29 rides across six themed lands including Gotham City, Metropolis, and Cartoon Junction.",
+   "areaId": "abu-dhabi"
+  },
+  "yas-waterworld": {
+   "area": "Abu Dhabi",
+   "description": "An Emirati pearl-diving-themed waterpark on Yas Island with 45 rides, slides, and attractions. Highlights include the Dawwama tornado slide and the Bandit Bomber suspended coaster. It hosts the World Flowboarding Championships and runs seasonal events.",
+   "duration": "full-day",
+   "id": "yas-waterworld",
+   "link": "https://www.yaswaterworld.com/",
+   "location": "Yas Island, beside Ferrari World and Warner Bros. World, ~30–40 minutes from downtown Abu Dhabi by car or taxi.",
+   "name": "Yas Waterworld",
+   "practical": {
+    "bookAhead": true,
+    "fee": "AED 295 per adult",
+    "note": "Open daily 10am–6pm. December water is warm enough to enjoy; modest swimwear is standard."
+   },
+   "tags": [
+    "family",
+    "friends",
+    "adventure"
+   ],
+   "todo": [
+    "Ride Dawwama, the 6-person tornado waterslide",
+    "Try the Bandit Bomber suspended water coaster",
+    "Surf the FlowBarrel wave at Bubble's Barrel",
+    "Float the lazy river and relax at the wave pool",
+    "Let kids loose in the Tot's Playground zones"
+   ],
+   "summary": "An Emirati pearl-diving-themed waterpark on Yas Island with 45 rides, slides, and attractions.",
+   "areaId": "abu-dhabi"
+  },
+  "saadiyat-beach": {
+   "area": "Abu Dhabi",
+   "description": "A 9 km stretch of natural white-sand beach on Saadiyat Island, now operated as the Kai Beach club with loungers, dining, and water sports. The dunes behind the beach are a protected nesting habitat for hawksbill turtles. Calm, clear water makes it the emirate's best natural beach.",
+   "duration": "half-day",
+   "id": "saadiyat-beach",
+   "link": null,
+   "location": "Saadiyat Island's Gulf-facing coast, ~15 minutes from downtown Abu Dhabi by car or taxi.",
+   "name": "Saadiyat Beach",
+   "practical": {
+    "bookAhead": false,
+    "fee": "AED 150 weekday / AED 225 weekend (Kai Beach); under-5 free",
+    "note": "The former public beach is now a paid beach club. Weekends are busy; arrive before noon for loungers."
+   },
+   "tags": [
+    "family",
+    "couple",
+    "friends",
+    "chill"
+   ],
+   "todo": [
+    "Swim and sunbathe on the natural white sand",
+    "Rent a lounger and order lunch at the beach club",
+    "Walk the boardwalk through the protected dune reserve",
+    "Try paddleboarding or kayaking from the beach",
+    "Look for turtle nesting markers along the dunes (seasonal)"
+   ],
+   "summary": "A 9 km stretch of natural white-sand beach on Saadiyat Island, now operated as the Kai Beach club with loungers, dining, and water sports.",
+   "areaId": "abu-dhabi"
+  },
+  "mangrove-kayak": {
+   "area": "Abu Dhabi",
+   "description": "A guided ~2-hour kayak trip through the Eastern Mangrove National Park's tidal channels, a protected wetland minutes from downtown. Paddlers spot herons, crabs, and occasionally flamingos among the mangrove roots. Tours include all equipment.",
+   "duration": "morning",
+   "id": "mangrove-kayak",
+   "link": "https://www.husaak.ae/eastern-mangroves",
+   "location": "Eastern Mangrove National Park, near the Anantara Eastern Mangroves hotel, ~15 minutes from the Corniche.",
+   "name": "Eastern Mangrove kayaking",
+   "practical": {
+    "bookAhead": true,
+    "fee": "AED 168 adult / AED 147 child (~2-hour tour)",
+    "note": "Tours run at set times around the tides; morning slots are calmest. Bring sun protection and a change of clothes."
+   },
+   "tags": [
+    "family",
+    "friends",
+    "adventure",
+    "chill"
+   ],
+   "todo": [
+    "Paddle the tidal channels on a guided eco kayak tour",
+    "Spot herons, kingfishers, and crabs in the mangroves",
+    "Try a stand-up paddleboard session if offered",
+    "Photograph the city skyline framed by mangroves",
+    "Combine with breakfast at the Eastern Mangroves promenade"
+   ],
+   "summary": "A guided ~2-hour kayak trip through the Eastern Mangrove National Park's tidal channels, a protected wetland minutes from downtown.",
+   "areaId": "abu-dhabi"
+  },
+  "falcon-hospital": {
+   "area": "Abu Dhabi",
+   "description": "The world's largest falcon hospital, treating over 11,000 birds a year, offers guided tours of its wards, museum, and free-flight aviary. Visitors learn about falconry's central role in Emirati heritage and can hold a falcon for photos. Tours run at fixed times and must be booked in advance.",
+   "duration": "morning",
+   "id": "falcon-hospital",
+   "link": "https://www.falconhospital.com/services/adfh-tourism/abu-dhabi-falcon-hospital-tour",
+   "location": "Sweihan Rd, Al Shamkha district, near Abu Dhabi airport; reachable by car or taxi only.",
+   "name": "Abu Dhabi Falcon Hospital tour",
+   "practical": {
+    "bookAhead": true,
+    "fee": "AED 178.50 per person",
+    "note": "Tours Mon–Thu at 10am and 2pm, Fri and Sun at 10am; closed Saturdays. Advance booking is mandatory."
+   },
+   "tags": [
+    "family",
+    "culture"
+   ],
+   "todo": [
+    "Tour the treatment wards and see check-ups in progress",
+    "Visit the falcon museum for the history of Emirati falconry",
+    "Hold a falcon on your gloved arm for photos",
+    "Watch falcons in the free-flight aviary",
+    "Lunch at the hospital's cafe after the tour"
+   ],
+   "summary": "The world's largest falcon hospital, treating over 11,000 birds a year, offers guided tours of its wards, museum, and free-flight aviary.",
+   "areaId": "abu-dhabi"
+  },
+  "heritage-village-ad": {
+   "area": "Abu Dhabi",
+   "description": "A reconstructed traditional oasis village on the Corniche Breakwater with barasti huts, a souk, and artisan workshops. It recreates pre-oil Emirati life with pottery, weaving, and metalwork demonstrations, plus a small museum of local artefacts. Entry is free and it pairs well with the Corniche walk.",
+   "duration": "morning",
+   "id": "heritage-village-ad",
+   "link": null,
+   "location": "Corniche Breakwater, near Marina Mall; walkable from the Corniche promenade.",
+   "name": "Heritage Village Abu Dhabi",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free",
+    "note": "Open Sat–Thu 9am–4pm, Fri 3:30–9pm. Best combined with a morning Corniche stroll."
+   },
+   "tags": [
+    "family",
+    "culture"
+   ],
+   "todo": [
+    "Walk through the reconstructed barasti huts and tents",
+    "Watch artisans at the pottery and weaving workshops",
+    "Browse the small museum of traditional artefacts",
+    "Shop the souk stalls for handicrafts and spices",
+    "Photograph the village against the Corniche skyline"
+   ],
+   "summary": "A reconstructed traditional oasis village on the Corniche Breakwater with barasti huts, a souk, and artisan workshops.",
+   "areaId": "abu-dhabi"
+  },
+  "mina-dates": {
+   "area": "Abu Dhabi",
+   "description": "A bustling covered market at Zayed Port selling dozens of date varieties — khalas, medjool, sukkari — alongside nuts, honey, and spices. Vendors offer generous samples and expect friendly bargaining. It is a working wholesale and retail market, open daily from early morning to midnight.",
+   "duration": "morning",
+   "id": "mina-dates",
+   "link": null,
+   "location": "Mina Zayed (Zayed Port), ~10 minutes from downtown Abu Dhabi by taxi or car.",
+   "name": "Mina Dates Market",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free entry; pay for what you buy",
+    "note": "Open daily ~7am–midnight. Bargaining is expected; vendors offer samples freely."
+   },
+   "tags": [
+    "family",
+    "culture",
+    "food"
+   ],
+   "todo": [
+    "Sample khalas, medjool, and stuffed date varieties",
+    "Bargain for bulk boxes of dates to take home",
+    "Buy Emirati honey, nuts, and spice mixes",
+    "Taste fresh date syrup and date molasses",
+    "Watch the port-side bustle of delivery trucks and traders"
+   ],
+   "summary": "A bustling covered market at Zayed Port selling dozens of date varieties — khalas, medjool, sukkari — alongside nuts, honey, and spices.",
+   "areaId": "abu-dhabi"
+  },
+  "yas-circuit": {
+   "area": "Abu Dhabi",
+   "description": "A 2-hour guided venue tour of the Formula 1 circuit that hosts the Abu Dhabi Grand Prix, visiting the pit lane, podium, media centre, and team garages. The tour meets at Yas Central and runs on non-race days. It is the closest most visitors get to the F1 paddock.",
+   "duration": "morning",
+   "id": "yas-circuit",
+   "link": "https://www.yasmarinacircuit.com",
+   "location": "Yas Island; tours meet at Yas Central, ~30–40 minutes from downtown Abu Dhabi by car or taxi.",
+   "name": "Yas Marina Circuit venue tour",
+   "practical": {
+    "bookAhead": true,
+    "fee": "AED 80–159 per person depending on tour tier",
+    "note": "Tours run ~2 hours and do not operate on race or major event days. Check the schedule before booking."
+   },
+   "tags": [
+    "family",
+    "friends",
+    "adventure"
+   ],
+   "todo": [
+    "Stand on the F1 podium and in the pit lane",
+    "Tour the race control room and media centre",
+    "See the team garages and the circuit's marina section",
+    "Photograph the Yas Viceroy hotel straddling the track",
+    "Ask the guide about Grand Prix week logistics"
+   ],
+   "summary": "A 2-hour guided venue tour of the Formula 1 circuit that hosts the Abu Dhabi Grand Prix, visiting the pit lane, podium, media centre, and team garages.",
+   "areaId": "abu-dhabi"
+  },
+  "masdar-city": {
+   "area": "Abu Dhabi",
+   "description": "A planned sustainable city near the airport built around solar power, shaded streets, and driverless electric pods. Visitors can walk the car-free central square, see the wind tower and sustainable architecture, and download a self-guided tour. Some areas feel quiet, especially on weekends.",
+   "duration": "half-day",
+   "id": "masdar-city",
+   "link": "https://masdarcity.ae/",
+   "location": "Near Abu Dhabi airport, ~20 minutes from downtown Abu Dhabi; by car or taxi, then driverless PRT pods from the parking area.",
+   "name": "Masdar City",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free to visit",
+    "note": "Free to wander; a self-guided tour PDF is available."
+   },
+   "tags": [
+    "family",
+    "culture",
+    "chill"
+   ],
+   "todo": [
+    "Ride the driverless PRT pods from the car park",
+    "Walk the shaded, car-free central streets",
+    "See the traditional-style wind tower and solar installations",
+    "Follow the self-guided tour map from the visitor point",
+    "Eat at the central square cafes"
+   ],
+   "summary": "A planned sustainable city near the airport built around solar power, shaded streets, and driverless electric pods.",
+   "areaId": "abu-dhabi"
+  },
+  "desert-safari": {
+   "area": "Desert",
+   "description": "The classic Abu Dhabi desert evening: hotel pickup in a 4x4, dune bashing, then a Bedouin-style camp with camel rides, sandboarding, and sunset over the dunes. The evening ends with a BBQ dinner, live shows, and stargazing before the drive back. Shared tours run 6–7 hours.",
+   "duration": "evening",
+   "id": "desert-safari",
+   "link": null,
+   "location": "Abu Dhabi desert camps; operators pick up from city hotels, typically 2:30–3:30pm.",
+   "name": "Evening desert safari",
+   "practical": {
+    "bookAhead": true,
+    "fee": "Shared Dubai tours ~AED 189-250 pp (catalog, unverified); heritage option: Platinum Heritage vintage Land Rover safari with traditional dinner ~USD 189 (~AED 695) pp via Expedia",
+    "note": "Catalog location says 'Abu Dhabi desert camps' - you're based in Dubai, so book a Dubai operator (Dubai Desert Conservation Reserve / Lahbab). Platinum Heritage (Motor City office, +971 4 412 6333) uses 1950s Land Rovers, max ~9 per vehicle, heritage/falconry focus.",
+    "hours": "Afternoon pickup ~2:30-3:30pm, back ~9-10pm",
+    "bookingUrl": "https://uae.platinum-heritage.com/authentic-desert-safaris/"
+   },
+   "tags": [
+    "family",
+    "friends",
+    "adventure",
+    "food"
+   ],
+   "todo": [
+    "Ride the dune bashing 4x4 over the red dunes",
+    "Try sandboarding down a dune face",
+    "Take a short camel ride at the camp",
+    "Watch the sunset, then the Tanoura and fire shows",
+    "Eat the BBQ buffet dinner under the stars"
+   ],
+   "summary": "The classic Abu Dhabi desert evening: hotel pickup in a 4x4, dune bashing, then a Bedouin-style camp with camel rides, sandboarding, and sunset over the dunes.",
+   "status": "open",
+   "statusNote": "Operating. Plan conflict: Tue Dec 22 pickup at 2:30-3:30pm excludes her working dad - move to a weekend.",
+   "tips": [
+    "Heritage-style safaris (vintage Land Rover, falconry, Bedouin camp) fit the discovery angle better than party-camp tours",
+    "Bring jackets - desert evenings are cold in December"
+   ],
+   "sources": [
+    "https://www.expedia.com/things-to-do/heritage-desert-safari-in-vintage-land-rover-with-traditional-dinner.a228393.activity-details",
+    "https://uae.platinum-heritage.com/land-rover",
+    "https://uae.platinum-heritage.com/authentic-desert-safaris/"
+   ],
+   "areaId": "desert"
+  },
+  "balloon": {
+   "area": "Desert",
+   "description": "A ~1-hour sunrise balloon flight over the desert dunes, with hotel pickup around 4–5am and a post-flight breakfast. Flights are strictly weather-dependent and confirmed the evening before. It is the most weather-sensitive desert activity, so book early in the trip.",
+   "duration": "morning",
+   "id": "balloon",
+   "link": null,
+   "location": "Desert launch sites outside the city; operators collect from Abu Dhabi hotels around 4–5am.",
+   "name": "Sunrise hot-air balloon",
+   "practical": {
+    "bookAhead": true,
+    "fee": "~AED 900–1,799 per person",
+    "note": "Hotel pickup ~4–5am; ~1-hour flight. Weather-dependent — flights are confirmed or cancelled the evening before."
+   },
+   "tags": [
+    "couple",
+    "friends",
+    "adventure"
+   ],
+   "todo": [
+    "Watch the balloon inflation at dawn",
+    "Float over the dunes as the sun rises",
+    "Spot desert wildlife like oryx and gazelles from the air",
+    "Enjoy the post-flight breakfast at the landing site",
+    "Get the flight certificate from the pilot"
+   ],
+   "summary": "A ~1-hour sunrise balloon flight over the desert dunes, with hotel pickup around 4–5am and a post-flight breakfast.",
+   "areaId": "desert"
+  },
+  "dune-buggy": {
+   "area": "Desert",
+   "description": "Self-drive dune buggies and quad bikes across the Abu Dhabi dunes, usually in 60-minute sessions with a guide leading the convoy. Quad bikes are the cheaper entry point; two- and four-seat dune buggies handle bigger dunes. Helmets and a safety briefing are included.",
+   "duration": "half-day",
+   "id": "dune-buggy",
+   "link": null,
+   "location": "Desert camps outside Abu Dhabi; operators offer hotel pickup or meet-at-camp options.",
+   "name": "Dune buggy / quad biking",
+   "practical": {
+    "bookAhead": true,
+    "fee": "Quad ~AED 275/60min; dune buggy from ~AED 799/60min",
+    "note": "Helmets and briefing included. Driving licence may be required for buggies — confirm when booking."
+   },
+   "tags": [
+    "friends",
+    "adventure"
+   ],
+   "todo": [
+    "Drive a guided 60-minute dune buggy convoy",
+    "Try quad biking for the cheaper, faster option",
+    "Stop at a high dune for photos mid-session",
+    "Combine with sandboarding if the operator offers it",
+    "Cool off with refreshments back at the camp"
+   ],
+   "summary": "Self-drive dune buggies and quad bikes across the Abu Dhabi dunes, usually in 60-minute sessions with a guide leading the convoy.",
+   "areaId": "desert"
+  },
+  "camel-trek": {
+   "area": "Desert",
+   "description": "A slow, guided camel caravan ride through the dunes, usually 30–60 minutes, often bundled with desert camp experiences. Treks run at sunrise or sunset for the best light and cooler temperatures. It is the calmest way to experience the desert.",
+   "duration": "half-day",
+   "id": "camel-trek",
+   "link": null,
+   "location": "Desert camps outside Abu Dhabi; booked through safari operators with hotel pickup.",
+   "name": "Camel trek",
+   "practical": {
+    "bookAhead": true,
+    "fee": "From AED 450 per person (operator packages)",
+    "note": "Sunset slots fill first. Wear long trousers; the saddle can be rough on bare legs."
+   },
+   "tags": [
+    "family",
+    "couple",
+    "culture",
+    "chill"
+   ],
+   "todo": [
+    "Ride a camel caravan across the dunes",
+    "Time the trek for sunrise or sunset light",
+    "Learn about Bedouin camel culture from the guide",
+    "Photograph the caravan silhouetted on a dune ridge",
+    "Pair it with breakfast or dinner at the camp"
+   ],
+   "summary": "A slow, guided camel caravan ride through the dunes, usually 30–60 minutes, often bundled with desert camp experiences.",
+   "areaId": "desert"
+  },
+  "falconry-exp": {
+   "area": "Desert",
+   "description": "A hands-on falconry session with trained birds — handling, flying, and learning hunting techniques from a falconer. Desert falconry experiences run through operator sessions and hotel shows seasonally. Sessions are small-group and outdoors.",
+   "duration": "morning",
+   "id": "falconry-exp",
+   "link": null,
+   "location": "Desert venues outside Abu Dhabi; booked through safari operators.",
+   "name": "Falconry experience",
+   "practical": {
+    "bookAhead": true,
+    "fee": "Operator prices vary",
+    "note": "Outdoor and seasonal — winter shows run October to April only. Confirm meeting point when booking."
+   },
+   "tags": [
+    "family",
+    "culture",
+    "adventure"
+   ],
+   "todo": [
+    "Fly a falcon to your gloved fist",
+    "Learn how falconers train and hunt with the birds",
+    "Watch lure-swinging and high-speed stoops",
+    "Photograph the birds perched against the dunes"
+   ],
+   "summary": "A hands-on falconry session with trained birds — handling, flying, and learning hunting techniques from a falconer.",
+   "areaId": "desert"
+  },
+  "overnight-camp": {
+   "area": "Desert",
+   "description": "The evening safari extended into a night under the stars: dinner and shows, then sleeping in a Bedouin-style tent or open-air setup with bedding provided. Wake to a desert sunrise and breakfast before the ~8:30–9:30am return transfer. December nights are cool, so warm layers are essential.",
+   "duration": "full-day",
+   "id": "overnight-camp",
+   "link": null,
+   "location": "Abu Dhabi desert camps; hotel pickup 2:30–3:30pm, return ~8:30–9:30am next day.",
+   "name": "Overnight desert camp",
+   "practical": {
+    "bookAhead": true,
+    "fee": "AED 400–550 per person (shared)",
+    "note": "Pickup 2:30–3:30pm; next-morning drop-off ~8:30–9:30am. Bedding provided; bring a warm jacket — Nov–Mar nights are cool."
+   },
+   "tags": [
+    "couple",
+    "friends",
+    "adventure",
+    "chill"
+   ],
+   "todo": [
+    "Enjoy the evening safari activities and BBQ dinner",
+    "Stargaze far from city lights after the shows end",
+    "Sleep in a Bedouin tent with provided bedding",
+    "Wake for sunrise over the dunes",
+    "Eat breakfast at camp before the morning transfer"
+   ],
+   "summary": "The evening safari extended into a night under the stars: dinner and shows, then sleeping in a Bedouin-style tent or open-air setup with bedding provided.",
+   "areaId": "desert"
+  },
+  "jebel-hafeet": {
+   "area": "Al Ain",
+   "description": "A drive up the UAE's second-highest peak (1,249 m) on an 11.7 km mountain road with 21 hairpin turns, ending at a summit parking area with panoramic views. Sunset is the classic time, with the plains and Al Ain city spread below. It is cooler at the top, so bring a jacket.",
+   "duration": "evening",
+   "id": "jebel-hafeet",
+   "link": "https://myalain.ae/attractions/jebel-hafeet/",
+   "location": "South of Al Ain on the Oman border, ~1.5 hours from Abu Dhabi city; the mountain road starts at Green Mubazzarah.",
+   "name": "Jebel Hafeet sunset drive",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free",
+    "note": "Cooler at the summit than in the city — bring a jacket. Drive carefully; the road is popular with fast drivers."
+   },
+   "tags": [
+    "couple",
+    "friends",
+    "adventure",
+    "chill"
+   ],
+   "todo": [
+    "Drive the 21-turn mountain road to the summit",
+    "Watch sunset from the top parking area",
+    "Stop at the midway viewpoints on the way up",
+    "Soak feet in the Green Mubazzarah hot springs at the base",
+    "Photograph the road's switchbacks from above"
+   ],
+   "summary": "A drive up the UAE's second-highest peak (1,249 m) on an 11.7 km mountain road with 21 hairpin turns, ending at a summit parking area with panoramic views.",
+   "areaId": "al-ain"
+  },
+  "al-ain-oasis": {
+   "area": "Al Ain",
+   "description": "A 1,200-hectare UNESCO World Heritage oasis with around 147,000 date palms, watered by an ancient falaj irrigation system still in use. Shaded walking paths wind between palm plantations and old mud-brick walls. It is free to enter and best explored on foot or by bike in the morning.",
+   "duration": "morning",
+   "id": "al-ain-oasis",
+   "link": "https://visitalain.ae/en/experiences/nature/al-ain-oasis",
+   "location": "Central Al Ain, off Al Tuhaf St; entrances along the oasis edge, ~1.5 hours from Abu Dhabi city.",
+   "name": "Al Ain Oasis",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Al_Ain_Oasis.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free",
+    "note": "Hours vary by source (9am–5pm vs 9am–7pm) — confirm on arrival. Morning visits are coolest."
+   },
+   "tags": [
+    "family",
+    "couple",
+    "culture",
+    "chill"
+   ],
+   "todo": [
+    "Walk the shaded paths between the date palm plantations",
+    "See the ancient falaj irrigation channels in action",
+    "Rent a bike at the oasis entrance for a longer loop",
+    "Visit the small eco-centre exhibits on oasis life",
+    "Photograph the mud-brick walls and palm canopy"
+   ],
+   "summary": "A 1,200-hectare UNESCO World Heritage oasis with around 147,000 date palms, watered by an ancient falaj irrigation system still in use.",
+   "areaId": "al-ain"
+  },
+  "camel-market": {
+   "area": "Al Ain",
+   "description": "One of the last traditional camel souqs in the UAE, where traders from across the region buy and sell camels, goats, and sheep. Peak trading is 6–9am, with haggling, handshakes, and phone calls sealing deals. Visitors are welcome; dress modestly and ask before photographing people or animals.",
+   "duration": "morning",
+   "id": "camel-market",
+   "link": null,
+   "location": "Zayed Bin Sultan Rd, behind Bawadi Mall, Al Ain; a short taxi ride from central Al Ain.",
+   "name": "Al Ain Camel Market",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free",
+    "note": "Open daily 6am–7pm; go early for the real trading. Dress modestly; ask permission before photos."
+   },
+   "tags": [
+    "family",
+    "culture"
+   ],
+   "todo": [
+    "Arrive 6–9am for peak trading activity",
+    "Watch traders negotiate and inspect camels",
+    "Browse the goats, sheep, and livestock pens",
+    "Chat with traders about racing vs breeding camels",
+    "Buy feed or small souvenirs from the market shops"
+   ],
+   "summary": "One of the last traditional camel souqs in the UAE, where traders from across the region buy and sell camels, goats, and sheep.",
+   "areaId": "al-ain"
+  },
+  "al-jahili-fort": {
+   "area": "Al Ain",
+   "description": "A 19th-century fort built 1891–1898 by Sheikh Zayed bin Khalifa Al Nahyan, with a distinctive round watchtower and crenellated walls. It now hosts exhibitions including the Wilfred Thesiger collection on his Empty Quarter crossings. Set in landscaped gardens, it is free to enter.",
+   "duration": "morning",
+   "id": "al-jahili-fort",
+   "link": null,
+   "location": "20 Mohammed Bin Khalifa St, central Al Ain; walkable from the Al Ain Oasis area.",
+   "name": "Al Jahili Fort",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free",
+    "note": "Hours vary by source (9am–7pm daily vs older Fri 3–5pm / Mon closed) — confirm hours on arrival."
+   },
+   "tags": [
+    "family",
+    "culture"
+   ],
+   "todo": [
+    "Tour the restored fort rooms and courtyard",
+    "See the Wilfred Thesiger photography exhibition",
+    "Climb the round watchtower for views over the gardens",
+    "Walk the surrounding landscaped park",
+    "Combine with the nearby Al Ain Oasis in one morning"
+   ],
+   "summary": "A 19th-century fort built 1891–1898 by Sheikh Zayed bin Khalifa Al Nahyan, with a distinctive round watchtower and crenellated walls.",
+   "areaId": "al-ain"
+  },
+  "heart-sharjah": {
+   "area": "Sharjah",
+   "description": "The Heart of Sharjah is the largest heritage-restoration project in the Gulf, reviving the old town's souqs, merchant houses and lanes in traditional style. It hosts the Sharjah Heritage Museum, Bait Al Naboodah, the Sharjah Fort (Al Hisn) and the Calligraphy Museum. Strolling the restored streets and souqs is free; individual museums charge small entry fees.",
+   "duration": "half-day",
+   "id": "heart-sharjah",
+   "link": "https://www.heartofsharjah.ae/",
+   "location": "Corniche Street, Al Mareija, Sharjah — the old town by Khalid Lagoon, roughly 30–40 minutes by car from Dubai.",
+   "name": "Heart of Sharjah",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/9/98/Heart_of_sharjah_.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free to wander; Sharjah museums ~AED 5-10 (Islamic Civilization AED 10 adult / AED 5 child)",
+    "note": "Bait Al Naboodah exhibition 'From Oyster to Crown' runs until December 2026.",
+    "hours": "Sharjah Museums Authority: daily 8am-8pm, Fridays 4-8pm",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "family",
+    "couple",
+    "culture",
+    "food"
+   ],
+   "todo": [
+    "Wander Souq Al Arsah and the restored heritage lanes",
+    "Visit the Sharjah Fort (Al Hisn) and Bait Al Naboodah",
+    "Explore the Sharjah Calligraphy Museum",
+    "Have an Emirati breakfast at the Arabian Tea House",
+    "Shop for handicrafts and souvenirs in the old souq stalls"
+   ],
+   "summary": "The Heart of Sharjah is the largest heritage-restoration project in the Gulf, reviving the old town's souqs, merchant houses and lanes in traditional style.",
+   "status": "open",
+   "statusNote": "Open; avoid Friday mornings (museums open 4pm Fri).",
+   "tips": [
+    "Mon Dec 21 is ideal: add the Sharjah Museum of Islamic Civilization (Corniche, 5 min) and House of Wisdom (Mon 8am-8pm)",
+    "Sharjah is dry and modest-dress; museums are quiet on weekday mornings"
+   ],
+   "sources": [
+    "https://www.gulftoday.ae/news/2026/11/27/sharjah-museums-authority-marks-uaes-55th-eid-al-etihad-with-cultural-and-heritage-programmes",
+    "https://whichmuseum.com/museum/sharjah-museum-of-islamic-civilization-24000/tickets-prices",
+    "https://www.bayut.com/mybayut/sharjah-museum-islamic-civilization-guide/",
+    "https://www.bayut.com/mybayut/sharjah-museums/"
+   ],
+   "areaId": "sharjah"
+  },
+  "sharjah-art-museum": {
+   "area": "Sharjah",
+   "description": "The largest art museum in the Gulf, set in the Heart of Sharjah's Arts Area, with a permanent collection of modern and contemporary Arab art plus Orientalist works of the 18th–20th centuries. It hosts the Sharjah Biennial and rotating exhibitions, alongside an art library. Admission is free, including free guided tours in Arabic and English.",
+   "duration": "half-day",
+   "id": "sharjah-art-museum",
+   "link": null,
+   "location": "Arts Area, Al Shuwaihean, Sharjah — opposite the Emirates Fine Arts Society, within the Heart of Sharjah district; about 30 minutes from Dubai.",
+   "name": "Sharjah Art Museum",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/2/21/Sharjah_Art_Museum.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free",
+    "note": "Sat–Thu 8am–8pm, Fri 4–8pm; closed on public holidays such as Eid days"
+   },
+   "tags": [
+    "culture",
+    "couple",
+    "family"
+   ],
+   "todo": [
+    "Tour the modern and contemporary Arab art collection",
+    "See the Orientalist gallery of Egypt, Syria and Turkey scenes",
+    "Check the current temporary or Biennial exhibition",
+    "Join a free guided tour in English or Arabic",
+    "Browse the art library and gift shop"
+   ],
+   "summary": "The largest art museum in the Gulf, set in the Heart of Sharjah's Arts Area, with a permanent collection of modern and contemporary Arab art plus Orientalist works of the",
+   "areaId": "sharjah"
+  },
+  "central-souq": {
+   "area": "Sharjah",
+   "description": "Known as the Blue Souq for its patterned blue tile exterior (depicted on the UAE Dhs5 note), this 1978 landmark is Sharjah's most famous market. Two connected halls hold over 600 shops selling gold jewellery, carpets, perfumes, textiles, electronics and souvenirs. Bargaining with vendors is normal, especially on the upper-floor carpet and curio shops.",
+   "duration": "half-day",
+   "id": "central-souq",
+   "link": null,
+   "location": "King Faisal Street, Al Buhairah Corniche, Sharjah, next to Khaled Lagoon and the 'Smile You Are in Sharjah' roundabout.",
+   "name": "Central Souq (Blue Souq)",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Sharjah_Central_Souq.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free entry",
+    "note": "Typically Sat–Thu 10am–10pm, Fri 5–10:30pm; midday lull for some shops"
+   },
+   "tags": [
+    "family",
+    "food",
+    "culture"
+   ],
+   "todo": [
+    "Browse the gold souq wing and compare making charges",
+    "Haggle for carpets, oud and attar perfumes on the upper floor",
+    "Pick up souvenirs, abayas and textiles",
+    "Sample Arabic sweets and snacks from food stalls",
+    "Photograph the blue-tiled facade in the evening"
+   ],
+   "summary": "Known as the Blue Souq for its patterned blue tile exterior (depicted on the UAE Dhs5 note), this 1978 landmark is Sharjah's most famous market.",
+   "areaId": "sharjah"
+  },
+  "al-noor-island": {
+   "area": "Sharjah",
+   "description": "A landscaped island park on Khalid Lagoon combining botanical gardens, art installations (including the OVO structure), a literature pavilion and a children's play area. Its climate-controlled Butterfly House hosts hundreds of exotic butterflies from around the world. Reached by pedestrian bridge from behind Al Noor Mosque.",
+   "duration": "half-day",
+   "id": "al-noor-island",
+   "link": null,
+   "location": "Khalid Lagoon, Buhairah Corniche, Sharjah — pedestrian bridge behind Al Noor Mosque.",
+   "name": "Al Noor Island & Butterfly House",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/3/39/SHARJAH_NOOR_ISLAND_2.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "From AED 50 adult / AED 30 child (3–12) with guided butterfly session",
+    "note": "Butterfly House open 9am–6pm; island open daily 9am–11pm (later on weekends)"
+   },
+   "tags": [
+    "family",
+    "couple",
+    "chill",
+    "rest"
+   ],
+   "todo": [
+    "Walk through the Butterfly House and learn the butterfly lifecycle",
+    "Follow the art trail to the OVO and other installations",
+    "Relax at the Literature Pavilion and the island café",
+    "Visit in the evening for the lit-up gardens",
+    "Let kids explore the nature play areas"
+   ],
+   "summary": "A landscaped island park on Khalid Lagoon combining botanical gardens, art installations (including the OVO structure), a literature pavilion and a children's play area.",
+   "areaId": "sharjah"
+  },
+  "rain-room": {
+   "area": "Sharjah",
+   "description": "A permanent installation by art collective Random International, hosted by the Sharjah Art Foundation — the only permanent Rain Room in the region. Motion sensors pause the falling water wherever you walk, so you move through a downpour without getting wet. Each timed session lasts 15 minutes with a small group, making it a short but striking stop.",
+   "duration": "morning",
+   "id": "rain-room",
+   "link": null,
+   "location": "Sharjah Art Foundation, Al Majarrah, Al Sharq, Sharjah — opposite Lulu Hypermarket, near the Sharjah Art Museum.",
+   "name": "Rain Room Sharjah",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/a/a3/The_Rain_Room._Sharjah%2C_UAE._12_December%2C_2023.jpg",
+   "practical": {
+    "bookAhead": true,
+    "fee": "AED 25 adult / AED 15 student-teacher / free under 5",
+    "note": "Sat–Thu 9am–9pm, Fri 4–10pm; booking ahead recommended on weekends; avoid dark/shiny clothing (affects sensors)"
+   },
+   "tags": [
+    "couple",
+    "friends",
+    "culture"
+   ],
+   "todo": [
+    "Book a 15-minute session and walk the rain field slowly for the full effect",
+    "Take silhouette photos in the dim light",
+    "Combine with the Sharjah Art Museum and Islamic Civilisation Museum nearby",
+    "Read the installation's notes on technology and nature",
+    "Visit on a weekday morning to avoid queues"
+   ],
+   "summary": "A permanent installation by art collective Random International, hosted by the Sharjah Art Foundation — the only permanent Rain Room in the region.",
+   "areaId": "sharjah"
+  },
+  "al-majaz": {
+   "area": "Sharjah",
+   "description": "Sharjah's flagship lagoon-side promenade on Khalid Lagoon, lined with restaurants, cafés, a jogging track, kids' splash park and the Maraya Art Centre. Its centrepiece is the Sharjah Musical Fountain — the Gulf's largest, with jets up to 100m and 220m-wide shows. Free to enter and ideal for a relaxed evening stroll and dinner.",
+   "duration": "evening",
+   "id": "al-majaz",
+   "link": null,
+   "location": "Al Buhairah Corniche Road, Al Majaz 2, Sharjah, on Khalid Lagoon opposite Al Noor Island.",
+   "name": "Al Majaz Waterfront",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Al_Majaz_Waterfront%2C_Sharjah_UAE.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free entry; fountain shows free; boat rides and dining extra",
+    "note": "Fountain shows typically 6:30pm–11:30pm (later on Thu–Fri); best visited in the evening"
+   },
+   "tags": [
+    "family",
+    "couple",
+    "food",
+    "chill"
+   ],
+   "todo": [
+    "Watch the musical fountain show from the piazza or a café terrace",
+    "Take an abra boat ride on the lagoon",
+    "Dinner at waterfront restaurants",
+    "Walk or jog the lagoon promenade and visit the splash park",
+    "Check the Maraya Art Centre's current exhibition"
+   ],
+   "summary": "Sharjah's flagship lagoon-side promenade on Khalid Lagoon, lined with restaurants, cafés, a jogging track, kids' splash park and the Maraya Art Centre.",
+   "areaId": "sharjah"
+  },
+  "sharjah-aquarium": {
+   "area": "Sharjah",
+   "description": "A compact, family-friendly aquarium on Al Khan corniche with 20+ tanks recreating local marine habitats — Arabian Gulf reefs, lagoons and mangroves. It houses over 150 species including reef sharks, clownfish, seahorses and moray eels, plus a walk-through tunnel and touch pool. The same ticket covers the adjacent Sharjah Maritime Museum.",
+   "duration": "half-day",
+   "id": "sharjah-aquarium",
+   "link": "https://www.sharjahmuseums.ae/en-US/Museums/Sharjah-Aquarium",
+   "location": "Al Meena Street, Al Khan Old area, Sharjah — adjacent to the Sharjah Maritime Museum.",
+   "name": "Sharjah Aquarium",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/9/99/Sharjah_Aquarium_-_panoramio.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "AED 25 adult / AED 15 child (2–12); ticket also covers the Maritime Museum",
+    "note": "Sat–Thu 8am–8pm, Fri 4–8pm; cash commonly expected at the counter"
+   },
+   "tags": [
+    "family",
+    "couple",
+    "chill"
+   ],
+   "todo": [
+    "Walk the underwater tunnel in the main tank",
+    "Watch shark feeding times",
+    "Try the interactive touch pool",
+    "Visit the adjoining Maritime Museum on the same ticket",
+    "Stroll the Al Khan corniche afterwards"
+   ],
+   "summary": "A compact, family-friendly aquarium on Al Khan corniche with 20+ tanks recreating local marine habitats — Arabian Gulf reefs, lagoons and mangroves.",
+   "areaId": "sharjah"
+  },
+  "mleiha": {
+   "area": "Sharjah",
+   "description": "A modern visitor centre and museum near Jebel Fayah, ~65km southeast of Sharjah city, covering the region's history from the Stone Age to the pre-Islamic period. Built around a 4,500-year-old Umm Al Nar-era tomb, it anchors guided tours of fossil sites, Camel Rock and Fossil Rock, plus desert adventures like dune buggy drives, horse riding and stargazing.",
+   "duration": "half-day",
+   "id": "mleiha",
+   "link": null,
+   "location": "Sharjah–Kalba Road (E102), Mleiha, ~65km southeast of Sharjah city and ~75km from Dubai; drive or book a tour with hotel pickup.",
+   "name": "Mleiha Archaeological Centre",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Mleiha_Archaeological_Centre_-_55267394761.jpg",
+   "practical": {
+    "bookAhead": true,
+    "fee": "AED 25 adult / AED 15 child (3–12)",
+    "note": "Centre hours vary by source (approx 9am–7pm, later on Thu–Fri); guided adventure tours should be booked ahead"
+   },
+   "tags": [
+    "adventure",
+    "culture",
+    "family",
+    "friends"
+   ],
+   "todo": [
+    "Tour the museum exhibition and the Umm an-Nar tomb",
+    "Join a guided archaeological tour of the excavation sites",
+    "Hike to Camel Rock and Fossil Rock viewpoints",
+    "Book a sunset desert safari, dune buggy or horse ride",
+    "Have karak and snacks at the Mleiha Café"
+   ],
+   "summary": "A modern visitor centre and museum near Jebel Fayah, ~65km southeast of Sharjah city, covering the region's history from the Stone Age to the pre-Islamic period.",
+   "areaId": "sharjah"
+  },
+  "sharjah-desert-park": {
+   "area": "Sharjah",
+   "description": "A conservation-focused park on Al Dhaid Road whose single ticket covers Arabia's Wildlife Centre, the Natural History Museum, the Islamic Botanical Garden and the Children's Farm. The Wildlife Centre's air-conditioned indoor galleries showcase Arabian leopards, oryx, gazelles, cheetahs, reptiles and nocturnal animals. One of the UAE's best-value family outings.",
+   "duration": "half-day",
+   "id": "sharjah-desert-park",
+   "link": "https://epaashj.ae/",
+   "location": "Al Dhaid Road (E88), Sharjah — ~40–50 minutes from Dubai by car/taxi; public transport is limited.",
+   "name": "Sharjah Desert Park",
+   "practical": {
+    "bookAhead": false,
+    "fee": "AED 15 adult / AED 5 (ages 12–16) / free under 12",
+    "note": "Closed Tuesdays; Sun–Mon & Wed–Thu 9am–5:30pm, Fri 2–5:30pm, Sat 11am–5:30pm; photography prohibited; bring cash"
+   },
+   "tags": [
+    "family",
+    "chill",
+    "culture"
+   ],
+   "todo": [
+    "Walk the air-conditioned Wildlife Centre galleries",
+    "Visit the Natural History Museum and fossil displays",
+    "Explore the Islamic Botanical Garden's medicinal plants",
+    "Let kids meet farm animals at the Children's Farm",
+    "Have snacks at the park cafeteria"
+   ],
+   "summary": "A conservation-focused park on Al Dhaid Road whose single ticket covers Arabia's Wildlife Centre, the Natural History Museum, the Islamic Botanical Garden and the Childre",
+   "areaId": "sharjah"
+  },
+  "buhais-geology": {
+   "area": "Sharjah",
+   "description": "A striking set of five steel-clad pods on the slopes of Jebel Buhais, ~50km southeast of Sharjah, presenting 65+ million years of regional geology through interactive exhibits, a theatre and a short film. An outdoor trail leads past fossil beds, limestone ridges and ancient burial sites from the Stone, Bronze and Iron Ages.",
+   "duration": "half-day",
+   "id": "buhais-geology",
+   "link": "https://epaashj.ae/",
+   "location": "Jebel Buhais, Al Madam, Sharjah — near Filli roundabout, ~1 hour from Dubai; reachable only by car.",
+   "name": "Buhais Geology Park",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/8/83/Buhais_Geological_Park.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "AED 10.5 adult / free under 12",
+    "note": "Closed Tuesdays; typically 9am–7pm (Fri 2–7pm, Sat 11am–7pm); ticket office closes before the park"
+   },
+   "tags": [
+    "culture",
+    "family",
+    "rest"
+   ],
+   "todo": [
+    "Watch the introductory film in the visitor pods",
+    "Walk the outdoor geology trail past fossil and rock displays",
+    "Spot the fossilised sea urchins the pods are modelled on",
+    "Combine with Mleiha Archaeological Centre (30–40 min away)",
+    "Visit the small café and gift shop"
+   ],
+   "summary": "A striking set of five steel-clad pods on the slopes of Jebel Buhais, ~50km southeast of Sharjah, presenting 65+ million years of regional geology through interactive exh",
+   "areaId": "sharjah"
+  },
+  "hatta-kayak": {
+   "area": "Hatta",
+   "description": "Kayaking on the turquoise Hatta reservoir, framed by the Hajar Mountains — one of the UAE's most photographed water scenes. Operator Hatta Kayak rents single and double kayaks, pedal boats and donut boats; the single kayak is famously AED 60 with unlimited time on the water. Life jackets are mandatory and lifeguards patrol the water.",
+   "duration": "morning",
+   "id": "hatta-kayak",
+   "link": null,
+   "location": "Hatta Dam, ~5 minutes from Hatta Heritage Village; ~90 minutes from Dubai via E44. A steep hill separates the car park from the water's edge.",
+   "name": "Hatta Dam kayaking",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/0/02/Hatta_Dam_Kayaking.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Single kayak AED 60 (unlimited time); double AED 120-150 (sources differ)",
+    "note": "No official winter-2026 schedule found; daylight paddling is the safe assumption.",
+    "hours": "Sources conflict: daily 7am-5:30pm, or 7am-9pm weekdays / to 10pm weekends",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "adventure",
+    "couple",
+    "friends"
+   ],
+   "todo": [
+    "Rent a single (AED 60) or double kayak for an unlimited-time paddle",
+    "Paddle to the dam wall for the classic mountain-reflection photo",
+    "Try a pedal boat for a relaxed family ride",
+    "Spot the mural of Sheikh Zayed and Sheikh Rashid overlooking the water",
+    "Go early morning on a weekday to beat the crowds"
+   ],
+   "summary": "Kayaking on the turquoise Hatta reservoir, framed by the Hajar Mountains — one of the UAE's most photographed water scenes.",
+   "status": "open",
+   "statusNote": "Operating per secondary sources; hours unverified for Dec 2026.",
+   "tips": [
+    "Arrive by 9am on Sat Dec 19 - weekend + festival crowds build fast",
+    "Hatta Glow Run (3 km, 500 places, DSF) is on Dec 19 - register via DSF channels if interested"
+   ],
+   "sources": [
+    "https://www.bayut.com/mybayut/hatta-kayaking-review/",
+    "https://www.bayut.com/mybayut/hatta-wadi-hub-guide/",
+    "https://visithatta.com/explore-hatta/plan-your-visit"
+   ],
+   "areaId": "hatta"
+  },
+  "wadi-hub": {
+   "area": "Hatta",
+   "description": "The UAE's flagship mountain adventure centre in the Hajar foothills, open all year with free entry to the grounds. It packs 25+ individually priced activities: twin zipline, axe throwing, archery, wall climbing, zorbing, the Hatta Drop-In water slide, gel ball battles and trampolines. It is also the trailhead for Hatta's hiking and mountain-biking networks, with cafés and food trucks on site.",
+   "duration": "full-day",
+   "id": "wadi-hub",
+   "link": null,
+   "location": "Hatta, Dubai exclave — ~130km / 90 minutes from Dubai via E102/E44.",
+   "name": "Hatta Wadi Hub",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free entry to grounds; activities priced individually",
+    "note": "Winter in Dubai lists the Hatta Festival at Hatta Wadi Hub, 4 Dec 2026 - 10 Jan 2027 (not officially confirmed elsewhere).",
+    "hours": "Season Oct-May roughly 8am-7pm per one guide; Hatta Festival evenings (if running) 4-10pm weekdays, noon-midnight weekends",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "adventure",
+    "family",
+    "friends"
+   ],
+   "todo": [
+    "Ride the twin zipline and try the Hatta Drop-In water slide",
+    "Book axe throwing, archery and wall climbing sessions",
+    "Start a wadi or mountain hike from the hub trailhead",
+    "Have lunch at the on-site cafés and food trucks",
+    "Check the winter-season programme during the Hatta Festival (Dec 4–Jan 10)"
+   ],
+   "summary": "The UAE's flagship mountain adventure centre in the Hajar foothills, open all year with free entry to the grounds.",
+   "status": "open",
+   "statusNote": "Operating; festival overlay dates provisional.",
+   "tips": [
+    "Closed-toe shoes for activities",
+    "Stay into the evening on Sat Dec 19 for festival lights"
+   ],
+   "sources": [
+    "https://www.bayut.com/mybayut/hatta-wadi-hub-guide/",
+    "https://winterindubai.com/event/hatta-festival/",
+    "https://visithatta.com/explore-hatta/plan-your-visit"
+   ],
+   "areaId": "hatta"
+  },
+  "hatta-heritage": {
+   "area": "Hatta",
+   "description": "A restored mountain settlement of 30+ structures — mud-brick houses, two watchtowers, a fort and the 1780 Juma Mosque — believed to be over 3,000 years old. Exhibits cover traditional weapons, pottery, crafts and the ancient falaj irrigation system, with the Al Sharia palm farm nearby. Entry is free and most visitors spend one to two hours.",
+   "duration": "half-day",
+   "id": "hatta-heritage",
+   "link": null,
+   "location": "Hatta, near the Oman border, ~134km from Dubai; accessible via E102 or E611; private car or tour recommended.",
+   "name": "Hatta Heritage Village",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Hatta_Heritage_Village.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free",
+    "note": "Sat–Thu 8am–8:30pm, Fri 2:30–8:30pm; dress modestly; limited dining — bring water/snacks"
+   },
+   "tags": [
+    "culture",
+    "family",
+    "couple"
+   ],
+   "todo": [
+    "Climb the watchtowers for views over the village and mountains",
+    "Tour the fort, majlis and traditional house interiors",
+    "See the falaj irrigation channel and Al Sharia palm farm",
+    "Browse the small museum of weapons, pottery and tools",
+    "Stop at Swan Lake, a short drive away, for photos"
+   ],
+   "summary": "A restored mountain settlement of 30+ structures — mud-brick houses, two watchtowers, a fort and the 1780 Juma Mosque — believed to be over 3,000 years old.",
+   "areaId": "hatta"
+  },
+  "hatta-fireworks": {
+   "area": "Hatta",
+   "description": "The Hatta Festival runs December 4, 2026 to January 10, 2027 as part of Dubai's winter season, with lighting displays, live music, food pop-ups and cafés around the mountains. Each weekend, fireworks light up the iconic hillside Hatta Sign. The festival is free to attend; it is open 4–10pm on weekdays and 12pm–midnight on weekends.",
+   "duration": "evening",
+   "id": "hatta-fireworks",
+   "link": "https://winterindubai.com/event/hatta-festival/",
+   "location": "Hatta — fireworks at the iconic Hatta Sign overlooking the town; festival grounds around Leem Lake and Hatta Wadi Hub.",
+   "name": "Hatta Festival fireworks evening",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/a/af/Hatta_Sign.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free",
+    "note": "Only Winter in Dubai lists 2026-27 dates (Dec 4 - Jan 10); DailySUAE and Emirates Bushire say dates not officially announced. 2025 edition had fireworks Fri-Sun ~8pm (Dec 19-20, 26-27) - pattern may repeat. Hatta fireworks confirmed only for Dec 2 (National Day) in 2026 reporting.",
+    "hours": "Festival 4-10pm weekdays, 12pm-midnight weekends (Winter in Dubai listing); fireworks 'every weekend' at the Hatta Sign - no times published",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "family",
+    "friends",
+    "chill",
+    "couple"
+   ],
+   "todo": [
+    "Watch the weekend fireworks at the Hatta Sign",
+    "See the illuminated mountain landscapes and light displays",
+    "Enjoy live music and DJ sets at the festival grounds",
+    "Try the artisan cafés and food pop-ups",
+    "Combine with a daytime kayak or Wadi Hub visit"
+   ],
+   "summary": "The Hatta Festival runs December 4, 2026 to January 10, 2027 as part of Dubai's winter season, with lighting displays, live music, food pop-ups and cafés around the mount",
+   "status": "check",
+   "statusNote": "UNVERIFIED for Dec 19: festival listed but fireworks schedule not officially published. Check Visit Hatta / Brand Dubai socials on Dec 17-18 before committing the evening.",
+   "tips": [
+    "Plan the Hatta day so it's still great without fireworks (kayak + Wadi Hub + Heritage Village + Glow Run)",
+    "If fireworks run ~8pm, you're home in Dubai by ~10pm"
+   ],
+   "sources": [
+    "https://winterindubai.com/event/hatta-festival/",
+    "https://dailysuae.com/hatta-festival-guide/",
+    "https://emiratesbushire.com/guides/hatta-winter-six-festivals-guide-2026-27/",
+    "https://www.timeoutdubai.com/news/hatta-winter-festival",
+    "https://gulfnews.com/uae/dubai/dubai-shopping-festival-kicks-off-today-45-days-of-deals-drone-shows-and-events-1.500770782"
+   ],
+   "areaId": "hatta"
+  },
+  "hatta-mtb": {
+   "area": "Hatta",
+   "description": "The Hatta Mountain Bike Trail Centre is the UAE's flagship trail network, with 30–35km of graded singletrack (green to black) in the Hajar Mountains. Trails are free to ride year-round, with rental bikes at the Hatta Wadi Hub trailhead — helmets included. The prime season is October–April.",
+   "duration": "half-day",
+   "id": "hatta-mtb",
+   "link": "https://www.visitdubai.com/uk/places-to-visit/hatta-mountain-bike-trail-centre",
+   "location": "Trailhead at Hatta Wadi Hub, Sufayri, Hatta — ~90 minutes from Dubai; rentals, showers, bike wash and café on site.",
+   "name": "Hatta mountain biking",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Hatta_mountain.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Trails free; rentals ~AED 65/hour standard, ~AED 150/3h e-bike",
+    "note": "Trails open daily ~6am–6pm; wear protective gear, carry repair kit and water; check signage after rain (flash-flood risk in wadis)"
+   },
+   "tags": [
+    "adventure",
+    "friends"
+   ],
+   "todo": [
+    "Rent a bike at the trailhead and pick up a trail map",
+    "Warm up on the green beginner loops",
+    "Progress to blue or red trails with climbs and rock gardens",
+    "Go early morning in December for cool, dry conditions",
+    "Finish with showers and coffee at the hub"
+   ],
+   "summary": "The Hatta Mountain Bike Trail Centre is the UAE's flagship trail network, with 30–35km of graded singletrack (green to black) in the Hajar Mountains.",
+   "areaId": "hatta"
+  },
+  "hatta-honey": {
+   "area": "Hatta",
+   "description": "Run by Hatta Honey, the UAE's largest honey producer, this discovery centre is the Middle East's first specialised bee garden, with 300+ hives on a 16,000 sqm mountain garden. Visitors don beekeeping suits, meet live colonies, spot the queen bee and join honey tastings. A small, memorable stop — most visits take 30–60 minutes.",
+   "duration": "morning",
+   "id": "hatta-honey",
+   "link": null,
+   "location": "Al Fay Road, Hatta — about 10 minutes from Hatta Dam; the final approach road is unpaved and rocky.",
+   "name": "Hatta Honey Bee Discovery Centre",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Salem_bin_Sultan_Al_Qasimi_with_Dr_Muhammad_Khan_at_Hatta_Honey_Bee_Garden.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "AED 50 per person",
+    "note": "Daily 9am–5pm (last entry ~4pm); capacity ~50 at a time; minimum age 3; wear long trousers"
+   },
+   "tags": [
+    "family",
+    "food",
+    "culture"
+   ],
+   "todo": [
+    "Suit up and open a live hive with a guide",
+    "Spot the queen bee and watch bees emerging from cells",
+    "Join a guided honey tasting of local varieties",
+    "Buy Hatta Honey from the garden shop",
+    "Explore the native trees the bees forage on"
+   ],
+   "summary": "Run by Hatta Honey, the UAE's largest honey producer, this discovery centre is the Middle East's first specialised bee garden, with 300+ hives on a 16,000 sqm mountain ga",
+   "areaId": "hatta"
+  },
+  "snoopy-island": {
+   "area": "Fujairah",
+   "description": "A rocky islet off Al Aqah Beach in Fujairah, named for its silhouette resembling Snoopy lying on his back. It is the east coast's most popular shore-access snorkeling spot, with hard corals, parrotfish, turtles, rays and small reef sharks in 3–7m of water. The island is swimmable from shore (~100–200m); a flotation device is wise for weaker swimmers.",
+   "duration": "half-day",
+   "id": "snoopy-island",
+   "link": null,
+   "location": "Al Aqah Beach, Fujairah — ~1h40 from Dubai via E611/E102; access via the public beach (free) or a Sandy Beach Resort day pass.",
+   "name": "Snoopy Island snorkeling",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/6/60/Snoopy_Island_Long_Exposure.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free via public beach",
+    "note": "Best Oct–April (calm, clear seas); bring your own snorkel gear; check daily sea/wind conditions"
+   },
+   "tags": [
+    "adventure",
+    "family",
+    "friends",
+    "chill"
+   ],
+   "todo": [
+    "Snorkel the coral gardens around the island's rocky base",
+    "Look for turtles, trumpetfish and barracuda schools",
+    "Rent a kayak or paddleboard from the beach kiosks",
+    "Go early morning for the clearest water and fewest crowds",
+    "Bring reef-safe sunscreen and protective footwear for sharp corals"
+   ],
+   "summary": "A rocky islet off Al Aqah Beach in Fujairah, named for its silhouette resembling Snoopy lying on his back.",
+   "areaId": "fujairah"
+  },
+  "fujairah-fort": {
+   "area": "Fujairah",
+   "description": "Fujairah's most important heritage landmark, a 16th-century fort on a hill above the old city, built of mud, stone and mortar with square and round towers. It served as both defensive stronghold and royal residence. Entry is free; allow 1–2 hours and wear sturdy shoes for the steep steps.",
+   "duration": "half-day",
+   "id": "fujairah-fort",
+   "link": "http://www.fujairahtourism.ae/index.php?action=Museum+And+Forts",
+   "location": "Old Fujairah, ~2km from central Fujairah city and 3km from the coast; ~90 minutes from Dubai via E88/E89.",
+   "name": "Fujairah Fort",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Fujairah_Fort_Side_View%2C_Fujairah%2C_UAE.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free",
+    "note": "Daily ~8am–6pm (hours vary by source); steep steps and no shade — bring water and sunscreen"
+   },
+   "tags": [
+    "culture",
+    "family",
+    "couple"
+   ],
+   "todo": [
+    "Climb to the towers for panoramic views over Fujairah",
+    "Explore the courtyards and restored mud-brick halls",
+    "Visit the Fujairah Museum and Heritage Village next door",
+    "Combine with Al Bidya Mosque on the coastal road north"
+   ],
+   "summary": "Fujairah's most important heritage landmark, a 16th-century fort on a hill above the old city, built of mud, stone and mortar with square and round towers.",
+   "areaId": "fujairah"
+  },
+  "bidya-mosque": {
+   "area": "Fujairah",
+   "description": "The oldest mosque in the UAE still in regular use, built of mud and stone around 1446 CE in the village of Al Bidya. Its compact ~7m-square prayer hall is topped by four domes of unequal size on a single central pillar, with no minaret. It remains a functioning mosque; modestly dressed visitors may enter outside prayer times.",
+   "duration": "morning",
+   "id": "bidya-mosque",
+   "link": null,
+   "location": "Al Bidya village, ~40km north of Fujairah city on Rugaylat Road (E99) between Khorfakkan and Dibba.",
+   "name": "Al Bidya Mosque",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Al_Bidya_Mosque.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free",
+    "note": "Functioning mosque — dress modestly, avoid visiting during prayer times"
+   },
+   "tags": [
+    "culture",
+    "couple",
+    "rest"
+   ],
+   "todo": [
+    "Enter the prayer hall and see the four unequal domes from inside",
+    "Visit the two hilltop watchtowers above the mosque",
+    "Walk the surrounding archaeological area and craft stalls",
+    "Stop between Khorfakkan and Dibba on an east-coast drive",
+    "Enjoy the coastal and mountain views from the site"
+   ],
+   "summary": "The oldest mosque in the UAE still in regular use, built of mud and stone around 1446 CE in the village of Al Bidya.",
+   "areaId": "fujairah"
+  },
+  "jebel-jais": {
+   "area": "Ras Al Khaimah",
+   "description": "Jebel Jais is the UAE's tallest mountain (1,934m), home to the Guinness-record Jebel Jais Flight — the world's longest zipline at 2,832m, launched belly-down in a 'superman' position at up to 160km/h. Operator ToroVerde also runs the gentler Jais Sky Tour (6 ziplines over 5km) and the UAE's highest sky bridge. Advance booking is strongly recommended.",
+   "duration": "half-day",
+   "id": "jebel-jais",
+   "link": null,
+   "location": "Jebel Jais, Ras Al Khaimah — ~2 hours from Dubai; check in at the Jais Adventure Center, Wadi Shehah.",
+   "name": "Jebel Jais & zipline",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/d/da/Jebel_Jais_01.jpg",
+   "practical": {
+    "bookAhead": true,
+    "fee": "Jais Flight from ~AED 300–399",
+    "note": "Operates Wed–Sun; weight 40–120kg and min height 122cm apply; book ahead — December slots fill fast"
+   },
+   "tags": [
+    "adventure",
+    "couple",
+    "friends"
+   ],
+   "todo": [
+    "Fly the Jais Flight (2.83km, up to 160km/h) in superhero position",
+    "Try the Jais Sky Tour's 6 seated ziplines and the 1,250m-high sky bridge",
+    "Drive the mountain road to the Viewing Deck Park at the summit",
+    "Bring passport/Emirates ID for check-in and wear closed-toe shoes",
+    "Stop for mountain-view cafés on the descent"
+   ],
+   "summary": "Jebel Jais is the UAE's tallest mountain (1,934m), home to the Guinness-record Jebel Jais Flight — the world's longest zipline at 2,832m, launched belly-down in a 'superm",
+   "areaId": "ras-al-khaimah"
+  },
+  "pearl-farm": {
+   "area": "Ras Al Khaimah",
+   "description": "The UAE's only working pearl farm, in the Al Rams lagoon, reviving the country's pearling heritage with 40,000 implanted oysters a year. The 2.5-hour House of Pearls tour takes you by dhow through the mangroves to the floating farm for a guided history of pearl diving, pearl cultivation science and a live oyster-opening demonstration. Tours run at set times and must be booked online.",
+   "duration": "half-day",
+   "id": "pearl-farm",
+   "link": null,
+   "location": "Al Rams Corniche, northern Ras Al Khaimah — tours depart from the Al Rams Marina pier.",
+   "name": "Suwaidi Pearl Farm",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Suwaidi_pearls_08.jpg",
+   "practical": {
+    "bookAhead": true,
+    "fee": "AED 250 adult / AED 125 child (9–12)",
+    "note": "Fixed daily tour times; book online in advance; modest dress required; wear sunscreen and insect repellent"
+   },
+   "tags": [
+    "culture",
+    "couple",
+    "family"
+   ],
+   "todo": [
+    "Sail the mangrove dhow ride to the floating farm",
+    "Watch a live oyster opening and pearl extraction",
+    "Learn the history of UAE pearl diving and cultured-pearl science",
+    "Visit the pearl museum and browse the collection"
+   ],
+   "summary": "The UAE's only working pearl farm, in the Al Rams lagoon, reviving the country's pearling heritage with 40,000 implanted oysters a year.",
+   "areaId": "ras-al-khaimah"
+  },
+  "dhayah-fort": {
+   "area": "Ras Al Khaimah",
+   "description": "The UAE's only surviving hilltop fort, built in the 16th century on a rocky hill amid date-palm gardens, famous as the site of the 1819 battle between local tribes and British forces. A steep zigzag staircase leads to the summit for panoramic views over the Hajar Mountains, palm oasis and coastline. Free entry and no facilities — a short, rewarding stop.",
+   "duration": "morning",
+   "id": "dhayah-fort",
+   "link": null,
+   "location": "Dhayah, ~18–20km north of Ras Al Khaimah city; short drive from Jebel Jais.",
+   "name": "Dhayah Fort",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Dhayah_Fort_showing_hilltop_location.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free",
+    "note": "Daylight hours only; no shade or facilities — bring water; comfortable shoes essential for the steep climb"
+   },
+   "tags": [
+    "culture",
+    "adventure",
+    "couple"
+   ],
+   "todo": [
+    "Climb the stone steps to the hilltop fort",
+    "Take panoramic photos of the palm groves, mountains and coast",
+    "Read the on-site history boards about the 1819 battle",
+    "Combine with Jebel Jais or the Suwaidi Pearl Farm nearby",
+    "Visit at sunrise or sunset for the best light"
+   ],
+   "summary": "The UAE's only surviving hilltop fort, built in the 16th century on a rocky hill amid date-palm gardens, famous as the site of the 1819 battle between local tribes and Br",
+   "areaId": "ras-al-khaimah"
+  },
+  "dreamland": {
+   "area": "Umm Al Quwain",
+   "description": "One of the UAE's largest water parks, in Umm Al Quwain with 30+ rides and slides — Kamikaze, Twister, family raft rides, wave pools and lazy rivers — set among landscaped gardens. It also has a mini zoo, jacuzzi, kids' splash zones and restaurants. Entry is priced by height rather than age, and prices fluctuate with seasonal deals.",
+   "duration": "full-day",
+   "id": "dreamland",
+   "link": null,
+   "location": "Umm Al Quwain, on the coast between Ajman and Ras Al Khaimah — ~70km / 45–60 minutes from Dubai.",
+   "name": "Dreamland Aquapark",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Adult (above 120cm) ~AED 93; child (80–120cm) ~AED 73",
+    "note": "Pricing changes frequently — check current offers before going; no outside food/drink"
+   },
+   "tags": [
+    "family",
+    "friends",
+    "chill"
+   ],
+   "todo": [
+    "Ride the Kamikaze and Twister thrill slides",
+    "Float the lazy river and brave the wave pool",
+    "Let kids loose in the splash pads and family raft ride",
+    "Visit the on-site mini zoo between swims"
+   ],
+   "summary": "One of the UAE's largest water parks, in Umm Al Quwain with 30+ rides and slides — Kamikaze, Twister, family raft rides, wave pools and lazy rivers — set among landscaped",
+   "areaId": "ras-al-khaimah"
+  },
+  "liwa-festival": {
+   "area": "Al Dhafra",
+   "description": "A 23-day winter festival (December 11, 2026 – January 2, 2027) at Tal Moreeb — the UAE's tallest dune at ~300m — in the Al Dhafra region. It mixes motorsport (Moreeb Dune Climb, freestyle drift, Monster Jam, bike drag racing) with Emirati heritage: falconry championships, camel and horse races, Liwa Village carnival rides, crafts, food outlets, plus evening fireworks and drone shows. General entry is free; some events ticketed.",
+   "duration": "full-day",
+   "id": "liwa-festival",
+   "link": null,
+   "location": "Tal Moreeb, Liwa, Al Dhafra Region, Abu Dhabi — ~2 hours from Abu Dhabi city, ~3–3.5 hours from Dubai.",
+   "name": "Liwa International Festival",
+   "photo": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Liwa_Sports_Club_Car_Sand_Race_in_Liwa_International_Festival_2022.jpg",
+   "practical": {
+    "bookAhead": false,
+    "fee": "General entry free; paid events ticketed separately",
+    "note": "Nitro Circus on Dec 19-20; Liwa Drift ~Dec 25-26 or 26-27 (sources differ); Tal Moreeb car championship finale Dec 30-Jan 2. Etihad Rail Liwa / Madinat Zayed stations opened Nov 30, 2026 with festival trains reported.",
+    "hours": "Dec 11, 2026 - Jan 2, 2027; Liwa Village open daily",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "adventure",
+    "culture",
+    "family",
+    "friends"
+   ],
+   "todo": [
+    "Watch the Moreeb Dune Climb and freestyle drift competitions",
+    "Explore Liwa Village: carnival rides, classic car museum, crafts souq",
+    "See the falconry championship and sand wrestling",
+    "Catch evening fireworks and drone shows over the dunes",
+    "Take sunset photos at Tal Moreeb"
+   ],
+   "summary": "A 23-day winter festival (December 11, 2026 – January 2, 2027) at Tal Moreeb — the UAE's tallest dune at ~300m — in the Al Dhafra region.",
+   "status": "open",
+   "statusNote": "Dates confirmed by multiple 2026-27 guides; 3-3.5 hrs from Dubai - only worth it as an overnight.",
+   "tips": [
+    "Too far for a day trip from Dubai with this group; skip unless the Abu Dhabi friends propose an overnight"
+   ],
+   "sources": [
+    "https://www.dubaitripguide.com/liwa-festival-2026-2027/",
+    "https://wow-abudhabi.com/liwa-international-festival-abu-dhabi/",
+    "https://blog.wego.com/liwa-international-festival/",
+    "https://gulfnews.com/living-in-uae/ask-us/uae-december-2026-guide-events-and-public-holidays-1.500767320"
+   ],
+   "areaId": "abu-dhabi"
+  },
+  "g-settle": {
+   "id": "g-settle",
+   "name": "Settle in & rest",
+   "area": "Dubai",
+   "duration": "half-day",
+   "tags": [
+    "rest",
+    "chill"
+   ],
+   "hidden": true,
+   "description": "First afternoon in Dubai after the flight. Unpack, decompress, and ease into the trip — no agenda.",
+   "location": "Family home in Dubai.",
+   "todo": [
+    "Unpack",
+    "Rest and hydrate",
+    "Early night"
+   ],
+   "photo": null,
+   "link": null,
+   "practical": {
+    "fee": null,
+    "bookAhead": false,
+    "note": null
+   },
+   "summary": "First afternoon in Dubai after the flight."
+  },
+  "g-family-dinner-home": {
+   "id": "g-family-dinner-home",
+   "name": "Family dinner at home",
+   "area": "Dubai",
+   "duration": "evening",
+   "tags": [
+    "family",
+    "food"
+   ],
+   "hidden": true,
+   "description": "Evening with the family at home — home cooking and catching up.",
+   "location": "Family home in Dubai.",
+   "todo": [
+    "Dinner together",
+    "Catch up"
+   ],
+   "photo": null,
+   "link": null,
+   "practical": {
+    "fee": null,
+    "bookAhead": false,
+    "note": null
+   },
+   "summary": "Evening with the family at home — home cooking and catching up."
+  },
+  "g-family-dinner-out": {
+   "id": "g-family-dinner-out",
+   "name": "Family dinner out",
+   "area": "Dubai",
+   "duration": "evening",
+   "tags": [
+    "family",
+    "food"
+   ],
+   "hidden": true,
+   "description": "Dinner out with the family — pick a spot everyone likes once you're there.",
+   "location": "Dubai — decide on the day.",
+   "todo": [
+    "Pick a restaurant",
+    "Dinner together"
+   ],
+   "photo": null,
+   "link": null,
+   "practical": {
+    "fee": null,
+    "bookAhead": false,
+    "note": null
+   },
+   "summary": "Dinner out with the family — pick a spot everyone likes once you're there."
+  },
+  "g-downtime": {
+   "id": "g-downtime",
+   "name": "Downtime at home",
+   "area": "Dubai",
+   "duration": "half-day",
+   "tags": [
+    "rest",
+    "chill"
+   ],
+   "hidden": true,
+   "description": "Unscheduled downtime at the family's place. Nap, read, recharge — protects against burnout.",
+   "location": "Family home in Dubai.",
+   "todo": [
+    "Rest",
+    "Recharge"
+   ],
+   "photo": null,
+   "link": null,
+   "practical": {
+    "fee": null,
+    "bookAhead": false,
+    "note": null
+   },
+   "summary": "Unscheduled downtime at the family's place."
+  },
+  "g-brunch-pack": {
+   "id": "g-brunch-pack",
+   "name": "Breakfast, pack & depart",
+   "area": "Dubai",
+   "duration": "morning",
+   "tags": [
+    "family"
+   ],
+   "hidden": true,
+   "description": "Last morning: light breakfast, final packing, leave for DXB around 13:30 for the 17:00 flight.",
+   "location": "Dubai.",
+   "todo": [
+    "Breakfast",
+    "Final packing",
+    "Leave for DXB by ~13:30"
+   ],
+   "photo": null,
+   "link": null,
+   "practical": {
+    "fee": null,
+    "bookAhead": false,
+    "note": null
+   },
+   "summary": "Last morning: family brunch, final packing, head to the airport."
+  },
+  "g-slow-morning": {
+   "id": "g-slow-morning",
+   "name": "Slow morning",
+   "area": "Dubai",
+   "duration": "morning",
+   "tags": [
+    "rest",
+    "chill"
+   ],
+   "hidden": true,
+   "description": "No alarms. Ease into the day at your own pace.",
+   "location": "Dubai.",
+   "todo": [
+    "Sleep in",
+    "Easy breakfast"
+   ],
+   "photo": null,
+   "link": null,
+   "practical": {
+    "fee": null,
+    "bookAhead": false,
+    "note": null
+   },
+   "summary": "No alarms."
+  },
+  "g-cafe-morning": {
+   "id": "g-cafe-morning",
+   "name": "Slow café morning",
+   "area": "Dubai",
+   "duration": "morning",
+   "tags": [
+    "rest",
+    "food",
+    "chill"
+   ],
+   "hidden": true,
+   "description": "Find a good café, linger over coffee and breakfast. Dubai has excellent specialty coffee spots.",
+   "location": "Dubai — e.g. Jumeirah or Alserkal Avenue cafés.",
+   "todo": [
+    "Café hop",
+    "People-watch"
+   ],
+   "photo": null,
+   "link": null,
+   "practical": {
+    "fee": null,
+    "bookAhead": false,
+    "note": null
+   },
+   "summary": "Find a good café, linger over coffee and breakfast."
+  },
+  "g-drive-adh": {
+   "id": "g-drive-adh",
+   "name": "Drive to Abu Dhabi",
+   "area": "Dubai",
+   "duration": "morning",
+   "tags": [
+    "chill"
+   ],
+   "hidden": true,
+   "description": "The Dubai–Abu Dhabi drive is about 1.5 hours on the E11 highway. Straightforward, good roads.",
+   "location": "E11, Dubai to Abu Dhabi (~140 km).",
+   "todo": [
+    "Fuel up",
+    "Drive down"
+   ],
+   "photo": null,
+   "link": null,
+   "practical": {
+    "fee": null,
+    "bookAhead": false,
+    "note": null
+   },
+   "summary": "The Dubai–Abu Dhabi drive is about 1.5 hours on the E11 highway."
+  },
+  "g-drive-back": {
+   "id": "g-drive-back",
+   "name": "Drive back to Dubai",
+   "area": "Abu Dhabi",
+   "duration": "afternoon",
+   "tags": [
+    "chill"
+   ],
+   "hidden": true,
+   "description": "Return drive to Dubai, about 1.5 hours on the E11.",
+   "location": "E11, Abu Dhabi to Dubai.",
+   "todo": [
+    "Drive back"
+   ],
+   "photo": null,
+   "link": null,
+   "practical": {
+    "fee": null,
+    "bookAhead": false,
+    "note": null
+   },
+   "summary": "Return drive to Dubai, about 1.5 hours on the E11."
+  },
+  "g-friends-dinner": {
+   "id": "g-friends-dinner",
+   "name": "Dinner with friends",
+   "area": "Abu Dhabi",
+   "duration": "evening",
+   "tags": [
+    "friends",
+    "food"
+   ],
+   "hidden": true,
+   "description": "Evening with friends in Abu Dhabi — the main reason for the Abu Dhabi leg.",
+   "location": "Abu Dhabi — decide with friends.",
+   "todo": [
+    "Dinner",
+    "Catch up"
+   ],
+   "photo": null,
+   "link": null,
+   "practical": {
+    "fee": null,
+    "bookAhead": false,
+    "note": null
+   },
+   "summary": "Evening with friends in Abu Dhabi — the main reason for the Abu Dhabi leg."
+  },
+  "g-brunch": {
+   "id": "g-brunch",
+   "name": "Late family brunch",
+   "area": "Dubai",
+   "duration": "morning",
+   "tags": [
+    "family",
+    "food"
+   ],
+   "hidden": true,
+   "description": "Slow late-morning brunch with the family. No rush.",
+   "location": "Dubai.",
+   "todo": [
+    "Brunch together"
+   ],
+   "photo": null,
+   "link": null,
+   "practical": {
+    "fee": null,
+    "bookAhead": false,
+    "note": null
+   },
+   "summary": "Slow late-morning brunch with the family."
+  },
+  "guggenheim-abu-dhabi": {
+   "id": "guggenheim-abu-dhabi",
+   "name": "Guggenheim Abu Dhabi",
+   "area": "Abu Dhabi",
+   "neighborhood": "Saadiyat Cultural District",
+   "category": "culture",
+   "summary": "Frank Gehry's brand-new Guggenheim - opens Dec 11, 2026, days before you land.",
+   "description": "One of the largest museums in the Guggenheim network, focused on modern and contemporary art from West Asia, North Africa and South Asia alongside global movements. Gehry's cones-and-blocks building sits by the sea on Saadiyat, a short walk from the Louvre. Opening on 11 December 2026, it'll be the cultural event of the season.",
+   "duration": "half-day",
+   "location": "Saadiyat Cultural District, Saadiyat Island, Abu Dhabi, near Louvre Abu Dhabi. ~75-90 min drive from Dubai via E11/E12; taxi from central Abu Dhabi ~20-25 min.",
+   "link": "https://www.guggenheimabudhabi.ae/en",
+   "practical": {
+    "bookAhead": true,
+    "fee": "AED 70 general; free under 18, UAE residents 60+, people of determination (+companion), UAE university students; UAE educators AED 35",
+    "hours": "Not officially published as of early Nov 2026 (resellers list 10am-6pm daily - unverified)",
+    "note": "Opening-week demand will be high - book a dated ticket now. Children 12 and under must be with an adult.",
+    "bookingUrl": "https://www.guggenheimabudhabi.ae/en"
+   },
+   "tags": [
+    "culture",
+    "couple",
+    "family",
+    "friends"
+   ],
+   "todo": [
+    "See the inaugural collection and regional modern art galleries",
+    "Walk the Gehry building exterior and waterfront",
+    "Pair with Louvre Abu Dhabi or Zayed National Museum next door"
+   ],
+   "tips": [
+    "Do Saadiyat on Thu Dec 17 (a weekday) rather than the weekend after opening",
+    "Check hours on the official site the day before - they weren't published at time of research"
+   ],
+   "status": "check",
+   "statusNote": "Scheduled to open Fri Dec 11, 2026; hours unconfirmed.",
+   "sources": [
+    "https://gulfnews.com/uae/guggenheim-abu-dhabi-tickets-prices-booking-1.500743449",
+    "https://www.thenationalnews.com/arts-culture/2026/07/28/guggenheim-abu-dhabi-opening-date/",
+    "https://www.guggenheim.org/press-release/guggenheim-abu-dhabi-reveals-architectural-vision-ahead-of-11-december-opening",
+    "https://tbreak.com/guggenheim-abu-dhabi-opening-11-december-2026/",
+    "https://gett.travel/en/attractions/guggenheim-abu-dhabi"
+   ],
+   "isNew": true,
+   "areaId": "abu-dhabi"
+  },
+  "zayed-national-museum": {
+   "id": "zayed-national-museum",
+   "name": "Zayed National Museum",
+   "area": "Abu Dhabi",
+   "neighborhood": "Saadiyat Cultural District",
+   "category": "culture",
+   "summary": "The UAE's national museum - the story of Sheikh Zayed and the land, in a falcon-wing building.",
+   "description": "Opened December 2025, the national museum tells the history of the land that became the UAE and of founding father Sheikh Zayed, in a Foster + Partners building shaped like falcon wings. A natural homecoming stop for someone who grew up in Abu Dhabi.",
+   "duration": "half-day",
+   "location": "Saadiyat Cultural District, Abu Dhabi, next to Louvre Abu Dhabi. Drive or taxi; free parking in the district.",
+   "link": "https://www.zayednationalmuseum.ae",
+   "practical": {
+    "bookAhead": true,
+    "fee": "AED 70 adult; under 18 free; UAE students/teachers AED 35; seniors 60+ (UAE) free; included in Saadiyat Museum Pass (AED 120 two / AED 170 three museums)",
+    "hours": "From 10am; timed entry, final arrival slot ~6pm. Closing day UNVERIFIED (sources say Mon or Tue closed) - Thursday is safe.",
+    "note": "Timed tickets with 30-min arrival windows; late arrival can forfeit entry.",
+    "bookingUrl": "https://abudhabiculture.ae/en/Museums-Pass"
+   },
+   "tags": [
+    "culture",
+    "family",
+    "couple"
+   ],
+   "todo": [
+    "Trace the UAE's story from ancient times to the Union",
+    "Spend time in the Sheikh Zayed galleries",
+    "Combine with Louvre or Natural History Museum on the Museum Pass"
+   ],
+   "tips": [
+    "The 3-museum pass (AED 170) pays for itself if you do two of Louvre / Zayed National / Natural History and plan a return"
+   ],
+   "status": "open",
+   "statusNote": "Open since Dec 3, 2025; check weekly closing day.",
+   "sources": [
+    "https://www.thenationalnews.com/arts-culture/2025/11/28/guide-to-zayed-national-museum-timings-ticket-prices-accessibility-and-whats-inside",
+    "https://www.khaleejtimes.com/uae/zayed-national-museum-opening-date-ticket-sales",
+    "https://visitabudhabi.ae/en/things-to-do/culture/museums-and-art/zayed-national-museum",
+    "https://www.abudhabi-tickets.com/zayed-national-museum/timings/",
+    "https://www.factmagazines.com/uae/abu-dhabi/arts-culture/visit-three-abu-dhabi-museums-with-one-discounted-smart-pass"
+   ],
+   "isNew": true,
+   "areaId": "abu-dhabi"
+  },
+  "natural-history-museum-ad": {
+   "id": "natural-history-museum-ad",
+   "name": "Natural History Museum Abu Dhabi",
+   "area": "Abu Dhabi",
+   "neighborhood": "Saadiyat Cultural District",
+   "category": "family",
+   "summary": "T-rex 'Stan', a Murchison meteorite and 13.8 billion years of Earth history.",
+   "description": "Opened November 2025 on Saadiyat, with five permanent galleries spanning the universe's 13.8-billion-year timeline, a sauropod herd in the atrium, Stan the T-rex and a recreation of Abu Dhabi 7 million years ago. Great for mixed ages.",
+   "duration": "half-day",
+   "location": "Saadiyat Cultural District, next to teamLab Phenomena and opposite the Abrahamic Family House. Free parking.",
+   "link": null,
+   "practical": {
+    "bookAhead": true,
+    "fee": "AED 70 adult; under 18 free; UAE residents 60+ free; included in Saadiyat Museum Pass",
+    "hours": "Mon-Thu 10am-6:30pm; Fri-Sun 10am-8:30pm (as of opening, Nov 2025)",
+    "note": "Book an arrival time slot; last slots 5-6pm weekdays, 7-8pm weekends.",
+    "bookingUrl": "https://abudhabiculture.ae/en/Museums-Pass"
+   },
+   "tags": [
+    "family",
+    "culture"
+   ],
+   "todo": [
+    "See Stan the T-rex and the sauropod atrium",
+    "Touch the Murchison meteorite fragment",
+    "Watch the 20-min 'A Journey Through Time' film"
+   ],
+   "tips": [
+    "Nayzak cafe in the atrium for a break; step-free single-floor layout"
+   ],
+   "status": "open",
+   "statusNote": "Hours from opening coverage (Nov 2025); re-check.",
+   "sources": [
+    "https://www.thenationalnews.com/arts-culture/2025/11/20/guide-to-natural-history-museum-abu-dhabi-timings-ticket-prices-and-child-friendly-attractions",
+    "https://www.factmagazines.com/uae/abu-dhabi/arts-culture/visit-three-abu-dhabi-museums-with-one-discounted-smart-pass"
+   ],
+   "isNew": true,
+   "areaId": "abu-dhabi"
+  },
+  "teamlab-phenomena-ad": {
+   "id": "teamlab-phenomena-ad",
+   "name": "teamLab Phenomena Abu Dhabi",
+   "area": "Abu Dhabi",
+   "neighborhood": "Saadiyat Cultural District",
+   "category": "show",
+   "summary": "Immersive digital-art 'phenomena' you walk through - 2-3 hours of wonder.",
+   "description": "teamLab's large immersive art space on Saadiyat, where artworks are made of light, water, mist and sound that react to visitors. Plan 2-3 hours inside.",
+   "duration": "afternoon",
+   "location": "Saadiyat Cultural District, next to the Natural History Museum Abu Dhabi.",
+   "link": null,
+   "practical": {
+    "bookAhead": true,
+    "fee": "From ~AED 150-155 adult; child (4-12) from ~AED 67 (Platinumlist)",
+    "hours": "Sources conflict: 10am-10pm daily or 10am-7pm; after ~6pm adults (18+) only per Visit Abu Dhabi",
+    "note": "Confirm hours on the official teamLab site; book a timed slot.",
+    "bookingUrl": "https://abu-dhabi.platinumlist.net/event-tickets/teamlab-phenomena-abu-dhabi"
+   },
+   "tags": [
+    "couple",
+    "friends",
+    "family"
+   ],
+   "todo": [
+    "Walk the interactive light/water rooms",
+    "Budget 2-3 hours"
+   ],
+   "tips": [
+    "Family with under-18s must go before ~6pm"
+   ],
+   "status": "open",
+   "statusNote": "Hours unverified.",
+   "sources": [
+    "https://visitabudhabi.ae/en/sitecore/content/vad/home/things-to-do/culture/museums-and-art/teamlab-phenomena",
+    "https://abu-dhabi.platinumlist.net/event-tickets/teamlab-phenomena-abu-dhabi",
+    "https://www.civitatis.com/en/abu-dhabi/tickets-teamlab-phenomena"
+   ],
+   "isNew": true,
+   "areaId": "abu-dhabi"
+  },
+  "qasr-al-hosn": {
+   "id": "qasr-al-hosn",
+   "name": "Qasr Al Hosn",
+   "area": "Abu Dhabi",
+   "neighborhood": "Al Hosn, downtown",
+   "category": "culture",
+   "summary": "Abu Dhabi's oldest stone building - the fort where the city began.",
+   "description": "The 18th-century watchtower-turned-palace is the birthplace of Abu Dhabi and seat of its rulers, now a museum alongside the House of Artisans and the Cultural Foundation. An essential homecoming stop for someone raised in the city.",
+   "duration": "morning",
+   "location": "Sheikh Zayed the First St, Al Hosn, central Abu Dhabi - ~10 min from the Corniche.",
+   "link": "https://www.qasralhosn.ae",
+   "practical": {
+    "bookAhead": false,
+    "fee": "~AED 30 (resellers from AED 31.50); under 18 free (ticket issued on site)",
+    "hours": "UNVERIFIED - resellers list 9am-8pm daily, Fri 2-8pm, or 10am-9pm weekends",
+    "note": "May close without notice for state events. Phone +971 2 697 6400.",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "culture",
+    "family",
+    "couple"
+   ],
+   "todo": [
+    "Tour the fort and palace rooms",
+    "Watch artisans at the House of Artisans (Al Sadu weaving)",
+    "Walk on to the Corniche"
+   ],
+   "tips": [
+    "Pair with the Corniche on Fri Dec 18 afternoon (Friday hours may start 2pm)"
+   ],
+   "status": "check",
+   "statusNote": "Open year-round; hours conflict between sources.",
+   "sources": [
+    "https://www.ticketfairy.com/event/qasr-al-hosn-history-culture-and-heritage-22769",
+    "https://www.civitatis.com/en/abu-dhabi/qasr-al-hosn-ticket"
+   ],
+   "isNew": true,
+   "areaId": "abu-dhabi"
+  },
+  "abrahamic-family-house": {
+   "id": "abrahamic-family-house",
+   "name": "Abrahamic Family House",
+   "area": "Abu Dhabi",
+   "neighborhood": "Saadiyat Cultural District",
+   "category": "landmark",
+   "summary": "A mosque, church and synagogue side by side - striking architecture by David Adjaye.",
+   "description": "Three houses of worship of equal size in one complex on Saadiyat, including the Imam Al-Tayeb Mosque. Entry is free; guided tours are paid and booked ahead.",
+   "duration": "morning",
+   "location": "Saadiyat Cultural District, opposite the Natural History Museum.",
+   "link": "https://www.abrahamicfamilyhouse.ae",
+   "practical": {
+    "bookAhead": true,
+    "fee": "Free entry; guided tours paid",
+    "hours": "Tours ~10am-5pm (Tue-Sun per two sources; one says daily)",
+    "note": "Non-worshipper visitors must book; worshippers can enter for prayer without booking.",
+    "bookingUrl": "https://www.abrahamicfamilyhouse.ae"
+   },
+   "tags": [
+    "culture",
+    "couple"
+   ],
+   "todo": [
+    "Pray or visit the Imam Al-Tayeb Mosque",
+    "Take the guided tour of all three houses"
+   ],
+   "tips": [
+    "Easy add-on to a Saadiyat museum day"
+   ],
+   "status": "open",
+   "statusNote": "Hours/closing day unverified for 2026.",
+   "sources": [
+    "https://gulfnews.com/uae/abrahamic-family-house-what-to-know-as-the-complex-opens-to-all-visitors-offers-guided-tours-1.94167149",
+    "https://www.propertyfinder.ae/blog/?p=162533",
+    "https://www.bayut.com/mybayut/the-abrahamic-family-house/"
+   ],
+   "isNew": true,
+   "areaId": "abu-dhabi"
+  },
+  "jubail-mangrove-park": {
+   "id": "jubail-mangrove-park",
+   "name": "Jubail Mangrove Park boardwalk",
+   "area": "Abu Dhabi",
+   "neighborhood": "Al Jubail Island",
+   "category": "nature",
+   "summary": "A 2 km boardwalk through mangroves - herons, crabs and calm.",
+   "description": "An elevated boardwalk winding through protected mangroves on Jubail Island, with ranger walks and kayak options. A gentle, active rest-day outing near Saadiyat.",
+   "duration": "morning",
+   "location": "Al Jubail Island, off the Saadiyat-Yas link road, ~15 min from Saadiyat Cultural District.",
+   "link": null,
+   "practical": {
+    "bookAhead": true,
+    "fee": "~AED 10-15 adult, ~AED 10 child; under 3 free (sources differ)",
+    "hours": "~7am-9pm, last entry ~8pm (varies seasonally)",
+    "note": "No food or coffee on the boardwalk. Advance booking recommended.",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "chill",
+    "family",
+    "rest"
+   ],
+   "todo": [
+    "Walk the 2 km boardwalk at golden hour",
+    "Join a ranger-led walk or a mangrove kayak"
+   ],
+   "tips": [
+    "Go at low tide early morning for the most wildlife"
+   ],
+   "status": "open",
+   "statusNote": "Prices/hours vary by source.",
+   "sources": [
+    "https://visitabudhabi.ae/en/where-to-go/parks-and-zoos/jubail-mangrove-park",
+    "https://www.propertyfinder.ae/blog/jubail-mangrove-park"
+   ],
+   "isNew": true,
+   "areaId": "abu-dhabi"
+  },
+  "sheikh-zayed-festival": {
+   "id": "sheikh-zayed-festival",
+   "name": "Sheikh Zayed Festival (Al Wathba)",
+   "area": "Abu Dhabi",
+   "neighborhood": "Al Wathba South",
+   "category": "culture",
+   "summary": "Giant heritage festival: Emirati crafts, world pavilions, food - fireworks every Saturday 10pm.",
+   "description": "Abu Dhabi's biggest winter festival, celebrating Emirati heritage with traditional crafts, camel and falcon displays, international pavilions, rides and huge food courts. Runs Oct 30, 2026 to mid-March 2027.",
+   "duration": "evening",
+   "location": "Al Wathba South, ~45 min from central Abu Dhabi, ~75 min from Dubai by car. Large free car parks.",
+   "link": "https://www.zayedfestival.ae",
+   "practical": {
+    "bookAhead": false,
+    "fee": "AED 10; free for under 3, 60+, people of determination",
+    "hours": "Sun-Thu 4pm-midnight; Fri, Sat & public holidays 4pm-1am",
+    "note": "Weekly fireworks Saturdays at 10pm. Tickets via zayedfestival.ae or at gate.",
+    "bookingUrl": "https://www.zayedfestival.ae"
+   },
+   "tags": [
+    "family",
+    "friends",
+    "culture",
+    "food"
+   ],
+   "todo": [
+    "Explore the Emirati heritage village and crafts",
+    "Eat through the food stalls (luqaimat, regag)",
+    "Catch Saturday fireworks at 10pm"
+   ],
+   "tips": [
+    "Ideal for the Thu Dec 17 evening with Abu Dhabi friends (open till midnight)",
+    "Closing date reported as Mar 13 or 14, 2027"
+   ],
+   "status": "open",
+   "statusNote": "Running through the whole trip.",
+   "sources": [
+    "https://gulfnews.com/uae/people/sheikh-zayed-festival-to-mark-eid-al-etihad-with-fireworks-and-parades-1.500763671",
+    "https://www.wam.ae/en/article/c392j7l-sheikh-zayed-festival-fireworks-light-wathba",
+    "https://visitabudhabi.ae/en/events/sheikh-zayed-festival-2026",
+    "https://blog.oneclickdrive.com/sheikh-zayed-festival-al-wathba-guide/"
+   ],
+   "isNew": true,
+   "areaId": "abu-dhabi"
+  },
+  "al-fahidi-fort-museum": {
+   "id": "al-fahidi-fort-museum",
+   "name": "Al Fahidi Fort Museum",
+   "area": "Dubai",
+   "neighborhood": "Al Fahidi, Bur Dubai",
+   "category": "culture",
+   "summary": "Dubai's oldest building - reopened Nov 26, 2026 after a 5-6 year restoration.",
+   "description": "The fort that housed the old Dubai Museum has reopened as Al Fahidi Fort Museum, with six galleries, 700+ artefacts, audiovisual storytelling and a new underground extension. Entry includes the nearby Coins Museum.",
+   "duration": "morning",
+   "location": "Al Fahidi Historical Neighbourhood, Bur Dubai. Metro Green Line to Al Fahidi / Al Ghubaiba; 5-min walk to the abra.",
+   "link": null,
+   "practical": {
+    "bookAhead": false,
+    "fee": "AED 25 (includes Coins Museum)",
+    "hours": "Daily 10am-8pm",
+    "note": "Newly reopened - expect crowds on weekends.",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "culture",
+    "family",
+    "couple"
+   ],
+   "todo": [
+    "Walk the restored fort courtyard and towers",
+    "See the new underground galleries",
+    "Continue to the Coins Museum and Al Fahidi lanes"
+   ],
+   "tips": [
+    "Do it on Tue Dec 15 at 10am, then lunch and the abra"
+   ],
+   "status": "open",
+   "statusNote": "Reopened Nov 26, 2026.",
+   "sources": [
+    "https://www.khaleejtimes.com/dubai-al-fahidi-fort-reopens-today-700-artefacts",
+    "https://www.thenationalnews.com/arts-culture/2026/11/26/inside-al-fahidi-fort-museum-dubais-oldest-building-reopens-with-a-new-story-to-tell/"
+   ],
+   "isNew": true,
+   "areaId": "dubai-old"
+  },
+  "al-shindagha-museum": {
+   "id": "al-shindagha-museum",
+   "name": "Al Shindagha Museum",
+   "area": "Dubai",
+   "neighborhood": "Al Shindagha, Bur Dubai creekside",
+   "category": "culture",
+   "summary": "Dubai's biggest heritage museum - the creek, pearling and the Perfume House.",
+   "description": "A cluster of restored creekside houses telling Dubai's story through the creek, pearling and trade, plus the much-loved Perfume House. Sits at the mouth of the creek near Sheikh Saeed Al Maktoum House.",
+   "duration": "half-day",
+   "location": "Al Shindagha, Bur Dubai, at the creek mouth. Metro Al Ghubaiba; ~10 min walk from Al Fahidi along the creek.",
+   "link": "https://alshindagha.dubaiculture.gov.ae",
+   "practical": {
+    "bookAhead": false,
+    "fee": "AED 50 adult; students 5-24 AED 20; groups 5+ AED 40 pp; under 5 free (Dubai Resolution 256/2024)",
+    "hours": "~10am-8pm, last entry 7pm",
+    "note": "Allow ~2 hours.",
+    "bookingUrl": "https://alshindagha.dubaiculture.gov.ae"
+   },
+   "tags": [
+    "culture",
+    "family",
+    "couple"
+   ],
+   "todo": [
+    "Explore the Perfume House",
+    "Walk the creek-history pavilions",
+    "Watch dhows from the creekside promenade"
+   ],
+   "tips": [
+    "Book as a group of 5+ for AED 40 each"
+   ],
+   "status": "open",
+   "statusNote": "Hours from resellers/official last-entry note.",
+   "sources": [
+    "https://dlp.dubai.gov.ae/Legislation%20Reference/2024/Administrative%20Resolution%20No.%20(256)%20of%202024%20Approving%20Ticket%20Prices%20for%20the%20Etihad%20&%20Shindagha%20Museum.html",
+    "https://alshindagha.dubaiculture.gov.ae/en/PlanYourVisit/Pages/default.aspx",
+    "https://www.ticketstodo.com/activity/al-shindagha-museum-tickets"
+   ],
+   "isNew": true,
+   "areaId": "dubai-old"
+  },
+  "etihad-museum": {
+   "id": "etihad-museum",
+   "name": "Etihad Museum",
+   "area": "Dubai",
+   "neighborhood": "Jumeirah 1 (Union House)",
+   "category": "culture",
+   "summary": "Where the UAE was signed into being in 1971 - Union House and the founders' story.",
+   "description": "Built around Union House, where the founding rulers signed the UAE's union on 2 December 1971, the museum's galleries cover the founders and the road to federation. A perfect, compact homecoming stop for a couple raised in Abu Dhabi and Sharjah.",
+   "duration": "morning",
+   "location": "Jumeirah St, Jumeirah 1 (near Union House flag). Metro Red Line to Max/Al Jafiliya then short taxi.",
+   "link": null,
+   "practical": {
+    "bookAhead": false,
+    "fee": "AED 25 adult; students AED 10; groups 5+ AED 20 pp; under 5 free (Dubai Resolution 256/2024)",
+    "hours": "Daily 10am-8pm (last entry 7pm per resellers)",
+    "note": "",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "culture",
+    "family",
+    "couple"
+   ],
+   "todo": [
+    "See Union House and the signing room",
+    "Walk the founders' galleries",
+    "Photograph the giant Union flag"
+   ],
+   "tips": [
+    "Good replacement for the closed Museum of the Future on Thu Dec 24",
+    "Combine with Jumeirah Mosque or Arabian Tea House nearby"
+   ],
+   "status": "open",
+   "statusNote": "",
+   "sources": [
+    "https://dlp.dubai.gov.ae/Legislation%20Reference/2024/Administrative%20Resolution%20No.%20(256)%20of%202024%20Approving%20Ticket%20Prices%20for%20the%20Etihad%20&%20Shindagha%20Museum.html",
+    "https://bayut.com/mybayut/etihad-museum-dubai-guide",
+    "https://www.thenationalnews.com/arts-culture/2025/08/29/dubai-visit-etihad-museum-highlights/"
+   ],
+   "isNew": true,
+   "areaId": "dubai-jumeirah"
+  },
+  "al-seef": {
+   "id": "al-seef",
+   "name": "Al Seef creekside promenade",
+   "area": "Dubai",
+   "neighborhood": "Al Seef, Bur Dubai",
+   "category": "food",
+   "summary": "Restored-style creekfront souk and promenade - best at dusk with Emirati dinner.",
+   "description": "A 1.8 km creekside district with a heritage zone of souk shops and a modern zone with cafes and restaurants, a short walk from Al Fahidi. Free to wander; abras cross to Deira's souks.",
+   "duration": "evening",
+   "location": "Al Seef St, Bur Dubai creekside; 5-min walk from Al Fahidi. Metro Al Fahidi / BurJuman.",
+   "link": null,
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free",
+    "hours": "Shops ~10am-10pm; F&B about an hour later",
+    "note": "",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "family",
+    "food",
+    "chill",
+    "rest"
+   ],
+   "todo": [
+    "Stroll the heritage souk lanes",
+    "Dinner at Al Fanar (Emirati) or Al Khayma Heritage",
+    "Abra across to Deira"
+   ],
+   "tips": [
+    "Great weekday-evening family dinner spot after her dad finishes work"
+   ],
+   "status": "open",
+   "statusNote": "",
+   "sources": [
+    "https://www.propertyfinder.ae/blog/al-seef-by-meraas",
+    "https://www.bayut.com/mybayut/marsa-al-seef-dubai"
+   ],
+   "isNew": true,
+   "areaId": "dubai-old"
+  },
+  "mbr-library": {
+   "id": "mbr-library",
+   "name": "Mohammed bin Rashid Library",
+   "area": "Dubai",
+   "neighborhood": "Al Jaddaf",
+   "category": "culture",
+   "summary": "A vast open-book-shaped library on the creek - rare manuscripts and quiet views.",
+   "description": "The region's largest library, shaped like an open book on a rehl stand, with rare manuscripts, exhibitions and creek views. A calm, free rest-day stop.",
+   "duration": "morning",
+   "location": "Al Jaddaf Waterfront, Dubai Creek. Metro Green Line to Al Jaddaf then short walk/taxi.",
+   "link": "https://mbrl.ae",
+   "practical": {
+    "bookAhead": true,
+    "fee": "Free",
+    "hours": "Sat-Thu 9am-9pm; Fri 2-9pm; closed Sundays (sources)",
+    "note": "Some sources say registration via mbrl.ae/app is required; others say walk-ins OK.",
+    "bookingUrl": "https://mbrl.ae"
+   },
+   "tags": [
+    "culture",
+    "rest",
+    "chill"
+   ],
+   "todo": [
+    "See the manuscripts and treasures exhibition",
+    "Coffee with creek views"
+   ],
+   "tips": [
+    "Not on Sundays; good Thu Dec 24 option"
+   ],
+   "status": "open",
+   "statusNote": "Booking requirement unclear.",
+   "sources": [
+    "https://visitdubai.com/cs/places-to-visit/mohammed-bin-rashid-library",
+    "https://www.propertyfinder.ae/blog/mohammed-bin-rashid-library/",
+    "https://www.khaleejtimes.com/travel/uae-attractions/dubais-mohammed-bin-rashid-library-opens-to-public-today-all-you-need-to-know"
+   ],
+   "isNew": true,
+   "areaId": "dubai-old"
+  },
+  "dsf-drone-show": {
+   "id": "dsf-drone-show",
+   "name": "DSF drone & light show, JBR / Bluewaters",
+   "area": "Dubai",
+   "neighborhood": "Dubai Marina / JBR",
+   "category": "show",
+   "summary": "Free nightly DSF drone shows at 8pm and 10pm over the water.",
+   "description": "During the Dubai Shopping Festival, two drone displays run nightly over the bay between The Beach JBR and Bluewaters Island, with lasers and building projections across a 7:30-10:30pm programme. Free to watch.",
+   "duration": "evening",
+   "location": "The Beach JBR or Bluewaters Island waterfront. Metro DMCC/JLT + tram to JBR; parking at The Beach.",
+   "link": "https://mydsf.ae",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free",
+    "hours": "Nightly Dec 4, 2026 - Jan 17, 2027; drone shows 8pm & 10pm",
+    "note": "",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "family",
+    "friends",
+    "chill"
+   ],
+   "todo": [
+    "Catch the 8pm show with dinner at JBR",
+    "Watch from Bluewaters for a different angle"
+   ],
+   "tips": [
+    "Weekday evening = full family after work, fewer crowds"
+   ],
+   "status": "open",
+   "statusNote": "Per Gulf News DSF launch coverage.",
+   "sources": [
+    "https://gulfnews.com/uae/dubai/dubai-shopping-festival-kicks-off-today-45-days-of-deals-drone-shows-and-events-1.500770782"
+   ],
+   "isNew": true,
+   "areaId": "dubai-marina"
+  },
+  "house-of-wisdom": {
+   "id": "house-of-wisdom",
+   "name": "House of Wisdom",
+   "area": "Sharjah",
+   "neighborhood": "Al Juraina",
+   "category": "culture",
+   "summary": "Sharjah's striking futuristic library and cultural hub - free.",
+   "description": "A Foster + Partners library and cultural centre with a floating roof, book-robot, gardens and the Scroll monument. A relaxed, free stop for the Sharjah homecoming day.",
+   "duration": "morning",
+   "location": "Al Juraina 1, near University City, Sharjah. ~20 min from Heart of Sharjah by car.",
+   "link": null,
+   "practical": {
+    "bookAhead": false,
+    "fee": "Free",
+    "hours": "Mon-Thu 8am-8pm; Sat-Sun 10am-7pm; closed Friday (The National, Mar 2026)",
+    "note": "Older listings show longer hours; the 2026 source is most recent. Phone +971 6 594 0000.",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "culture",
+    "rest",
+    "chill",
+    "couple"
+   ],
+   "todo": [
+    "Browse the open-plan library and gardens",
+    "See the Scroll monument",
+    "Coffee in the cafe"
+   ],
+   "tips": [
+    "Fits Mon Dec 21 Sharjah day; closed Fridays"
+   ],
+   "status": "open",
+   "statusNote": "",
+   "sources": [
+    "https://www.thenationalnews.com/arts-culture/books/2026/03/27/10-of-the-uaes-most-striking-libraries-from-qasr-al-watan-to-house-of-wisdom"
+   ],
+   "isNew": true,
+   "areaId": "sharjah"
+  },
+  "sharjah-islamic-civilization": {
+   "id": "sharjah-islamic-civilization",
+   "name": "Sharjah Museum of Islamic Civilization",
+   "area": "Sharjah",
+   "neighborhood": "Corniche / Majarra",
+   "category": "culture",
+   "summary": "5,000+ objects across the Islamic world under a golden-mosaic dome.",
+   "description": "Housed in a restored souq building on the Sharjah corniche, the museum covers Islamic faith, science, art and trade, topped by a celebrated mosaic dome of the zodiac. Among the best museums in the UAE and very fitting for this family.",
+   "duration": "morning",
+   "location": "Corniche St, Majarra, Sharjah - walking distance from Heart of Sharjah.",
+   "link": null,
+   "practical": {
+    "bookAhead": false,
+    "fee": "AED 10 adult; AED 5 child (2-12); under 2 free",
+    "hours": "Sat-Thu 8am-8pm; Fri 4-8pm",
+    "note": "Secondary sources; SMA confirms the 8am-8pm / Fri 4-8pm pattern for its museums.",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "culture",
+    "family",
+    "couple"
+   ],
+   "todo": [
+    "See the Abu Bakr gallery of Islamic faith",
+    "Look up at the golden zodiac dome",
+    "Explore the science & technology gallery"
+   ],
+   "tips": [
+    "Do it first on Mon Dec 21, then walk to Heart of Sharjah"
+   ],
+   "status": "open",
+   "statusNote": "",
+   "sources": [
+    "https://whichmuseum.com/museum/sharjah-museum-of-islamic-civilization-24000/tickets-prices",
+    "https://www.bayut.com/mybayut/sharjah-museum-islamic-civilization-guide/",
+    "https://www.thenationalnews.com/arts-culture/art-design/2026/07/24/sharjah-islamic-civilisation-best-uae-musuems/",
+    "https://www.gulftoday.ae/news/2026/11/27/sharjah-museums-authority-marks-uaes-55th-eid-al-etihad-with-cultural-and-heritage-programmes"
+   ],
+   "isNew": true,
+   "areaId": "sharjah"
+  },
+  "al-fanar-al-seef": {
+   "id": "al-fanar-al-seef",
+   "name": "Al Fanar Restaurant (Al Seef)",
+   "area": "Dubai",
+   "neighborhood": "Al Seef, Bur Dubai",
+   "category": "food",
+   "summary": "Retro 1960s-Dubai Emirati restaurant - breakfast platters, machboos, luqaimat.",
+   "description": "A family-friendly Emirati restaurant styled after 1960s Dubai, in the MICHELIN Guide Dubai 2026 selection. Known for Emirati breakfast (chebab, balaleet, regag) and lentil shorbat adas.",
+   "duration": "evening",
+   "location": "Al Seef, Bur Dubai (other branches: Festival City, Al Barsha Pond Park; Yas Mall Abu Dhabi).",
+   "link": "https://www.alfanarrestaurant.com/",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Mid-range",
+    "hours": "Al Seef ~11am/12pm-11pm (Michelin listings vary; one says 9:30am)",
+    "note": "Confirm breakfast hours before planning a morning visit.",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "food",
+    "family",
+    "culture"
+   ],
+   "todo": [
+    "Order the Emirati breakfast platter or chicken machboos",
+    "Finish with luqaimat and karak"
+   ],
+   "tips": [
+    "Perfect after an Old Dubai/Al Seef stroll"
+   ],
+   "status": "open",
+   "statusNote": "",
+   "sources": [
+    "https://www.alfanarrestaurant.com/",
+    "https://guide.michelin.com/en/dubai-emirate/dubai/restaurant/al-fanar",
+    "https://www.visitdubai.com/articles/emirati-food-in-dubai"
+   ],
+   "isNew": true,
+   "areaId": "dubai-old"
+  },
+  "al-ustad-kebab": {
+   "id": "al-ustad-kebab",
+   "name": "Al Ustad Special Kebab",
+   "area": "Dubai",
+   "neighborhood": "Al Fahidi / Bur Dubai",
+   "category": "food",
+   "summary": "Legendary 1970s Iranian kebab house - banknotes on the walls, saffron rice, great value.",
+   "description": "A decades-old family-run Iranian kebab house near Al Fahidi, famous for its simple chelo kebabs and walls covered in visitors' currency and photos.",
+   "duration": "afternoon",
+   "location": "Al Musallah Rd, near Al Fahidi metro, Bur Dubai.",
+   "link": null,
+   "practical": {
+    "bookAhead": false,
+    "fee": "Budget",
+    "hours": "Sat-Thu 11am-1am; Fri 5:30pm-1am (verify Fridays)",
+    "note": "Phone +971 4 397 1933.",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "food",
+    "family"
+   ],
+   "todo": [
+    "Order the special kebab with saffron rice and grilled tomato"
+   ],
+   "tips": [
+    "Lunch stop on the Old Dubai day (closed Friday daytime)"
+   ],
+   "status": "open",
+   "statusNote": "",
+   "sources": [
+    "https://whatson.ae/2023/10/local-legend-al-ustad-special-kabab/",
+    "https://foodle.pro/restaurants/dubai/al-ustad-special-kebab",
+    "https://www.thenationalnews.com/uae/uae-portrait-of-a-nation-the-kebab-king-of-old-dubai-1.811563"
+   ],
+   "isNew": true,
+   "areaId": "dubai-old"
+  },
+  "bu-qtair": {
+   "id": "bu-qtair",
+   "name": "Bu Qtair",
+   "area": "Dubai",
+   "neighborhood": "Umm Suqeim fishing harbour",
+   "category": "food",
+   "summary": "Cash-only fish shack: fried catch-of-the-day with Keralan masala, paratha and dal.",
+   "description": "A no-frills Dubai institution by the Umm Suqeim fishing harbour serving fried fish and prawns in a Keralan spice rub, with paratha and dal. Queue, point, eat.",
+   "duration": "evening",
+   "location": "Near Umm Suqeim Fishing Harbour, Jumeirah. Taxi; limited parking.",
+   "link": null,
+   "practical": {
+    "bookAhead": false,
+    "fee": "Budget; CASH ONLY",
+    "hours": "~12pm-11:30pm (unverified)",
+    "note": "No parking facility per EazyDiner.",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "food",
+    "family",
+    "friends"
+   ],
+   "todo": [
+    "Pick fish/prawns by weight",
+    "Order paratha and dal"
+   ],
+   "tips": [
+    "Pairs with Souk Madinat (5 min away)",
+    "Bring cash"
+   ],
+   "status": "open",
+   "statusNote": "",
+   "sources": [
+    "https://www.thenationalnews.com/lifestyle/food/where-to-eat-in-umm-suqeim-dubai-plus-things-to-do-and-the-best-place-to-stay-1.924965",
+    "https://www.eazydiner.com/dubai/bu-qtair-umm-suqeim-jumeirah-630743"
+   ],
+   "isNew": true,
+   "areaId": "dubai-jumeirah"
+  },
+  "logma": {
+   "id": "logma",
+   "name": "Logma (Dubai Mall)",
+   "area": "Dubai",
+   "neighborhood": "Downtown Dubai",
+   "category": "food",
+   "summary": "Modern Khaleeji cafe - balaleet, luqaimat, karak - inside Dubai Mall.",
+   "description": "A contemporary Emirati/Khaleeji cafe in Dubai Mall, popular for balaleet (sweet saffron vermicelli with omelette), luqaimat and Arabic coffee. Easy add-on to the Dubai Mall/Burj day.",
+   "duration": "afternoon",
+   "location": "Third floor, The Dubai Mall, Downtown. Metro Burj Khalifa/Dubai Mall.",
+   "link": "https://thedubaimall.com/en/shop/logma",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Mid-range",
+    "hours": "~10am-midnight",
+    "note": "",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "food",
+    "family",
+    "chill"
+   ],
+   "todo": [
+    "Try balaleet and luqaimat",
+    "Karak or gahwa before the Burj"
+   ],
+   "tips": [
+    "Use as the pre-Burj snack stop on Dec 16"
+   ],
+   "status": "open",
+   "statusNote": "",
+   "sources": [
+    "https://thedubaimall.com/en/shop/logma",
+    "https://www.visitdubai.com/articles/emirati-food-in-dubai"
+   ],
+   "isNew": true,
+   "areaId": "dubai-downtown"
+  },
+  "calicut-paragon": {
+   "id": "calicut-paragon",
+   "name": "Calicut Paragon (Karama)",
+   "area": "Dubai",
+   "neighborhood": "Al Karama",
+   "category": "food",
+   "summary": "Dubai branch of the legendary Kozhikode restaurant - Malabar biryani and fish curries.",
+   "description": "The Dubai outpost of Paragon, the Kerala restaurant ranked among the world's most legendary by TasteAtlas (2023). Malabar biryani, appam and seafood curries; very family-friendly.",
+   "duration": "evening",
+   "location": "Mattar Al Rayar Building, Al Karama. Metro ADCB / BurJuman.",
+   "link": null,
+   "practical": {
+    "bookAhead": false,
+    "fee": "Budget-mid",
+    "hours": "Daily, opens early (6-7am or 11:30am per source) to ~midnight",
+    "note": "Phone +971 4 335 8700.",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "food",
+    "family"
+   ],
+   "todo": [
+    "Malabar chicken biryani",
+    "Kerala fish curry with appam"
+   ],
+   "tips": [
+    "Weekday family dinner out"
+   ],
+   "status": "open",
+   "statusNote": "",
+   "sources": [
+    "https://www.eazydiner.com/dubai/calicut-paragon-al-karama-bur-dubai-634574",
+    "https://www.propertyfinder.ae/blog/restaurants-in-karama/",
+    "https://thenationalnews.com/lifestyle/food/2023/06/26/kerala-restaurant-paragon-ranks-11th-in-worlds-most-legendary-list"
+   ],
+   "isNew": true,
+   "areaId": "dubai-jumeirah"
+  },
+  "karachi-darbar": {
+   "id": "karachi-darbar",
+   "name": "Karachi Darbar (Karama)",
+   "area": "Dubai",
+   "neighborhood": "Al Karama",
+   "category": "food",
+   "summary": "Long-running Pakistani chain - biryani, karahi, beef paya.",
+   "description": "A Dubai Pakistani institution with many branches; the Karama branch is a long-time favourite for biryani, karahi and paya at low prices. Complements Ravi's (already in the catalog).",
+   "duration": "evening",
+   "location": "Al Karama (several branches across Dubai).",
+   "link": null,
+   "practical": {
+    "bookAhead": false,
+    "fee": "Budget",
+    "hours": "Late-night (unverified)",
+    "note": "",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "food",
+    "family"
+   ],
+   "todo": [
+    "Chicken karahi and biryani",
+    "Paya for the adventurous"
+   ],
+   "tips": [
+    "Combine with Calicut Paragon for a Karama food crawl"
+   ],
+   "status": "open",
+   "statusNote": "Hours not verified.",
+   "sources": [
+    "https://www.propertyfinder.ae/blog/pakistani-restaurant-karama/",
+    "https://wheretoeatdubai.pages.dev/cuisines/pakistani"
+   ],
+   "isNew": true,
+   "areaId": "dubai-jumeirah"
+  },
+  "al-mrzab": {
+   "id": "al-mrzab",
+   "name": "Al Mrzab",
+   "area": "Abu Dhabi",
+   "neighborhood": "Airport Road",
+   "category": "food",
+   "summary": "Michelin Bib Gourmand Emirati & Kuwaiti home cooking - busy, cheap, excellent.",
+   "description": "A good-value Bib Gourmand favourite for traditional Emirati and Kuwaiti dishes. Busy dining room; waits are common.",
+   "duration": "evening",
+   "location": "Airport Road (Sheikh Rashid Bin Saeed St), Abu Dhabi - on the way to/from the Grand Mosque.",
+   "link": "https://guide.michelin.com/en/abu-dhabi-emirate/abu-dhabi/restaurant/al-mrzab",
+   "practical": {
+    "bookAhead": false,
+    "fee": "Budget ($)",
+    "hours": "Daily 7am-11pm",
+    "note": "No online booking; call +971 2 666 2333 or arrive early.",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "food",
+    "family",
+    "friends",
+    "culture"
+   ],
+   "todo": [
+    "Machboos, harees, Emirati breakfast"
+   ],
+   "tips": [
+    "Breakfast here before the Grand Mosque on Fri Dec 18"
+   ],
+   "status": "open",
+   "statusNote": "",
+   "sources": [
+    "https://guide.michelin.com/en/abu-dhabi-emirate/abu-dhabi/restaurant/al-mrzab"
+   ],
+   "isNew": true,
+   "areaId": "abu-dhabi"
+  },
+  "meylas": {
+   "id": "meylas",
+   "name": "Meylas",
+   "area": "Abu Dhabi",
+   "neighborhood": "Al Raha Beach",
+   "category": "food",
+   "summary": "Cheap, generous Emirati plates and one of Abu Dhabi's best Emirati breakfasts.",
+   "description": "A casual, Michelin-listed Emirati spot known for big portions, low prices and its Emirati breakfast.",
+   "duration": "morning",
+   "location": "Al Raha Beach, Abu Dhabi - on the Dubai side of the city, convenient on the drive in.",
+   "link": null,
+   "practical": {
+    "bookAhead": false,
+    "fee": "Budget ($)",
+    "hours": "Unverified",
+    "note": "",
+    "bookingUrl": ""
+   },
+   "tags": [
+    "food",
+    "family"
+   ],
+   "todo": [
+    "Emirati breakfast: chebab, balaleet, regag"
+   ],
+   "tips": [
+    "Stop on the way into Abu Dhabi on Thu Dec 17"
+   ],
+   "status": "open",
+   "statusNote": "Hours unverified.",
+   "sources": [
+    "https://guide.michelin.com/ae-az/en/best-of/best-arabic-restaurants-abu-dhabi",
+    "https://hotels.com/go/united-arab-emirates/best-local-restaurants-abu-dhabi"
+   ],
+   "isNew": true,
+   "areaId": "abu-dhabi"
+  },
+  "g-arrive": {
+   "id": "g-arrive",
+   "name": "Land at DXB & home",
+   "area": "Dubai",
+   "duration": "evening",
+   "tags": [
+    "family",
+    "rest"
+   ],
+   "description": "Arrive at Dubai International at 20:55 on QR1014 via Doha. Immigration and bags take about an hour, then home for a late bite with the family.",
+   "location": "Dubai International Airport → family home.",
+   "todo": [
+    "Collect bags",
+    "Buy a local SIM/eSIM at arrivals if needed",
+    "Late dinner at home"
+   ],
+   "photo": null,
+   "link": null,
+   "practical": {
+    "fee": null,
+    "bookAhead": false,
+    "note": null
+   },
+   "hidden": true
+  },
+  "g-farewell-dinner": {
+   "id": "g-farewell-dinner",
+   "name": "Farewell family dinner",
+   "area": "Dubai",
+   "duration": "evening",
+   "tags": [
+    "family",
+    "food"
+   ],
+   "description": "Last night together — pick everyone's favourite spot (or cook at home) and say goodbye properly.",
+   "location": "Dubai — decide together.",
+   "todo": [
+    "Pick the restaurant",
+    "Group photo"
+   ],
+   "photo": null,
+   "link": null,
+   "practical": {
+    "fee": null,
+    "bookAhead": false,
+    "note": null
+   },
+   "hidden": true
+  }
+ },
+ "areas": {},
+ "days": {
+  "2026-12-13": {
+   "title": "Arrive · welcome home",
+   "note": "Land DXB 20:55 (QR1014). Immigration + bags ≈ 1 hr; home by ~22:30. Nothing else planned.",
+   "evening": [
+    "g-arrive"
+   ]
+  },
+  "2026-12-14": {
+   "title": "Jet-lag day · Dubai Frame",
+   "note": "Montreal is 9 hrs behind — keep it gentle. Dubai Frame late afternoon (last entry ≈ 8:15pm) so the sky glass and sunset views overlap.",
+   "morning": [
+    "g-slow-morning"
+   ],
+   "afternoon": [
+    "dubai-frame"
+   ],
+   "evening": [
+    "g-family-dinner-home"
+   ]
+  },
+  "2026-12-15": {
+   "title": "Old Dubai, end to end",
+   "note": "Weekday, souks fully open. Al Fahidi Fort reopened Nov 26 (AED 25). Lunch at Al Ustad, then Shindagha (AED 50). Family meets us at Al Seef after work for dinner at Al Fanar.",
+   "morning": [
+    "al-fahidi-fort-museum",
+    "old-dubai"
+   ],
+   "afternoon": [
+    "al-ustad-kebab",
+    "al-shindagha-museum"
+   ],
+   "evening": [
+    "al-seef",
+    "al-fanar-al-seef"
+   ]
+  },
+  "2026-12-16": {
+   "title": "Downtown & Burj Khalifa",
+   "note": "Book At the Top for 7:30pm or later — cheaper non-peak and dad can join after work (sunset ≈ 5:31pm needs a 4:30pm prime slot, couple only). Watch the 6pm+ fountain shows first. Alserkal galleries open Tue–Sun.",
+   "morning": [
+    "alserkal"
+   ],
+   "afternoon": [
+    "dubai-mall",
+    "logma"
+   ],
+   "evening": [
+    "burj-khalifa"
+   ]
+  },
+  "2026-12-17": {
+   "title": "Abu Dhabi · Saadiyat museums",
+   "note": "Car day. Emirati breakfast at Meylas (Al Raha) on the way in. Guggenheim opened Dec 11 (AED 70). Saadiyat Museum Pass (AED 170) covers Louvre + Zayed National + Natural History — two museums is plenty for one day. Evening with friends at Sheikh Zayed Festival, Al Wathba (AED 10). Overnight in Abu Dhabi.",
+   "morning": [
+    "g-drive-adh",
+    "meylas"
+   ],
+   "afternoon": [
+    "guggenheim-abu-dhabi",
+    "louvre"
+   ],
+   "evening": [
+    "sheikh-zayed-festival",
+    "g-friends-dinner"
+   ]
+  },
+  "2026-12-18": {
+   "title": "Abu Dhabi · Qasr Al Hosn & Grand Mosque",
+   "note": "Friday. Breakfast at Al Mrzab, then Qasr Al Hosn (where the city began). Jumu'ah at the Grand Mosque ~12:45 (worshippers free), visitor tour from 2:30pm (AED 10, book). Corniche at sunset, drive home (~1.5 hrs).",
+   "morning": [
+    "al-mrzab",
+    "qasr-al-hosn"
+   ],
+   "afternoon": [
+    "grand-mosque"
+   ],
+   "evening": [
+    "corniche",
+    "g-drive-back"
+   ]
+  },
+  "2026-12-19": {
+   "title": "Hatta mountain day",
+   "note": "Whole family — weekend. Leave by 7:30am (≈1h45 drive). Kayak early before the dam gets busy. Hatta fireworks for 2026 aren't officially published — check Visit Hatta socials Dec 17–18; if none, head home for dinner. Hatta Glow Run (DSF) is also tonight if anyone wants to register.",
+   "morning": [
+    "hatta-kayak"
+   ],
+   "afternoon": [
+    "hatta-heritage"
+   ],
+   "evening": [
+    "hatta-fireworks"
+   ]
+  },
+  "2026-12-20": {
+   "title": "Miracle Garden & desert safari",
+   "note": "Whole family — weekend. Miracle Garden at the 9am opening (AED 100, 3-hr max). Home for lunch. Safari pickup ≈ 3pm, back ≈ 9pm — book a heritage-style safari (e.g. vintage Land Rover) for everyone. Bring jackets — desert nights are 10–15°C.",
+   "morning": [
+    "miracle-garden"
+   ],
+   "afternoon": [
+    "g-downtime"
+   ],
+   "evening": [
+    "desert-safari"
+   ]
+  },
+  "2026-12-21": {
+   "title": "Sharjah homecoming",
+   "note": "Weekday: Sharjah museums keep normal hours (Fridays they only open 4–8pm). Islamic Civilization (AED 10) → Heart of Sharjah (Bait Al Naboodah exhibition until end of Dec) → House of Wisdom (free). Dubai↔Sharjah traffic is brutal 5–8pm — stay for Al Majaz at sunset and drive back after 8.",
+   "morning": [
+    "sharjah-islamic-civilization",
+    "heart-sharjah"
+   ],
+   "afternoon": [
+    "house-of-wisdom"
+   ],
+   "evening": [
+    "al-majaz"
+   ]
+  },
+  "2026-12-22": {
+   "title": "Slow day · Global Village night",
+   "note": "Global Village opens 4pm; Tuesdays are families/couples/ladies only and weekday tickets are AED 25 — dad can join after work. Go at opening to beat the crowds; buy tickets online.",
+   "morning": [
+    "g-cafe-morning"
+   ],
+   "afternoon": [
+    "g-downtime"
+   ],
+   "evening": [
+    "global-village"
+   ]
+  },
+  "2026-12-23": {
+   "title": "Recharge · breakfast & hammam",
+   "note": "SMCCU cultural breakfast Wed 9am (AED 130, book ahead). Hammam afternoon — Talise Ottoman Spa's Wednesday Ladies Spa Day (AED 890) or a standard hammam; confirm the day when booking.",
+   "morning": [
+    "smccu-breakfast"
+   ],
+   "afternoon": [
+    "hammam-spa"
+   ],
+   "evening": [
+    "g-family-dinner-home"
+   ]
+  },
+  "2026-12-24": {
+   "title": "The story of the UAE",
+   "note": "Museum of the Future is closed until Q1 2027, and Expo City evenings are Christmas-themed (Winter City), so: Etihad Museum (where the UAE was signed into being, AED 25) → Mohammed bin Rashid Library (free, open till 9pm Thu) → Creek Harbour promenade at sunset. Malls will be very busy today.",
+   "morning": [
+    "etihad-museum"
+   ],
+   "afternoon": [
+    "mbr-library"
+   ],
+   "evening": [
+    "creek-harbour",
+    "g-family-dinner-out"
+   ]
+  },
+  "2026-12-25": {
+   "title": "Friday · Marina & drone show",
+   "note": "Public holiday crowds at malls — stay away from them. Slow morning, Jumu'ah, rest. Evening with the whole family: JBR/Marina walk and the free DSF drone show (8pm or 10pm). Bu Qtair (cash only) is a short drive for fried fish.",
+   "morning": [
+    "g-slow-morning"
+   ],
+   "afternoon": [
+    "g-downtime"
+   ],
+   "evening": [
+    "jbr-marina",
+    "dsf-drone-show"
+   ]
+  },
+  "2026-12-26": {
+   "title": "Last full day · gifts & farewell",
+   "note": "Weekend — whole family. Late brunch, then Gold & Spice Souqs for gifts to take to India (Saturday, all open). Pack tonight. Optional: Rahat Fateh Ali Khan, Coca-Cola Arena, 8pm (from AED 95).",
+   "morning": [
+    "g-brunch"
+   ],
+   "afternoon": [
+    "gold-spice-souq"
+   ],
+   "evening": [
+    "g-farewell-dinner"
+   ]
+  },
+  "2026-12-27": {
+   "title": "Fly 17:00",
+   "note": "Flight to India at 17:00 — leave home by ~13:30, at DXB 3 hrs before. Light breakfast, last bags.",
+   "morning": [
+    "g-brunch-pack"
+   ]
+  }
+ }
+}

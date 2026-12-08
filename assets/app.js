@@ -1,0 +1,980 @@
+/* UAE Trip Planner v2
+   Static app (GitHub Pages) + Firebase Realtime Database for live, shared state.
+   All trip content (places, area guides, day plan) lives in Firebase under plans/<room>/
+   so people and AI agents can change it without redeploying. data/seed.json is the
+   offline fallback and the self-heal source if the room is ever wiped.
+   Schema + agent rules: see AGENTS.md. */
+
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyA7soUnpicfi27MGv72jdkpqOKJgLDMEVc",
+  authDomain: "dubai-trip-planner.firebaseapp.com",
+  databaseURL: "https://dubai-trip-planner-default-rtdb.firebaseio.com",
+  projectId: "dubai-trip-planner",
+};
+const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
+
+/* ------------------------------------------------------------------ basics */
+const params = new URLSearchParams(location.search);
+const ROOM = (params.get("room") || "dubai-dec-2026").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64) || "dubai-dec-2026";
+const BASE = `plans/${ROOM}`;
+const CACHE_KEY = `uaeTrip2:${ROOM}`;
+const NAME_KEY = "uaeTrip2:name";
+const SLOTS = ["morning", "afternoon", "evening"];
+const SLOT_META = {
+  morning: { label: "Morning", hint: "until 1pm", color: "var(--morning)" },
+  afternoon: { label: "Afternoon", hint: "1 – 6pm", color: "var(--afternoon)" },
+  evening: { label: "Evening", hint: "after 6pm", color: "var(--evening)" },
+};
+const DURATION = { morning: "Morning", afternoon: "Afternoon", "half-day": "Half day", "full-day": "Full day", evening: "Evening", "1-2h": "1–2 hrs" };
+const WEIGHT = { "full-day": 3, "half-day": 2, morning: 1, afternoon: 1, evening: 1, "1-2h": 1 };
+const EMIRATE_ORDER = ["Dubai", "Abu Dhabi", "Sharjah", "Hatta", "Desert", "Al Ain", "Fujairah", "Ras Al Khaimah", "Umm Al Quwain", "Al Dhafra"];
+const AREA_GRAD = {
+  Dubai: ["#0e7468", "#22a593"], "Abu Dhabi": ["#a8671a", "#e0a64a"], Sharjah: ["#2f5fb3", "#5a92e6"], Hatta: ["#3f7d3a", "#73ad64"],
+  "Al Ain": ["#8a5a2b", "#c48d55"], Desert: ["#c2410c", "#f08a4b"], Fujairah: ["#0f6b8f", "#3ca3c9"], "Ras Al Khaimah": ["#6b4fb3", "#9e86e3"],
+  "Umm Al Quwain": ["#1f7a8c", "#58abba"], "Al Dhafra": ["#a16207", "#d9a23a"], _: ["#5b6170", "#8b91a0"],
+};
+const TAGS = ["family", "couple", "friends", "culture", "food", "adventure", "rest", "chill"];
+const AV_COLORS = ["#0e7468", "#c2410c", "#2f5fb3", "#6a54d1", "#b7791f", "#be185d", "#3f7d3a", "#0f6b8f"];
+const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = (u) => (typeof u === "string" && /^https?:\/\//i.test(u.trim()) ? u.trim() : "");
+const slug = (s) => String(s || "").toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-").slice(0, 48);
+const keyOf = (name) => slug(name) || "someone";
+const clone = (o) => JSON.parse(JSON.stringify(o ?? null));
+const arr = (v) => (Array.isArray(v) ? v.filter((x) => x != null) : v && typeof v === "object" ? Object.keys(v).sort((a, b) => a - b).map((k) => v[k]).filter((x) => x != null) : []);
+const hash = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
+const avColor = (name) => AV_COLORS[hash(keyOf(name)) % AV_COLORS.length];
+const initials = (name) => String(name || "?").trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
+const icon = (id, cls = "") => `<svg class="i ${cls}"><use href="#i-${id}"/></svg>`;
+
+function isoParts(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return { y, m, d, wd: dt.getUTCDay(), dt };
+}
+function addDays(iso, n) { const { dt } = isoParts(iso); dt.setUTCDate(dt.getUTCDate() + n); return dt.toISOString().slice(0, 10); }
+function diffDays(a, b) { return Math.round((isoParts(b).dt - isoParts(a).dt) / 864e5); }
+function localISO(tz) { return new Intl.DateTimeFormat("en-CA", tz ? { timeZone: tz } : {}).format(new Date()); }
+function dayLabel(iso, long) { const p = isoParts(iso); return long ? `${WD[p.wd]}, ${p.d} ${MON[p.m - 1]}` : `${WD[p.wd]} ${p.d}`; }
+function ago(t) {
+  if (!t) return "";
+  const s = Math.max(0, (Date.now() - t) / 1000);
+  if (s < 45) return "just now";
+  if (s < 3600) return `${Math.round(s / 60)}m ago`;
+  if (s < 86400) return `${Math.round(s / 3600)}h ago`;
+  if (s < 86400 * 7) return `${Math.round(s / 86400)}d ago`;
+  const d = new Date(t); return `${d.getDate()} ${MON[d.getMonth()]}`;
+}
+
+/* ------------------------------------------------------------------ state */
+const S = { meta: {}, trip: {}, catalog: {}, areas: {}, days: {}, bookings: {}, votes: {}, comments: {}, log: [], presence: {}, snapshots: null };
+const ui = {
+  view: (location.hash.replace("#", "") || "plan").split("/")[0],
+  drawer: null, galleryIdx: 0,
+  lib: { q: "", show: "all" }, libOpen: localStorage.getItem("uaeTrip2:lib") !== "0",
+  ex: { q: "", emirate: "", tag: "", show: "all" },
+  drag: null, me: localStorage.getItem(NAME_KEY) || "",
+};
+if (!["plan", "explore", "bookings", "activity"].includes(ui.view)) ui.view = "plan";
+
+let fb = null;           // { db, api }
+let mode = "connecting"; // connecting | live | offline | local
+let seedCache = null;
+
+async function loadSeed() {
+  if (seedCache) return seedCache;
+  const r = await fetch("data/seed.json", { cache: "no-cache" });
+  seedCache = await r.json();
+  return seedCache;
+}
+function saveCache() {
+  clearTimeout(saveCache.t);
+  saveCache.t = setTimeout(() => {
+    try {
+      const { meta, trip, catalog, areas, days, bookings, votes, comments } = S;
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ meta, trip, catalog, areas, days, bookings, votes, comments, savedAt: Date.now() }));
+    } catch (e) { /* quota — ignore */ }
+  }, 800);
+}
+
+/* ------------------------------------------------------------------ derived */
+const place = (id) => S.catalog[id] || null;
+function tripDates() {
+  const start = S.meta.startDate || "2026-12-13";
+  const end = S.meta.endDate || "2026-12-27";
+  const out = [];
+  for (let d = start; d <= end && out.length < 60; d = addDays(d, 1)) out.push(d);
+  return out;
+}
+function dayData(iso) {
+  const d = S.days[iso] || {};
+  return { title: d.title || "", note: d.note || "", hint: d.hint || "", morning: arr(d.morning), afternoon: arr(d.afternoon), evening: arr(d.evening) };
+}
+function placements(id) {
+  const out = [];
+  for (const iso of tripDates()) { const d = dayData(iso); for (const s of SLOTS) d[s].forEach((x, i) => { if (x === id) out.push({ date: iso, slot: s, idx: i }); }); }
+  return out;
+}
+function photosOf(p) {
+  if (!p) return [];
+  const list = arr(p.photos).map((x) => (typeof x === "string" ? { url: x } : x)).filter((x) => safeUrl(x && x.url));
+  if (safeUrl(p.photo) && !list.some((x) => x.url === p.photo || x.full === p.photo)) list.unshift({ url: p.photo });
+  return list;
+}
+const cover = (p) => (photosOf(p)[0] || {}).url || "";
+function needsBooking(p) { return !!(p && p.practical && (p.practical.bookAhead === true || p.practical.bookAhead === "true")); }
+function bookingOf(id) { return S.bookings[id] || { status: "todo" }; }
+function likesOf(id) { const v = S.votes[id] || {}; return Object.keys(v).filter((k) => v[k]).map((k) => (typeof v[k] === "string" ? v[k] : k)); }
+function meLikes(id) { const v = S.votes[id] || {}; return !!v[keyOf(ui.me)]; }
+function visiblePlaces() { return Object.values(S.catalog).filter((p) => p && p.id && !p.hidden); }
+function blocks() { return Object.values(S.catalog).filter((p) => p && p.id && p.hidden).sort((a, b) => a.name.localeCompare(b.name)); }
+function emirateRank(a) { const i = EMIRATE_ORDER.indexOf(a); return i < 0 ? 99 : i; }
+function areaGuideFor(p) {
+  if (!p) return null;
+  if (p.areaId && S.areas[p.areaId]) return S.areas[p.areaId];
+  return null;
+}
+function pace(iso) {
+  const d = dayData(iso);
+  let w = 0;
+  for (const s of SLOTS) for (const id of d[s]) { const p = place(id); if (!p) continue; if (p.hidden && (p.tags || []).some((t) => t === "rest" || t === "chill")) continue; w += WEIGHT[p.duration] || 1; }
+  if (w <= 2) return { cls: "easy", label: "Easy", n: Math.max(1, w ? 1 : 0) };
+  if (w <= 4) return { cls: "balanced", label: "Balanced", n: 2 };
+  return { cls: "full", label: "Full", n: 3 };
+}
+function dayHints(iso) {
+  const t = S.trip || {}; const p = isoParts(iso); const out = [];
+  const fl = t.flights || {};
+  if (fl.arrive && fl.arrive.date === iso) out.push({ cls: "accent", icon: "plane", text: fl.arrive.label || "Arrival" });
+  if (fl.depart && fl.depart.date === iso) out.push({ cls: "accent", icon: "plane", text: fl.depart.label || "Departure" });
+  const wh = (t.weekdayHints || {})[p.wd];
+  if (wh) out.push({ cls: p.wd === 0 || p.wd === 6 ? "accent" : "", text: wh });
+  const dh = dayData(iso).hint;
+  if (dh) out.push({ cls: "sand", text: dh });
+  return out;
+}
+function routeUrl(iso) {
+  const d = dayData(iso);
+  const pts = [];
+  for (const s of SLOTS) for (const id of d[s]) { const p = place(id); if (p && !p.hidden && p.geo && isFinite(p.geo.lat) && isFinite(p.geo.lng)) pts.push(`${p.geo.lat},${p.geo.lng}`); }
+  const uniq = pts.filter((x, i) => pts.indexOf(x) === i);
+  if (!uniq.length) return "";
+  if (uniq.length === 1) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(uniq[0])}`;
+  return `https://www.google.com/maps/dir/${uniq.map(encodeURIComponent).join("/")}`;
+}
+function mapsUrl(p) {
+  if (safeUrl(p.mapsUrl)) return p.mapsUrl;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name + ", " + (p.neighborhood || p.area || "") + ", UAE")}`;
+}
+function countdown() {
+  const t = S.trip || {}; const dates = tripDates();
+  const today = localISO(); const todayDxb = localISO("Asia/Dubai");
+  const outbound = (t.flights && t.flights.outbound && t.flights.outbound.date) || addDays(dates[0], -1);
+  if (todayDxb >= dates[0] && todayDxb <= dates[dates.length - 1]) return `Day ${diffDays(dates[0], todayDxb) + 1} of ${dates.length}`;
+  if (today < outbound) { const n = diffDays(today, outbound); return n === 1 ? "Flying tomorrow" : `Flying in ${n} days`; }
+  if (today === outbound) return "Flying today";
+  if (today < dates[0]) return "In transit";
+  return "Trip complete";
+}
+
+/* ------------------------------------------------------------------ writes */
+const me = () => ui.me || "Someone";
+function setPathLocal(obj, path, val) {
+  const ks = path.split("/"); let o = obj;
+  for (let i = 0; i < ks.length - 1; i++) { if (o[ks[i]] == null || typeof o[ks[i]] !== "object") o[ks[i]] = {}; o = o[ks[i]]; }
+  if (val === null) delete o[ks[ks.length - 1]]; else o[ks[ks.length - 1]] = val;
+}
+async function patch(paths, logText, logRef) {
+  const stamp = { "meta/updatedAt": fb ? fb.api.serverTimestamp() : Date.now(), "meta/updatedBy": me() };
+  if (fb) {
+    try { await fb.api.update(fb.api.ref(fb.db, BASE), { ...paths, ...stamp }); }
+    catch (e) { toast("Couldn't save — " + (e.code || e.message)); return false; }
+  } else {
+    for (const [k, v] of Object.entries(paths)) setPathLocal(S, k, clone(v));
+    S.meta.updatedAt = Date.now(); S.meta.updatedBy = me(); saveCache(); scheduleRender();
+  }
+  if (logText) addLog(logText, logRef);
+  return true;
+}
+async function daysTxn(fn, logText, logRef) {
+  const apply = (cur) => {
+    const d = clone(cur || {});
+    for (const iso of Object.keys(d)) for (const s of SLOTS) if (d[iso] && d[iso][s] != null) d[iso][s] = arr(d[iso][s]);
+    const r = fn(d);
+    return r === undefined ? d : r;
+  };
+  if (fb) {
+    try {
+      await fb.api.runTransaction(fb.api.ref(fb.db, `${BASE}/days`), (cur) => (cur == null && !Object.keys(S.days).length ? cur : apply(cur == null ? S.days : cur)));
+      fb.api.update(fb.api.ref(fb.db, `${BASE}/meta`), { updatedAt: fb.api.serverTimestamp(), updatedBy: me() });
+    } catch (e) { toast("Couldn't save — " + (e.code || e.message)); return; }
+  } else {
+    S.days = apply(S.days); S.meta.updatedAt = Date.now(); S.meta.updatedBy = me(); saveCache(); scheduleRender();
+  }
+  if (logText) addLog(logText, logRef);
+}
+function addLog(text, ref) {
+  const entry = { at: fb ? fb.api.serverTimestamp() : Date.now(), by: me(), kind: "human", text };
+  if (ref) entry.ref = ref;
+  if (fb) fb.api.push(fb.api.ref(fb.db, `${BASE}/log`), entry).catch(() => {});
+  else { S.log.push(entry); scheduleRender(); }
+}
+const slotName = (iso, slot) => `${dayLabel(iso)} · ${SLOT_META[slot].label.toLowerCase()}`;
+function moveItem(id, from, to, idx) {
+  const p = place(id); if (!p) return;
+  daysTxn((d) => {
+    d[to.date] = d[to.date] || {};
+    let fromIdx = -1;
+    if (from) {
+      d[from.date] = d[from.date] || {};
+      const a = arr(d[from.date][from.slot]);
+      fromIdx = a[from.idx] === id ? from.idx : a.indexOf(id);
+      if (fromIdx >= 0) a.splice(fromIdx, 1);
+      d[from.date][from.slot] = a;
+    }
+    const t = arr(d[to.date][to.slot]);
+    let i = idx == null ? t.length : idx;
+    if (from && from.date === to.date && from.slot === to.slot && fromIdx >= 0 && fromIdx < i) i--;
+    t.splice(Math.max(0, Math.min(i, t.length)), 0, id);
+    d[to.date][to.slot] = t;
+  }, from ? (from.date === to.date && from.slot === to.slot ? null : `moved ${p.name} to ${slotName(to.date, to.slot)}`) : `added ${p.name} to ${slotName(to.date, to.slot)}`, id);
+}
+function removeItem(id, date, slot, idx) {
+  const p = place(id);
+  daysTxn((d) => {
+    if (!d[date]) return;
+    const a = arr(d[date][slot]);
+    const i = a[idx] === id ? idx : a.indexOf(id);
+    if (i >= 0) a.splice(i, 1);
+    d[date][slot] = a;
+  }, `removed ${p ? p.name : id} from ${slotName(date, slot)}`, id);
+  toast(`Removed ${p ? p.name : "item"}`, "Undo", () => moveItem(id, null, { date, slot }, idx));
+}
+const noteTimers = {};
+function saveDayField(iso, field, value) {
+  clearTimeout(noteTimers[iso + field]);
+  noteTimers[iso + field] = setTimeout(() => patch({ [`days/${iso}/${field}`]: value || null }), 650);
+}
+
+/* ------------------------------------------------------------------ rendering */
+let renderQueued = false;
+function scheduleRender() {
+  if (renderQueued) return;
+  renderQueued = true;
+  requestAnimationFrame(() => { renderQueued = false; if (ui.drag) { scheduleRender.pending = true; return; } render(); });
+}
+function thumb(p, cls = "th") {
+  const g = AREA_GRAD[p && !p.hidden ? p.area : "_"] || AREA_GRAD._;
+  const url = cover(p);
+  const ini = p ? (p.hidden ? initials(p.name).slice(0, 1) : initials(p.name)) : "?";
+  return `<div class="${cls} ph" style="background-image:linear-gradient(135deg,${g[0]},${g[1]})">${ini}${url ? `<img src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" style="position:absolute;inset:0">` : ""}</div>`;
+}
+function avatar(name, extra = "") { return `<span class="av ${extra}" style="background:${avColor(name)}" title="${esc(name)}">${esc(initials(name))}</span>`; }
+function statusChip(p) {
+  if (!p) return "";
+  if (p.status === "closed") return `<span class="chip bad">Closed</span>`;
+  if (p.status === "check") return `<span class="chip warn">Check</span>`;
+  return "";
+}
+function bookChip(p) {
+  if (!needsBooking(p)) return "";
+  const b = bookingOf(p.id).status;
+  if (b === "booked") return `<span class="chip ok">${icon("check")}Booked</span>`;
+  if (b === "skip") return "";
+  return `<span class="chip sand">Book</span>`;
+}
+
+function render() {
+  const main = $("#main");
+  // preserve focus + scroll positions across re-render
+  const ae = document.activeElement;
+  const fk = ae && ae.dataset && ae.dataset.fk ? { k: ae.dataset.fk, v: ae.value, s: ae.selectionStart, e: ae.selectionEnd } : null;
+  const scrolls = $$(".lib-list,.areas,.dr-scroll").map((el) => ({ sel: el.className.split(" ")[0], t: el.scrollTop, l: el.scrollLeft }));
+
+  renderChrome();
+  if (ui.view === "plan") main.innerHTML = renderPlan();
+  else if (ui.view === "explore") main.innerHTML = renderExplore();
+  else if (ui.view === "bookings") main.innerHTML = renderBookings();
+  else main.innerHTML = renderActivity();
+  if (ui.drawer) renderDrawer();
+
+  for (const s of scrolls) { const el = $("." + s.sel); if (el) { el.scrollTop = s.t; el.scrollLeft = s.l; } }
+  if (fk) {
+    const el = $(`[data-fk="${CSS.escape(fk.k)}"]`);
+    if (el) { el.value = fk.v; el.focus(); try { el.setSelectionRange(fk.s, fk.e); } catch (e) {} }
+  }
+  $("#app").classList.remove("booting");
+}
+
+function renderChrome() {
+  const t = S.trip || {};
+  const dates = tripDates();
+  $("#tripTitle").textContent = t.title || "UAE Trip";
+  $("#tripSub").textContent = t.subtitle || `${dayLabel(dates[0], true)} – ${dayLabel(dates[dates.length - 1], true)}`;
+  $("#countdown").textContent = countdown();
+  for (const b of $$("[data-view]")) b.classList.toggle("on", b.dataset.view === ui.view);
+  const todo = bookingRows().filter((r) => r.status === "todo").length;
+  const bb = $("#bookBadge"); bb.hidden = !todo; bb.textContent = todo;
+  let mb = $("#bottomTabs [data-view=bookings] .badge");
+  if (!mb) { mb = document.createElement("span"); mb.className = "badge"; $("#bottomTabs [data-view=bookings]").appendChild(mb); }
+  mb.hidden = !todo; mb.textContent = todo;
+  // presence
+  const now = Date.now(); const seen = {};
+  for (const v of Object.values(S.presence || {})) { if (!v || !v.name) continue; if (v.at && now - v.at > 20 * 60e3) continue; seen[keyOf(v.name)] = v.name; }
+  $("#presence").innerHTML = Object.values(seen).filter((n) => keyOf(n) !== keyOf(ui.me)).slice(0, 5).map((n) => avatar(n, "live")).join("");
+  $("#meBtn").innerHTML = ui.me ? `${avatar(ui.me)}<span class="nm">${esc(ui.me)}</span>` : `<span class="nm">Set name</span>`;
+  const sb = $("#syncBtn");
+  sb.className = "sync " + (mode === "live" ? "live" : mode === "local" ? "err" : "off");
+  $("#syncText").textContent = mode === "live" ? "Live" : mode === "local" ? "Local only" : mode === "offline" ? "Reconnecting" : "Connecting";
+  sb.title = mode === "live" ? `Live — synced with everyone in room “${ROOM}”` : mode === "local" ? "Can't reach the shared database. Changes stay on this device." : "Trying to reach the shared database…";
+}
+
+/* ---------- plan ---------- */
+function renderPlan() {
+  const dates = tripDates();
+  const planned = new Set();
+  for (const iso of dates) { const d = dayData(iso); for (const s of SLOTS) d[s].forEach((id) => { const p = place(id); if (p && !p.hidden) planned.add(id); }); }
+  const lastBy = S.meta.updatedBy ? ` · last edit by ${esc(S.meta.updatedBy)} ${ago(S.meta.updatedAt)}` : "";
+  return `
+  <div class="view-head">
+    <div><h1>Itinerary</h1><p>${dates.length} days · ${planned.size} places planned${lastBy}</p></div>
+    <span class="spacer"></span>
+    <button class="btn ghost sm lib-toggle" data-act="toggle-lib">${icon("panel", "sm")}${ui.libOpen ? "Hide places" : "Show places"}</button>
+    <button class="btn sm" data-act="new-place">${icon("plus", "sm")}New place</button>
+  </div>
+  <div class="plan ${ui.libOpen ? "" : "no-lib"}">
+    ${ui.libOpen ? renderLib() : ""}
+    <section>
+      ${renderStrip(dates)}
+      <div class="days">${dates.map((iso, i) => renderDay(iso, i)).join("")}</div>
+    </section>
+  </div>`;
+}
+function renderStrip(dates) {
+  const today = localISO("Asia/Dubai");
+  return `<div class="strip">${dates.map((iso) => {
+    const p = isoParts(iso); const d = dayData(iso);
+    const we = p.wd === 0 || p.wd === 6;
+    return `<button class="sd ${we ? "we" : ""} ${iso === today ? "today" : ""}" data-act="goto-day" data-date="${iso}" title="${esc(dayLabel(iso, true))}${d.title ? " — " + esc(d.title) : ""}">
+      <span class="w">${WD[p.wd]}</span><span class="n">${p.d}</span>
+      <span class="dots"><i class="${d.morning.length ? "m" : ""}"></i><i class="${d.afternoon.length ? "a" : ""}"></i><i class="${d.evening.length ? "e" : ""}"></i></span></button>`;
+  }).join("")}</div>`;
+}
+function renderDay(iso, i) {
+  const p = isoParts(iso); const d = dayData(iso); const pc = pace(iso);
+  const we = p.wd === 0 || p.wd === 6; const today = iso === localISO("Asia/Dubai");
+  const hints = dayHints(iso).map((h) => `<span class="chip ${h.cls}">${h.icon ? icon(h.icon) : ""}${esc(h.text)}</span>`).join("");
+  const toBook = SLOTS.flatMap((s) => d[s]).map(place).filter((x) => x && needsBooking(x) && bookingOf(x.id).status === "todo");
+  const route = routeUrl(iso);
+  return `<article class="day ${we ? "we" : ""} ${today ? "today" : ""}" id="day-${iso}">
+    <div class="dcol"><div class="w">${WD[p.wd]}</div><div class="n">${p.d}</div><div class="m">${MON[p.m - 1]}</div><div class="dn">Day ${i + 1}</div></div>
+    <div class="dmain">
+      <div class="dtop">
+        <input class="dtitle" data-fk="title:${iso}" data-date="${iso}" value="${esc(d.title)}" placeholder="Name this day…" maxlength="80" aria-label="Day title">
+        <div class="dchips">${hints}
+          <span class="pace ${pc.cls}" title="Pace"><span class="bar">${[0, 1, 2].map((k) => `<i class="${k < pc.n ? "f" : ""}"></i>`).join("")}</span>${pc.label}</span>
+        </div>
+      </div>
+      <div class="slots">${SLOTS.map((s) => renderSlot(iso, s, d[s])).join("")}</div>
+      <textarea class="dnote" data-fk="note:${iso}" data-date="${iso}" rows="1" placeholder="Notes, timings, who's joining…">${esc(d.note)}</textarea>
+      <div class="dfoot">
+        ${route ? `<a href="${esc(route)}" target="_blank" rel="noopener">${icon("route", "sm")}Route in Google Maps</a>` : ""}
+        ${toBook.length ? `<button data-act="view" data-view="bookings">${icon("ticket", "sm")}<span style="color:var(--sand)">${toBook.length} to book</span></button>` : ""}
+      </div>
+    </div>
+  </article>`;
+}
+function renderSlot(iso, slot, ids) {
+  const m = SLOT_META[slot];
+  return `<div class="slot" data-drop="1" data-date="${iso}" data-slot="${slot}">
+    <div class="slot-h"><span class="d" style="background:${m.color}"></span>${m.label}<span class="t">${m.hint}</span>
+      <button class="add" data-act="pick" data-date="${iso}" data-slot="${slot}" title="Add to ${m.label.toLowerCase()}">${icon("plus", "sm")}</button></div>
+    ${ids.length ? ids.map((id, idx) => renderItem(id, iso, slot, idx)).join("") : `<div class="slot-empty" data-act="pick" data-date="${iso}" data-slot="${slot}">Drop a place or tap +</div>`}
+  </div>`;
+}
+function renderItem(id, iso, slot, idx) {
+  const p = place(id);
+  if (!p) return `<div class="item closed" data-id="${esc(id)}"><div class="tx"><div class="nm">Unknown: ${esc(id)}</div></div><button class="rm" data-act="rm" data-id="${esc(id)}" data-date="${iso}" data-slot="${slot}" data-idx="${idx}" title="Remove">${icon("x", "sm")}</button></div>`;
+  const meta = p.hidden ? "" : `<div class="mt">${esc(p.neighborhood || p.area)} · ${esc(DURATION[p.duration] || p.duration || "")} ${bookChip(p)} ${statusChip(p)}</div>`;
+  return `<div class="item ${p.hidden ? "block" : ""} ${p.status === "closed" ? "closed" : ""}" draggable="true" data-act="open" data-id="${esc(id)}" data-date="${iso}" data-slot="${slot}" data-idx="${idx}">
+    ${thumb(p)}<div class="tx"><div class="nm">${esc(p.name)}</div>${meta}</div>
+    <button class="rm" data-act="rm" data-id="${esc(id)}" data-date="${iso}" data-slot="${slot}" data-idx="${idx}" title="Remove from day">${icon("x", "sm")}</button>
+  </div>`;
+}
+function renderLib() {
+  return `<aside class="lib">
+    <div class="lib-head">
+      <h2>Places <span class="muted">${visiblePlaces().length}</span></h2>
+      <label class="search">${icon("search", "sm")}<input data-fk="libq" id="libq" placeholder="Search places, areas, vibes…" value="${esc(ui.lib.q)}" autocomplete="off"></label>
+      <div class="seg">${[["all", "All"], ["unplanned", "Not in plan"], ["liked", "Liked"]].map(([k, l]) => `<button data-act="lib-show" data-k="${k}" class="${ui.lib.show === k ? "on" : ""}">${l}</button>`).join("")}</div>
+    </div>
+    <div class="lib-list">${renderLibList()}</div>
+    <div class="lib-foot">${icon("grip", "sm")}Drag onto a day, or click to open</div>
+  </aside>`;
+}
+function matchQ(p, q) {
+  if (!q) return true;
+  const hay = [p.name, p.area, p.neighborhood, p.category, p.summary, (p.tags || []).join(" ")].join(" ").toLowerCase();
+  return q.toLowerCase().split(/\s+/).every((w) => hay.includes(w));
+}
+function renderLibList() {
+  const q = ui.lib.q.trim();
+  let list = visiblePlaces().filter((p) => matchQ(p, q));
+  if (ui.lib.show === "unplanned") list = list.filter((p) => !placements(p.id).length);
+  if (ui.lib.show === "liked") list = list.filter((p) => likesOf(p.id).length);
+  list.sort((a, b) => emirateRank(a.area) - emirateRank(b.area) || a.name.localeCompare(b.name));
+  let html = "";
+  if (!q && ui.lib.show === "all") {
+    html += `<div class="lib-group">Quick blocks</div><div class="blocks">${blocks().map((b) => `<span class="block-chip" draggable="true" data-act="open" data-id="${esc(b.id)}" title="${esc(b.description || "")}">${esc(b.name)}</span>`).join("")}</div>`;
+  }
+  let cur = null;
+  for (const p of list) {
+    if (p.area !== cur) { cur = p.area; html += `<div class="lib-group">${esc(cur)}</div>`; }
+    const pl = placements(p.id); const lk = likesOf(p.id).length;
+    html += `<div class="lrow" draggable="true" data-act="open" data-id="${esc(p.id)}">
+      ${thumb(p)}<div class="tx"><div class="nm">${esc(p.name)}</div>
+      <div class="mt">${pl.length ? `<span class="used">${esc(dayLabel(pl[0].date))}</span> · ` : ""}${esc(DURATION[p.duration] || "")}${lk ? ` · ♥ ${lk}` : ""}${p.status === "closed" ? ` · <span style="color:var(--bad)">closed</span>` : ""}</div></div>
+      <button class="iconbtn add" data-act="add-to" data-id="${esc(p.id)}" title="Add to a day">${icon("plus", "sm")}</button></div>`;
+  }
+  if (!list.length) html += `<div class="empty" style="margin:8px">Nothing matches.</div>`;
+  return html;
+}
+
+/* ---------- explore ---------- */
+function exploreList() {
+  const f = ui.ex;
+  let list = visiblePlaces().filter((p) => matchQ(p, f.q.trim()));
+  if (f.emirate) list = list.filter((p) => p.area === f.emirate);
+  if (f.tag) list = list.filter((p) => (p.tags || []).includes(f.tag));
+  if (f.show === "unplanned") list = list.filter((p) => !placements(p.id).length);
+  if (f.show === "planned") list = list.filter((p) => placements(p.id).length);
+  if (f.show === "liked") list = list.filter((p) => likesOf(p.id).length);
+  if (f.show === "book") list = list.filter(needsBooking);
+  if (f.show === "new") list = list.filter((p) => p.isNew);
+  return list.sort((a, b) => emirateRank(a.area) - emirateRank(b.area) || likesOf(b.id).length - likesOf(a.id).length || a.name.localeCompare(b.name));
+}
+function renderExplore() {
+  const areas = Object.values(S.areas || {}).filter((a) => a && a.id).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+  const counts = {}; for (const p of visiblePlaces()) if (p.areaId) counts[p.areaId] = (counts[p.areaId] || 0) + 1;
+  const emirates = [...new Set(visiblePlaces().map((p) => p.area))].sort((a, b) => emirateRank(a) - emirateRank(b));
+  return `
+  <div class="view-head"><div><h1>Explore</h1><p>Area guides and every place on the shortlist. Heart what you want — it helps the plan.</p></div>
+    <span class="spacer"></span><button class="btn sm" data-act="new-place">${icon("plus", "sm")}New place</button></div>
+  ${areas.length ? `<div class="areas">${areas.map((a) => {
+    const ph = photosOf(a)[0];
+    const g = AREA_GRAD[a.emirate] || AREA_GRAD._;
+    return `<button class="area" data-act="area" data-id="${esc(a.id)}" style="background:linear-gradient(135deg,${g[0]},${g[1]})">
+      ${ph ? `<img class="bgimg" src="${esc(ph.url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
+      ${counts[a.id] ? `<span class="cnt">${counts[a.id]} places</span>` : ""}
+      <span class="lbl"><span class="em">${esc(a.emirate || "")}</span><div class="an">${esc(a.name)}</div><div class="tg">${esc(a.tagline || "")}</div></span></button>`;
+  }).join("")}</div>` : ""}
+  <div class="filters">
+    <label class="search">${icon("search", "sm")}<input data-fk="exq" id="exq" placeholder="Search…" value="${esc(ui.ex.q)}" autocomplete="off"></label>
+    <select class="select" data-ex="emirate"><option value="">All areas</option>${emirates.map((e) => `<option ${ui.ex.emirate === e ? "selected" : ""}>${esc(e)}</option>`).join("")}</select>
+    <select class="select" data-ex="tag"><option value="">Any vibe</option>${TAGS.map((t) => `<option value="${t}" ${ui.ex.tag === t ? "selected" : ""}>${t[0].toUpperCase() + t.slice(1)}</option>`).join("")}</select>
+    <select class="select" data-ex="show">${[["all", "Everything"], ["unplanned", "Not in plan"], ["planned", "In the plan"], ["liked", "Liked"], ["book", "Needs booking"], ["new", "Newly added"]].map(([k, l]) => `<option value="${k}" ${ui.ex.show === k ? "selected" : ""}>${l}</option>`).join("")}</select>
+  </div>
+  <div class="grid" id="exgrid">${renderExGrid()}</div>`;
+}
+function renderExGrid() {
+  const list = exploreList();
+  if (!list.length) return `<div class="empty" style="grid-column:1/-1">No places match these filters.</div>`;
+  return list.map((p) => {
+    const pl = placements(p.id); const lk = likesOf(p.id); const mine = meLikes(p.id);
+    return `<article class="pcard" data-act="open" data-id="${esc(p.id)}" style="position:relative">
+      ${thumb(p)}
+      <div class="ov">${p.status === "closed" ? `<span class="chip bad">Closed</span>` : ""}${pl.length ? `<span class="chip accent">${esc(dayLabel(pl[0].date))}</span>` : ""}${p.isNew ? `<span class="chip">New</span>` : ""}</div>
+      <div class="bd"><div class="nm">${esc(p.name)}</div><div class="sm">${esc(p.summary || p.description || "")}</div>
+      <div class="ft"><span class="chip">${esc(p.neighborhood || p.area)}</span><span class="chip">${esc(DURATION[p.duration] || "")}</span>${bookChip(p)}
+      <button class="likes ${mine ? "on" : ""}" data-act="like" data-id="${esc(p.id)}" title="${esc(lk.join(", ") || "Like")}">${icon("heart")}${lk.length || ""}</button></div></div>
+    </article>`;
+  }).join("");
+}
+
+/* ---------- bookings ---------- */
+function bookingRows() {
+  const rows = []; const seen = new Set();
+  for (const iso of tripDates()) {
+    const d = dayData(iso);
+    for (const s of SLOTS) for (const id of d[s]) {
+      const p = place(id);
+      if (!p || p.hidden || seen.has(id)) continue;
+      if (!needsBooking(p) && !S.bookings[id]) continue;
+      seen.add(id);
+      const b = bookingOf(id);
+      rows.push({ p, date: iso, slot: s, status: b.status || "todo", ref: b.ref || "", by: b.by || "", at: b.at });
+    }
+  }
+  return rows;
+}
+function renderBookings() {
+  const rows = bookingRows();
+  const today = localISO("Asia/Dubai");
+  const n = (st) => rows.filter((r) => r.status === st).length;
+  return `
+  <div class="view-head"><div><h1>Bookings</h1><p>Everything in the plan that needs a ticket or a slot. Mark it booked and paste the reference so everyone can see.</p></div></div>
+  <div class="stats">
+    <div class="stat sand"><div class="v">${n("todo")}</div><div class="l">To book</div></div>
+    <div class="stat ok"><div class="v">${n("booked")}</div><div class="l">Booked</div></div>
+    <div class="stat"><div class="v">${n("skip")}</div><div class="l">Not needed</div></div>
+  </div>
+  ${rows.length ? `<div class="btable">
+    <div class="brow hd"><div>When</div><div>Place</div><div>Price</div><div>Status</div><div>Reference / notes</div></div>
+    ${rows.map((r) => {
+      const days = diffDays(today, r.date);
+      const urgent = r.status === "todo" && days <= 4;
+      const url = safeUrl(r.p.practical && r.p.practical.bookingUrl) || safeUrl(r.p.link);
+      return `<div class="brow">
+        <div class="when">${esc(dayLabel(r.date))}<span>${SLOT_META[r.slot].label}${urgent ? ` · <span class="urgent">${days <= 0 ? "today" : days + "d left"}</span>` : ""}</span></div>
+        <div class="what" data-act="open" data-id="${esc(r.p.id)}">${thumb(r.p)}<div><div class="nm">${esc(r.p.name)}</div><div class="mt">${esc((r.p.practical && r.p.practical.note) ? r.p.practical.note.slice(0, 90) : r.p.area)}</div></div></div>
+        <div class="fee">${esc((r.p.practical && r.p.practical.fee) || "—")}${url ? `<br><a href="${esc(url)}" target="_blank" rel="noopener" style="font-size:12.5px;font-weight:650">Book ${icon("ext", "sm")}</a>` : ""}</div>
+        <div class="status">${[["todo", "To book"], ["booked", "Booked"], ["skip", "Not needed"]].map(([k, l]) => `<button class="${k} ${r.status === k ? "on" : ""}" data-act="book" data-id="${esc(r.p.id)}" data-k="${k}">${l}</button>`).join("")}</div>
+        <input class="ref" data-fk="ref:${esc(r.p.id)}" data-id="${esc(r.p.id)}" value="${esc(r.ref)}" placeholder="${r.status === "booked" ? "Confirmation #, time…" : "Notes"}">
+      </div>`;
+    }).join("")}</div>` : `<div class="empty">Nothing in the plan needs booking yet.</div>`}`;
+}
+
+/* ---------- activity ---------- */
+function renderActivity() {
+  const t = S.trip || {};
+  const log = S.log.slice().sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, 120);
+  const fl = t.flights || {};
+  const share = location.origin + location.pathname + (ROOM !== "dubai-dec-2026" ? `?room=${ROOM}` : "");
+  const snaps = S.snapshots ? Object.entries(S.snapshots).map(([k, v]) => ({ k, ...v })).sort((a, b) => (b.at || 0) - (a.at || 0)) : null;
+  return `
+  <div class="view-head"><div><h1>Activity</h1><p>What changed, who changed it, and the ground rules every planner — human or AI — follows.</p></div></div>
+  <div class="act">
+    <div class="card"><h2>${icon("pulse")}Recent changes</h2>
+      <div class="feed">${log.length ? log.map((e) => {
+        const agent = e.kind === "agent";
+        return `<div class="ev">${agent ? `<span class="av agent">${icon("spark", "sm")}</span>` : avatar(e.by || "?")}
+          <div><div class="t"><b>${esc(e.by || "Someone")}</b> ${esc(e.text || "")}</div>
+          <div class="m">${agent ? `<span class="chip agent" style="height:18px;font-size:10.5px">AI agent</span>` : ""}${esc(ago(e.at))}${e.ref && place(e.ref) ? ` · <button data-act="open" data-id="${esc(e.ref)}" style="color:var(--accent-ink);font-weight:600;font-size:12px">open</button>` : ""}</div></div></div>`;
+      }).join("") : `<div class="muted">No changes yet.</div>`}</div>
+    </div>
+    <div>
+      <div class="card"><h2>${icon("plane")}Trip</h2>
+        <div class="facts">
+          ${fl.outbound ? `<div class="fact">${icon("plane", "sm")}<div>${esc(fl.outbound.label || "")}</div></div>` : ""}
+          ${fl.arrive ? `<div class="fact">${icon("plane", "sm")}<div><b>Arrive</b> ${esc(dayLabel(fl.arrive.date, true))} — ${esc(fl.arrive.label || "")}</div></div>` : ""}
+          ${fl.depart ? `<div class="fact">${icon("plane", "sm")}<div><b>Depart</b> ${esc(dayLabel(fl.depart.date, true))} — ${esc(fl.depart.label || "")}</div></div>` : ""}
+          ${t.base ? `<div class="fact">${icon("pin", "sm")}<div>${esc(t.base)}</div></div>` : ""}
+        </div>
+      </div>
+      ${arr(t.rules).length ? `<div class="card"><h2>${icon("check")}Ground rules</h2><ul class="rules">${arr(t.rules).map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>` : ""}
+      <div class="card"><h2>${icon("history")}Versions</h2>
+        <p class="muted" style="margin:-6px 0 10px;font-size:13px">Save the day plan before big changes. Restoring keeps a copy of the current plan first.</p>
+        ${snaps === null ? `<div class="muted">Loading…</div>` : snaps.length ? snaps.slice(0, 12).map((s) => `<div class="snap"><div class="tx"><div><b>${esc(s.name || "Untitled")}</b></div><div>${esc(s.by || "")} · ${esc(ago(s.at))}</div></div><button class="btn sm" data-act="restore" data-k="${esc(s.k)}">Restore</button></div>`).join("") : `<div class="muted">No saved versions yet.</div>`}
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="snapshot">${icon("plus", "sm")}Save current plan</button><button class="btn sm ghost" data-act="export">${icon("download", "sm")}Download backup</button></div>
+      </div>
+      <div class="card"><h2>${icon("link")}Share</h2>
+        <p class="muted" style="margin:-6px 0 10px;font-size:13px">Anyone with this link can view and edit the plan.</p>
+        <div class="sharebox"><input readonly value="${esc(share)}"><button class="btn sm primary" data-act="copy" data-v="${esc(share)}">Copy</button></div>
+        <p class="muted" style="margin:12px 0 0;font-size:12.5px">AI agents: read <a href="https://github.com/mohamedaatif/uae-trip-planner/blob/main/AGENTS.md" target="_blank" rel="noopener">AGENTS.md</a> — it explains the data and the safe way to edit it.</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- drawer ---------- */
+function openDrawer(d) { ui.drawer = d; ui.galleryIdx = 0; renderDrawer(); $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); $("#drawer .dr-scroll") && ($("#drawer .dr-scroll").scrollTop = 0); }
+function closeDrawer() { ui.drawer = null; $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); }
+function renderDrawer() {
+  const el = $("#drawer");
+  const st = $(".dr-scroll", el); const top = st ? st.scrollTop : 0;
+  const ae = document.activeElement; const fk = ae && el.contains(ae) && ae.dataset.fk ? { k: ae.dataset.fk, v: ae.value } : null;
+  el.innerHTML = ui.drawer.type === "area" ? drawerArea(ui.drawer.id) : drawerPlace(ui.drawer.id);
+  const ns = $(".dr-scroll", el); if (ns) ns.scrollTop = top;
+  if (fk) { const f = $(`[data-fk="${CSS.escape(fk.k)}"]`, el); if (f) { f.value = fk.v; f.focus(); } }
+}
+function gallery(list, fallback) {
+  if (!list.length) return `<div class="gallery">${fallback}</div>`;
+  const i = Math.min(ui.galleryIdx, list.length - 1); const ph = list[i];
+  const credit = [ph.caption, ph.credit ? `© ${ph.credit}` : "", ph.license].filter(Boolean).join(" · ");
+  return `<div class="gallery"><img class="hero" src="${esc(ph.url)}" alt="${esc(ph.caption || "")}" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
+    ${list.length > 1 ? `<div class="thumbs">${list.map((x, k) => `<button class="${k === i ? "on" : ""}" data-act="gal" data-k="${k}"><img src="${esc(x.url)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join("")}</div>` : ""}
+    ${credit ? `<div class="credit">${safeUrl(ph.source) ? `<a href="${esc(ph.source)}" target="_blank" rel="noopener">${esc(credit)}</a>` : esc(credit)}</div>` : ""}</div>`;
+}
+function drawerPlace(id) {
+  const p = place(id);
+  if (!p) return `<div class="dr-scroll"><div class="dr-body"><button class="dr-close" data-act="close">${icon("x")}</button><p>That place no longer exists.</p></div></div>`;
+  const pr = p.practical || {}; const pl = placements(id); const ag = areaGuideFor(p);
+  const lk = likesOf(id); const mine = meLikes(id);
+  const cm = Object.entries(S.comments[id] || {}).map(([k, v]) => ({ k, ...v })).sort((a, b) => (a.at || 0) - (b.at || 0));
+  const dates = tripDates();
+  const defDate = ui.drawer.date || pickDefaultDate(p);
+  const defSlot = ui.drawer.slot || defaultSlot(p);
+  const kv = [
+    ["Duration", DURATION[p.duration] || p.duration], ["Hours", pr.hours], ["Price", pr.fee],
+    ["Book ahead", needsBooking(p) ? "Yes" : pr.bookAhead === false ? "No" : ""], ["Best time", p.bestTime],
+  ].filter(([, v]) => v);
+  const links = [
+    safeUrl(pr.bookingUrl) ? `<a class="btn sm primary" href="${esc(pr.bookingUrl)}" target="_blank" rel="noopener">${icon("ticket", "sm")}Book</a>` : "",
+    safeUrl(p.link) ? `<a class="btn sm" href="${esc(p.link)}" target="_blank" rel="noopener">${icon("ext", "sm")}Website</a>` : "",
+    p.hidden ? "" : `<a class="btn sm" href="${esc(mapsUrl(p))}" target="_blank" rel="noopener">${icon("pin", "sm")}Google Maps</a>`,
+  ].join("");
+  return `<button class="dr-close" data-act="close" aria-label="Close">${icon("x")}</button>
+  <div class="dr-scroll">
+    ${gallery(photosOf(p), thumb(p, "hero-ph"))}
+    <div class="dr-body">
+      <div class="dr-kicker">${ag ? `<button data-act="area" data-id="${esc(ag.id)}">${esc(ag.name)}</button>` : esc(p.hidden ? "Quick block" : p.area)}${p.neighborhood && !ag ? ` · ${esc(p.neighborhood)}` : ""}</div>
+      <div class="dr-title">${esc(p.name)}</div>
+      <div class="dr-chips">${p.duration ? `<span class="chip">${icon("clock")}${esc(DURATION[p.duration] || p.duration)}</span>` : ""}${(p.tags || []).map((t) => `<span class="chip">${esc(t)}</span>`).join("")}${bookChip(p)}${p.isNew ? `<span class="chip agent">${icon("spark")}New</span>` : ""}</div>
+      ${p.status === "closed" ? `<div class="alert bad">${icon("alert")}<div><b>Closed during the trip.</b> ${esc(p.statusNote || "")}</div></div>` : ""}
+      ${p.status === "check" ? `<div class="alert warn">${icon("alert")}<div>${esc(p.statusNote || "Check opening details before going.")}</div></div>` : ""}
+      ${p.summary ? `<p class="lead">${esc(p.summary)}</p>` : ""}
+
+      <div class="planbox"><h4>In the plan</h4>
+        ${pl.length ? `<div class="inplan">${pl.map((x) => `<div class="r">${icon("cal", "sm")}${esc(dayLabel(x.date, true))} · ${SLOT_META[x.slot].label}<span class="spacer"></span><button class="btn sm ghost" data-act="goto-day" data-date="${x.date}">View</button><button class="btn sm ghost danger" data-act="rm" data-id="${esc(id)}" data-date="${x.date}" data-slot="${x.slot}" data-idx="${x.idx}">Remove</button></div>`).join("")}</div>` : ""}
+        <div class="row">
+          <select class="select" id="addDate">${dates.map((iso) => `<option value="${iso}" ${iso === defDate ? "selected" : ""}>${esc(dayLabel(iso, true))}${dayData(iso).title ? " — " + esc(dayData(iso).title).slice(0, 28) : ""}</option>`).join("")}</select>
+          <select class="select" id="addSlot">${SLOTS.map((s) => `<option value="${s}" ${s === defSlot ? "selected" : ""}>${SLOT_META[s].label}</option>`).join("")}</select>
+          <button class="btn sm primary" data-act="add-here" data-id="${esc(id)}">${icon("plus", "sm")}${pl.length ? "Add again" : "Add to plan"}</button>
+        </div>
+      </div>
+
+      ${aboutText(p) ? `<div class="sec"><h3>About</h3><p style="margin:0;font-size:14.5px;color:var(--ink-2)">${esc(aboutText(p))}</p></div>` : ""}
+      ${kv.length || pr.note ? `<div class="sec"><h3>Practical</h3><dl class="kv">${kv.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}${pr.note ? `<dt>Note</dt><dd>${esc(pr.note)}</dd>` : ""}</dl></div>` : ""}
+      ${p.location ? `<div class="sec"><h3>Getting there</h3><p style="margin:0 0 10px;font-size:14px;color:var(--ink-2)">${esc(typeof p.location === "string" ? p.location : p.location.text || "")}</p></div>` : ""}
+      ${links ? `<div class="links" style="margin-top:10px">${links}</div>` : ""}
+      ${arr(p.todo).length ? `<div class="sec"><h3>Don't miss</h3><ul class="checks">${arr(p.todo).map((t) => `<li>${icon("check", "sm")}<span>${esc(t)}</span></li>`).join("")}</ul></div>` : ""}
+      ${arr(p.tips).length ? `<div class="sec"><h3>Tips</h3><ul class="list">${arr(p.tips).map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
+      ${p.hidden ? "" : `<div class="sec"><h3>Who wants this</h3><div class="votes"><button class="heart ${mine ? "on" : ""}" data-act="like" data-id="${esc(id)}">${icon("heart", "sm")}${mine ? "You're in" : "I want this"}</button><span class="who">${lk.length ? esc(lk.join(", ")) : "No one yet"}</span></div></div>`}
+      <div class="sec"><h3>Comments</h3>
+        <div class="comments">${cm.length ? cm.map((c) => `<div class="cmt ${c.kind === "agent" ? "agent" : ""}">${c.kind === "agent" ? `<span class="av" style="background:var(--agent)">${icon("spark", "sm")}</span>` : avatar(c.by || "?")}<div class="b"><div class="h"><b>${esc(c.by || "Someone")}</b> · ${esc(ago(c.at))}</div>${esc(c.text)}</div></div>`).join("") : `<div class="muted" style="font-size:13px">No comments yet.</div>`}</div>
+        <form class="compose" data-form="comment" data-id="${esc(id)}"><input data-fk="cmt:${esc(id)}" name="t" placeholder="Add a comment…" autocomplete="off"><button class="btn sm primary">Post</button></form>
+      </div>
+      <div style="margin-top:20px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="edit-place" data-id="${esc(id)}">Edit details</button></div>
+      ${arr(p.sources).length ? `<div class="src">Sources: ${arr(p.sources).filter(safeUrl).map((u, k) => `<a href="${esc(u)}" target="_blank" rel="noopener">[${k + 1}]</a>`).join(" ")}</div>` : ""}
+      ${p.updatedBy ? `<div class="src">Last updated by ${esc(p.updatedBy)}${p.updatedAt ? " · " + esc(ago(p.updatedAt)) : ""}</div>` : ""}
+    </div>
+  </div>`;
+}
+function aboutText(p) {
+  const d = String(p.description || "").trim(), sm = String(p.summary || "").trim();
+  return sm && d.startsWith(sm) ? d.slice(sm.length).trim() : d;
+}
+function drawerArea(id) {
+  const a = S.areas[id];
+  if (!a) return `<div class="dr-scroll"><div class="dr-body"><button class="dr-close" data-act="close">${icon("x")}</button><p>Area not found.</p></div></div>`;
+  const places = visiblePlaces().filter((p) => p.areaId === id).sort((x, y) => placements(y.id).length - placements(x.id).length || x.name.localeCompare(y.name));
+  const g = AREA_GRAD[a.emirate] || AREA_GRAD._;
+  return `<button class="dr-close" data-act="close" aria-label="Close">${icon("x")}</button>
+  <div class="dr-scroll">
+    ${gallery(photosOf(a), `<div class="hero-ph ph" style="background-image:linear-gradient(135deg,${g[0]},${g[1]})">${esc(initials(a.name))}</div>`)}
+    <div class="dr-body">
+      <div class="dr-kicker">${esc(a.emirate || "")}</div>
+      <div class="dr-title">${esc(a.name)}</div>
+      ${a.tagline ? `<p class="lead" style="font-weight:600">${esc(a.tagline)}</p>` : ""}
+      <div class="dr-chips">${arr(a.vibe).map((v) => `<span class="chip">${esc(v)}</span>`).join("")}</div>
+      ${a.summary ? `<p style="font-size:14.5px;color:var(--ink-2);margin:0">${esc(a.summary)}</p>` : ""}
+      ${arr(a.highlights).length ? `<div class="sec"><h3>Highlights</h3><ul class="checks">${arr(a.highlights).map((t) => `<li>${icon("check", "sm")}<span>${esc(t)}</span></li>`).join("")}</ul></div>` : ""}
+      ${arr(a.eat).length ? `<div class="sec"><h3>Where to eat</h3><div class="eat">${arr(a.eat).map((e) => `<div><b>${esc(e.name)}</b> — ${esc(e.what || "")}</div>`).join("")}</div></div>` : ""}
+      ${a.gettingThere ? `<div class="sec"><h3>Getting there</h3><p style="margin:0;font-size:14px;color:var(--ink-2)">${esc(a.gettingThere)}</p></div>` : ""}
+      ${arr(a.tips).length ? `<div class="sec"><h3>Good to know</h3><ul class="list">${arr(a.tips).map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
+      ${places.length ? `<div class="sec"><h3>Places here · ${places.length}</h3><div class="mini-grid">${places.map((p) => `<div class="mini" data-act="open" data-id="${esc(p.id)}">${thumb(p)}<div class="nm">${esc(p.name)}${placements(p.id).length ? ` <span style="color:var(--accent-ink);font-size:11.5px">· ${esc(dayLabel(placements(p.id)[0].date))}</span>` : ""}</div></div>`).join("")}</div></div>` : ""}
+      ${arr(a.sources).length ? `<div class="src">Sources: ${arr(a.sources).filter(safeUrl).map((u, k) => `<a href="${esc(u)}" target="_blank" rel="noopener">[${k + 1}]</a>`).join(" ")}</div>` : ""}
+    </div>
+  </div>`;
+}
+function defaultSlot(p) { return p.duration === "evening" ? "evening" : p.duration === "afternoon" ? "afternoon" : "morning"; }
+function pickDefaultDate(p) {
+  const dates = tripDates(); const slot = defaultSlot(p);
+  const free = dates.find((iso) => !dayData(iso)[slot].length && iso !== dates[0]);
+  return free || dates[1] || dates[0];
+}
+
+/* ------------------------------------------------------------------ modals */
+function openModal(html, onMount) {
+  const m = $("#modal"); m.innerHTML = `<div class="modal" role="dialog" aria-modal="true">${html}</div>`; m.classList.add("on");
+  if (onMount) onMount(m);
+  const f = $("input,select,textarea", m); if (f && !("ontouchstart" in window)) f.focus();
+}
+function closeModal() { $("#modal").classList.remove("on"); $("#modal").innerHTML = ""; }
+function askName(force) {
+  const people = Object.values((S.trip && S.trip.travelers) || {}).map((t) => t.name).filter(Boolean);
+  openModal(`<h2>Who's planning?</h2><p>Your name shows next to your changes so everyone knows who did what.</p>
+    <div class="people">${people.map((n) => `<button data-act="set-name" data-v="${esc(n)}">${avatar(n)}${esc(n)}</button>`).join("")}</div>
+    <label>Someone else</label><form data-form="name" style="display:flex;gap:8px"><input type="text" name="n" placeholder="Your name" maxlength="30" value="${force ? esc(ui.me) : ""}"><button class="btn primary">Continue</button></form>`);
+}
+function setName(n) {
+  n = String(n || "").trim().slice(0, 30); if (!n) return;
+  ui.me = n; localStorage.setItem(NAME_KEY, n); closeModal(); updatePresence(); render();
+  toast(`Hi ${n} 👋`);
+}
+function openPicker(date, slot) {
+  openModal(`<h2>Add to ${esc(dayLabel(date, true))}</h2><p>${SLOT_META[slot].label} · pick a place or a quick block</p>
+    <label class="search">${icon("search", "sm")}<input id="pickq" placeholder="Search…" autocomplete="off"></label>
+    <div class="picker" id="picklist"></div>`, (m) => {
+    const draw = () => {
+      const q = $("#pickq", m).value.trim();
+      const list = [...(q ? [] : blocks()), ...visiblePlaces().filter((p) => matchQ(p, q)).sort((a, b) => (placements(a.id).length - placements(b.id).length) || (likesOf(b.id).length - likesOf(a.id).length) || emirateRank(a.area) - emirateRank(b.area))];
+      $("#picklist", m).innerHTML = list.slice(0, 80).map((p) => `<div class="lrow" data-act="pick-place" data-id="${esc(p.id)}" data-date="${date}" data-slot="${slot}" style="cursor:pointer">${thumb(p)}<div class="tx"><div class="nm">${esc(p.name)}</div><div class="mt">${p.hidden ? "Quick block" : esc(p.area + " · " + (DURATION[p.duration] || ""))}${placements(p.id).length ? ` · <span class="used">${esc(dayLabel(placements(p.id)[0].date))}</span>` : ""}</div></div></div>`).join("") || `<div class="empty">Nothing matches.</div>`;
+    };
+    $("#pickq", m).addEventListener("input", draw); draw();
+  });
+}
+function openAddTo(id) {
+  const p = place(id); if (!p) return;
+  const dates = tripDates(); const defDate = pickDefaultDate(p); const defSlot = defaultSlot(p);
+  openModal(`<h2>Add ${esc(p.name)}</h2><p>${esc(p.area)} · ${esc(DURATION[p.duration] || "")}</p>
+    <label>Day</label><select id="mdDate">${dates.map((iso) => `<option value="${iso}" ${iso === defDate ? "selected" : ""}>${esc(dayLabel(iso, true))}${dayData(iso).title ? " — " + esc(dayData(iso).title) : ""}</option>`).join("")}</select>
+    <label>Time of day</label><select id="mdSlot">${SLOTS.map((s) => `<option value="${s}" ${s === defSlot ? "selected" : ""}>${SLOT_META[s].label}</option>`).join("")}</select>
+    <div class="actions"><button class="btn ghost" data-act="modal-close">Cancel</button><button class="btn primary" data-act="add-modal" data-id="${esc(id)}">Add to plan</button></div>`);
+}
+function openPlaceForm(id) {
+  const p = id ? place(id) : null; const pr = (p && p.practical) || {};
+  const emirates = EMIRATE_ORDER;
+  openModal(`<h2>${p ? "Edit " + esc(p.name) : "New place"}</h2><p>${p ? "Changes are visible to everyone right away." : "Add somewhere you've heard about — anyone (or an AI agent) can fill in the rest later."}</p>
+    <form data-form="place" data-id="${esc(id || "")}">
+      <label>Name</label><input type="text" name="name" required maxlength="80" value="${esc(p ? p.name : "")}">
+      <div class="row2"><div><label>Area</label><select name="area">${emirates.map((e) => `<option ${p && p.area === e ? "selected" : ""}>${e}</option>`).join("")}</select></div>
+      <div><label>How long</label><select name="duration">${Object.entries(DURATION).map(([k, l]) => `<option value="${k}" ${p && p.duration === k ? "selected" : !p && k === "half-day" ? "selected" : ""}>${l}</option>`).join("")}</select></div></div>
+      <label>One-line summary</label><input type="text" name="summary" maxlength="160" value="${esc(p ? p.summary || "" : "")}">
+      <label>Description</label><textarea name="description" rows="3">${esc(p ? p.description || "" : "")}</textarea>
+      <div class="row2"><div><label>Price</label><input type="text" name="fee" value="${esc(pr.fee || "")}"></div><div><label>Hours</label><input type="text" name="hours" value="${esc(pr.hours || "")}"></div></div>
+      <label>Website</label><input type="url" name="link" placeholder="https://…" value="${esc(p ? p.link || "" : "")}">
+      <label>Booking link</label><input type="url" name="bookingUrl" placeholder="https://…" value="${esc(pr.bookingUrl || "")}">
+      <label>Add a photo (image URL)</label><input type="url" name="photo" placeholder="https://…jpg">
+      <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" name="bookAhead" ${needsBooking(p) ? "checked" : ""}> Needs booking ahead</label>
+      <div class="actions"><button type="button" class="btn ghost" data-act="modal-close">Cancel</button><button class="btn primary">${p ? "Save" : "Add place"}</button></div>
+    </form>`);
+}
+
+/* ------------------------------------------------------------------ events */
+function toast(msg, actLabel, act) {
+  const t = $("#toast");
+  t.innerHTML = `<span>${esc(msg)}</span>${actLabel ? `<button>${esc(actLabel)}</button>` : ""}`;
+  t.classList.add("on");
+  if (actLabel) t.querySelector("button").onclick = () => { act(); t.classList.remove("on"); };
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), actLabel ? 6000 : 2600);
+}
+function setView(v) {
+  ui.view = v; history.replaceState(null, "", location.pathname + location.search + "#" + v);
+  if (v === "activity") loadSnapshots();
+  updatePresence(); render(); window.scrollTo({ top: 0 });
+}
+function gotoDay(iso) {
+  closeDrawer();
+  if (ui.view !== "plan") setView("plan");
+  requestAnimationFrame(() => { const el = $("#day-" + iso); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); });
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-act],[data-view]");
+  if (!t) return;
+  if (t.matches("[data-view]") && !t.dataset.act) { setView(t.dataset.view); return; }
+  const a = t.dataset.act; const id = t.dataset.id;
+  switch (a) {
+    case "open": if (e.target.closest(".rm,.likes,.add")) return; openDrawer({ type: "place", id, date: t.dataset.date, slot: t.dataset.slot }); break;
+    case "area": openDrawer({ type: "area", id }); break;
+    case "close": closeDrawer(); break;
+    case "rm": e.stopPropagation(); removeItem(id, t.dataset.date, t.dataset.slot, +t.dataset.idx); break;
+    case "pick": openPicker(t.dataset.date, t.dataset.slot); break;
+    case "pick-place": closeModal(); moveItem(id, null, { date: t.dataset.date, slot: t.dataset.slot }); toast(`Added ${place(id).name}`); break;
+    case "add-to": e.stopPropagation(); openAddTo(id); break;
+    case "add-modal": { const date = $("#mdDate").value, slot = $("#mdSlot").value; closeModal(); moveItem(id, null, { date, slot }); toast(`Added to ${dayLabel(date)}`, "View", () => gotoDay(date)); break; }
+    case "add-here": { const date = $("#addDate").value, slot = $("#addSlot").value; moveItem(id, null, { date, slot }); toast(`Added to ${dayLabel(date)}`, "View", () => gotoDay(date)); break; }
+    case "goto-day": gotoDay(t.dataset.date); break;
+    case "view": setView(t.dataset.view); break;
+    case "toggle-lib": ui.libOpen = !ui.libOpen; localStorage.setItem("uaeTrip2:lib", ui.libOpen ? "1" : "0"); render(); break;
+    case "lib-show": ui.lib.show = t.dataset.k; render(); break;
+    case "like": { e.stopPropagation(); const k = keyOf(me()); const on = !meLikes(id); if (!ui.me) return askName(); patch({ [`votes/${id}/${k}`]: on ? me() : null }, on ? `wants to do ${place(id).name}` : null, id); break; }
+    case "book": { const p = place(id); patch({ [`bookings/${id}/status`]: t.dataset.k, [`bookings/${id}/by`]: me(), [`bookings/${id}/at`]: Date.now() }, t.dataset.k === "booked" ? `booked ${p.name}` : t.dataset.k === "skip" ? `marked ${p.name} as not needing a booking` : `marked ${p.name} as still to book`, id); break; }
+    case "gal": ui.galleryIdx = +t.dataset.k; renderDrawer(); break;
+    case "new-place": openPlaceForm(null); break;
+    case "edit-place": openPlaceForm(id); break;
+    case "modal-close": closeModal(); break;
+    case "set-name": setName(t.dataset.v); break;
+    case "snapshot": saveSnapshot(); break;
+    case "restore": restoreSnapshot(t.dataset.k); break;
+    case "export": exportJson(); break;
+    case "copy": navigator.clipboard.writeText(t.dataset.v).then(() => toast("Link copied")); break;
+  }
+});
+$("#meBtn").addEventListener("click", () => askName(true));
+$("#syncBtn").addEventListener("click", () => toast($("#syncBtn").title));
+$("#scrim").addEventListener("click", closeDrawer);
+$("#modal").addEventListener("click", (e) => { if (e.target.id === "modal" && ui.me) closeModal(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { if ($("#modal").classList.contains("on") && ui.me) closeModal(); else if (ui.drawer) closeDrawer(); }
+  if (e.key === "/" && !e.target.closest("input,textarea") && ui.view === "plan") { const q = $("#libq"); if (q) { e.preventDefault(); q.focus(); } }
+});
+document.addEventListener("input", (e) => {
+  const t = e.target;
+  if (t.id === "libq") { ui.lib.q = t.value; const l = $(".lib-list"); if (l) l.innerHTML = renderLibList(); return; }
+  if (t.id === "exq") { ui.ex.q = t.value; $("#exgrid").innerHTML = renderExGrid(); return; }
+  if (t.classList.contains("dnote")) { autoGrow(t); saveDayField(t.dataset.date, "note", t.value); return; }
+  if (t.classList.contains("dtitle")) { saveDayField(t.dataset.date, "title", t.value); return; }
+  if (t.classList.contains("ref")) { clearTimeout(noteTimers["ref" + t.dataset.id]); const id = t.dataset.id, v = t.value; noteTimers["ref" + id] = setTimeout(() => patch({ [`bookings/${id}/ref`]: v || null }), 700); }
+});
+document.addEventListener("change", (e) => {
+  const t = e.target;
+  if (t.dataset.ex) { ui.ex[t.dataset.ex] = t.value; $("#exgrid").innerHTML = renderExGrid(); }
+});
+document.addEventListener("submit", (e) => {
+  const f = e.target.closest("[data-form]"); if (!f) return;
+  e.preventDefault();
+  const kind = f.dataset.form; const fd = new FormData(f);
+  if (kind === "name") setName(fd.get("n"));
+  if (kind === "comment") {
+    const text = String(fd.get("t") || "").trim(); if (!text) return;
+    if (!ui.me) return askName();
+    const id = f.dataset.id; const entry = { by: me(), at: fb ? fb.api.serverTimestamp() : Date.now(), text, kind: "human" };
+    if (fb) fb.api.push(fb.api.ref(fb.db, `${BASE}/comments/${id}`), entry); else { setPathLocal(S, `comments/${id}/c${Date.now()}`, entry); saveCache(); scheduleRender(); }
+    addLog(`commented on ${place(id).name}: “${text.slice(0, 80)}”`, id);
+    f.reset();
+  }
+  if (kind === "place") savePlaceForm(f.dataset.id, fd);
+});
+function autoGrow(t) { t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 2, 320) + "px"; }
+function savePlaceForm(id, fd) {
+  const name = String(fd.get("name") || "").trim(); if (!name) return;
+  const photo = safeUrl(String(fd.get("photo") || ""));
+  const fields = {
+    name, area: fd.get("area"), duration: fd.get("duration"), summary: String(fd.get("summary") || "").trim() || null,
+    description: String(fd.get("description") || "").trim() || null, link: safeUrl(String(fd.get("link") || "")) || null,
+    "practical/fee": String(fd.get("fee") || "").trim() || null, "practical/hours": String(fd.get("hours") || "").trim() || null,
+    "practical/bookingUrl": safeUrl(String(fd.get("bookingUrl") || "")) || null, "practical/bookAhead": !!fd.get("bookAhead"),
+    updatedBy: me(), updatedAt: Date.now(),
+  };
+  if (!id) {
+    let nid = slug(name) || "place"; let k = 2; while (S.catalog[nid]) nid = `${slug(name)}-${k++}`;
+    const p = { id: nid, tags: [], todo: [], isNew: true, addedBy: me(), photos: photo ? [{ url: photo, credit: `added by ${me()}` }] : [] };
+    for (const [k2, v] of Object.entries(fields)) setPathLocal(p, k2, v);
+    patch({ [`catalog/${nid}`]: p }, `added a new place: ${name}`, nid);
+    closeModal(); openDrawer({ type: "place", id: nid });
+  } else {
+    const paths = {}; for (const [k2, v] of Object.entries(fields)) paths[`catalog/${id}/${k2}`] = v;
+    if (photo) { const list = photosOf(place(id)); list.push({ url: photo, credit: `added by ${me()}` }); paths[`catalog/${id}/photos`] = list; }
+    patch(paths, `edited details of ${name}`, id);
+    closeModal();
+  }
+}
+
+/* ---------- drag & drop (desktop) ---------- */
+let dropMark = null;
+document.addEventListener("dragstart", (e) => {
+  const el = e.target.closest && e.target.closest("[draggable=true][data-id]"); if (!el) return;
+  ui.drag = { id: el.dataset.id, from: el.classList.contains("item") ? { date: el.dataset.date, slot: el.dataset.slot, idx: +el.dataset.idx } : null };
+  e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", el.dataset.id);
+  requestAnimationFrame(() => el.classList.add("dragging"));
+});
+document.addEventListener("dragover", (e) => {
+  if (!ui.drag) return;
+  const slot = e.target.closest && e.target.closest("[data-drop]");
+  $$(".slot.over").forEach((s) => s !== slot && s.classList.remove("over"));
+  if (!slot) { dropMark && dropMark.remove(); return; }
+  e.preventDefault(); e.dataTransfer.dropEffect = "move";
+  slot.classList.add("over");
+  const items = $$(".item", slot).filter((x) => !x.classList.contains("dragging"));
+  let before = null;
+  for (const it of items) { const r = it.getBoundingClientRect(); if (e.clientY < r.top + r.height / 2) { before = it; break; } }
+  if (!dropMark) { dropMark = document.createElement("div"); dropMark.className = "drop-mark"; }
+  if (before) slot.insertBefore(dropMark, before); else if (items.length) items[items.length - 1].after(dropMark); else { const em = $(".slot-empty", slot); em ? em.before(dropMark) : slot.appendChild(dropMark); }
+});
+document.addEventListener("drop", (e) => {
+  if (!ui.drag) return;
+  const slot = e.target.closest && e.target.closest("[data-drop]"); if (!slot) return;
+  e.preventDefault();
+  let idx = 0; for (const ch of slot.children) { if (ch === dropMark) break; if (ch.classList.contains("item") && !ch.classList.contains("dragging")) idx++; }
+  // idx counts items excluding the dragged one; convert to index in the original array
+  const d = ui.drag; const to = { date: slot.dataset.date, slot: slot.dataset.slot };
+  if (d.from && d.from.date === to.date && d.from.slot === to.slot && d.from.idx < idx + 1 && d.from.idx <= idx) idx++;
+  endDrag();
+  moveItem(d.id, d.from, to, idx);
+});
+document.addEventListener("dragend", endDrag);
+function endDrag() {
+  $$(".dragging").forEach((x) => x.classList.remove("dragging")); $$(".slot.over").forEach((x) => x.classList.remove("over"));
+  dropMark && dropMark.remove(); ui.drag = null;
+  if (scheduleRender.pending) { scheduleRender.pending = false; scheduleRender(); }
+}
+
+/* ------------------------------------------------------------------ versions & export */
+async function saveSnapshot(name) {
+  name = name || prompt("Name this version", `Plan on ${new Date().toLocaleDateString(undefined, { month: "short", day: "numeric" })}`);
+  if (!name) return;
+  const snap = { name, by: me(), at: Date.now(), days: clone(S.days) };
+  if (fb) await fb.api.push(fb.api.ref(fb.db, `${BASE}/snapshots`), snap); else { S.snapshots = S.snapshots || {}; S.snapshots["s" + Date.now()] = snap; scheduleRender(); }
+  addLog(`saved a version: “${name}”`); toast("Version saved");
+}
+async function restoreSnapshot(k) {
+  const s = S.snapshots && S.snapshots[k]; if (!s) return;
+  if (!confirm(`Replace the current day plan with “${s.name}”? The current plan is saved as a version first.`)) return;
+  await saveSnapshot(`Before restoring “${s.name}”`);
+  daysTxn(() => clone(s.days || {}), `restored the version “${s.name}”`);
+}
+function loadSnapshots() {
+  if (!fb || loadSnapshots.on) { if (!fb && S.snapshots === null) S.snapshots = {}; return; }
+  loadSnapshots.on = true;
+  fb.api.onValue(fb.api.ref(fb.db, `${BASE}/snapshots`), (s) => { S.snapshots = s.val() || {}; scheduleRender(); });
+}
+function exportJson() {
+  const { meta, trip, catalog, areas, days, bookings, votes, comments } = S;
+  const blob = new Blob([JSON.stringify({ room: ROOM, exportedAt: new Date().toISOString(), meta, trip, catalog, areas, days, bookings, votes, comments }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `uae-trip-${ROOM}-${localISO()}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ------------------------------------------------------------------ presence */
+const SID = Math.random().toString(36).slice(2, 10);
+function updatePresence() {
+  if (!fb || !ui.me) return;
+  const r = fb.api.ref(fb.db, `${BASE}/presence/${SID}`);
+  fb.api.set(r, { name: ui.me, at: fb.api.serverTimestamp(), view: ui.view }).catch(() => {});
+  if (!updatePresence.armed) { updatePresence.armed = true; fb.api.onDisconnect(r).remove(); setInterval(updatePresence, 5 * 60e3); }
+}
+
+/* ------------------------------------------------------------------ boot */
+function applyData(d) {
+  for (const k of ["meta", "trip", "catalog", "areas", "days", "bookings", "votes", "comments"]) if (d[k]) S[k] = d[k];
+}
+async function boot() {
+  // 1) instant paint from cache, else bundled seed
+  try { const c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); if (c && c.catalog) applyData(c); } catch (e) {}
+  if (!Object.keys(S.catalog).length) { try { applyData(await loadSeed()); } catch (e) { console.warn("seed load failed", e); } }
+  render();
+  if (!ui.me) askName();
+
+  // 2) live data
+  let api;
+  try {
+    const [app, db] = await Promise.all([import(SDK + "firebase-app.js"), import(SDK + "firebase-database.js")]);
+    api = { ...app, ...db };
+  } catch (e) {
+    mode = "local"; render(); toast("Couldn't load the sync library — working offline on this device."); return;
+  }
+  const appi = api.initializeApp(FIREBASE_CONFIG);
+  const db = api.getDatabase(appi);
+  fb = { db, api };
+  const R = (p) => api.ref(db, `${BASE}/${p}`);
+  api.onValue(api.ref(db, ".info/connected"), (s) => { mode = s.val() ? "live" : (mode === "connecting" ? "connecting" : "offline"); renderChrome(); if (s.val()) updatePresence(); });
+  setTimeout(() => { if (mode === "connecting") { mode = "offline"; renderChrome(); } }, 8000);
+
+  const healed = {};
+  const heal = async (what) => {
+    if (healed[what[0]]) return; healed[what[0]] = true;
+    const seed = await loadSeed(); const up = {};
+    for (const k of what) if (seed[k]) up[k] = seed[k];
+    if (Object.keys(up).length) { await api.update(api.ref(db, BASE), up); console.info("Seeded room from data/seed.json:", Object.keys(up)); }
+  };
+  const errored = (e) => { console.error(e); mode = "local"; renderChrome(); toast("Can't read the shared plan (database rules?) — showing the saved copy."); };
+  const listen = (k, opts = {}) => api.onValue(R(k), (s) => {
+    const v = s.val();
+    if (v == null && opts.heal) heal(opts.heal);
+    S[k] = v || (k === "log" ? [] : {});
+    if (k === "log") S.log = Object.values(v || {});
+    saveCache(); scheduleRender();
+  }, errored);
+  listen("meta"); listen("trip"); listen("catalog", { heal: ["catalog", "areas", "trip", "meta"] }); listen("areas");
+  listen("days", { heal: ["days"] }); listen("bookings"); listen("votes"); listen("comments"); listen("presence");
+  api.onValue(api.query(R("log"), api.limitToLast(150)), (s) => { S.log = Object.values(s.val() || {}); scheduleRender(); });
+  if (ui.view === "activity") loadSnapshots();
+  setInterval(() => renderChrome(), 60e3);
+}
+boot();
