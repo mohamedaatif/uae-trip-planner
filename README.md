@@ -1,11 +1,11 @@
-# UAE trip planner (Dec 13–27, 2026)
+# UAE trip planner (Dec 13, 2026 – Jan 3, 2027)
 
 A shared, live itinerary for the family trip. Open it, pick your name, and plan together. Changes sync to everyone instantly.
 
 **Live:** <https://mohamedaatif.github.io/uae-trip-planner/>
 
-- **Plan:** the 15 days. Drag places from the side panel onto a morning, afternoon or evening slot (on a phone, tap **+**). Name each day and add notes.
-- **Explore:** area guides and every place on the shortlist, with photos, hours, prices, tips and map links. Tap the heart on anything you want to do.
+- **Plan:** all 22 days. Drag places from the side panel onto a morning, afternoon or evening slot, or tap **+** to get the best-fitting places for that slot, starting with your shortlist. Name each day and add notes.
+- **Explore:** area guides and every place we've found, with photos, hours, prices, tips and map links. Tap the heart to shortlist anything you want to do, then **Plan** to see the best open slots for it.
 - **Bookings:** everything in the plan that needs a ticket. Mark it booked and add the reference.
 - **Activity:** who changed what (people and AI agents), the trip's ground rules, saved versions you can restore, and the share link.
 
@@ -16,6 +16,7 @@ A shared, live itinerary for the family trip. Open it, pick your name, and plan 
   - Use `?room=<name>` for a separate board, for example `?room=v2-test` for experiments.
 - `data/seed.json` is the offline fallback. The app also uses it to restore a wiped room.
 - AI agents edit the data directly (no redeploy) with `node tools/trip.mjs`. See [AGENTS.md](AGENTS.md).
+- To let ChatGPT (including the phone app) or Claude edit the plan, see [integrations/README.md](integrations/README.md).
 
 ## Firebase
 

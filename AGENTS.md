@@ -2,7 +2,7 @@
 
 This is for AI agents (Claude, Codex, or any other) that help plan this trip. Read it before you change anything.
 
-The trip is a family visit to the UAE, Sun 13 to Sun 27 Dec 2026. Home base is with family in Al Qusais, east Dubai, right by the Sharjah border, about 15 min from DXB.
+The trip is a family visit to the UAE from Sun 13 Dec 2026. Aatif leaves Sun 27 Dec; Zulfiya stays with her family until Sun 3 Jan 2027. Home base is with family in Al Qusais, east Dubai, right by the Sharjah border, about 15 min from DXB.
 The live app is at <https://mohamedaatif.github.io/uae-trip-planner/>. People use it at the same time you edit, and every change shows up on their screens right away.
 
 ## How it works
@@ -45,7 +45,7 @@ These come from the travellers. The live copy is at `plans/dubai-dec-2026/trip/r
 4. **Rest days are low-key but active:** cultural breakfasts, hammam or spa, cafés, gentle sightseeing, food. Not pool or beach days.
 5. **Transport:** the family car is likely free for the whole trip, so plan driving days freely. For Old Dubai and Deira, prefer the Metro Green Line from Al Qusais. Roads across the Dubai–Sharjah border jam from about 7 to 10am and 5 to 9pm. Day routes in the app start from `trip.home.mapsQuery`. Set `days/<d>/routeFrom` to `"none"` (or another start point) on days that begin away from home.
 6. **Homecoming angle:** he grew up in Abu Dhabi and she grew up in Sharjah. Neither explored much, so favour discovery.
-7. **Fixed times:** land DXB Sun 13 Dec at 20:55; fly out Sun 27 Dec at 17:00 (leave home about 13:45).
+7. **Fixed times:** land DXB Sun 13 Dec at 20:55. Aatif flies out Sun 27 Dec at 17:00 (leave home about 13:45). Zulfiya flies Sun 3 Jan (time TBC). Dec 28 – Jan 3 are her days with family: keep them family-paced. Jan 1 is a public holiday.
 
 ## Guardrails
 
@@ -62,8 +62,8 @@ These come from the travellers. The live copy is at `plans/dubai-dec-2026/trip/r
 ## Schema (`plans/dubai-dec-2026/…`)
 
 ```jsonc
-meta:   { schema: 2, title, startDate: "2026-12-13", endDate: "2026-12-27", updatedAt, updatedBy }
-trip:   { title, subtitle, base, home: {label, mapsQuery}, travelers: {key:{name}}, flights: {outbound|arrive|depart: {date, label}},
+meta:   { schema: 2, title, startDate: "2026-12-13", endDate: "2027-01-03", updatedAt, updatedBy }
+trip:   { title, subtitle, base, home: {label, mapsQuery}, travelers: {key:{name}}, flights: {outbound|arrive|depart|departZulfiya: {date, title?, label, blocksDay?, slots?}},
           weekdayHints: {"0".."6": "chip text"}, rules: [string] }
 
 days/<YYYY-MM-DD>: {

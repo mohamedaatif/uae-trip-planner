@@ -94,7 +94,7 @@ const S = { meta: {}, trip: {}, catalog: {}, areas: {}, days: {}, bookings: {}, 
 const ui = {
   view: (location.hash.replace("#", "") || "plan").split("/")[0],
   drawer: null, galleryIdx: 0,
-  lib: { q: "", show: "all" }, libOpen: localStorage.getItem("uaeTrip2:lib") !== "0",
+  lib: { q: "", show: null }, libOpen: localStorage.getItem("uaeTrip2:lib") !== "0",
   ex: { q: "", emirate: "", tag: "", cat: "", show: "all" },
   drag: null, me: localStorage.getItem(NAME_KEY) || "",
 };
@@ -124,7 +124,7 @@ function saveCache() {
 const place = (id) => S.catalog[id] || null;
 function tripDates() {
   const start = S.meta.startDate || "2026-12-13";
-  const end = S.meta.endDate || "2026-12-27";
+  const end = S.meta.endDate || "2027-01-03";
   const out = [];
   for (let d = start; d <= end && out.length < 60; d = addDays(d, 1)) out.push(d);
   return out;
@@ -168,8 +168,7 @@ function pace(iso) {
 function dayHints(iso) {
   const t = S.trip || {}; const p = isoParts(iso); const out = [];
   const fl = t.flights || {};
-  if (fl.arrive && fl.arrive.date === iso) out.push({ cls: "accent", icon: "plane", text: fl.arrive.label || "Arrival" });
-  if (fl.depart && fl.depart.date === iso) out.push({ cls: "accent", icon: "plane", text: fl.depart.label || "Departure" });
+  for (const [k, f] of Object.entries(fl)) if (k !== "outbound" && f && f.date === iso) out.push({ cls: "accent", icon: "plane", text: f.label || "Flight" });
   const wh = (t.weekdayHints || {})[p.wd];
   if (wh) out.push({ cls: p.wd === 0 || p.wd === 6 ? "accent" : "", text: wh });
   const dh = dayData(iso).hint;
@@ -201,6 +200,94 @@ function countdown() {
   if (today === outbound) return "Flying today";
   if (today < dates[0]) return "In transit";
   return "Trip complete";
+}
+
+/* ------------------------------------------------------------------ shortlist & fit */
+const SLOT_FIT = {
+  morning: { morning: 3, afternoon: 0, evening: -3 }, afternoon: { morning: 0, afternoon: 3, evening: -1 },
+  "half-day": { morning: 2, afternoon: 2, evening: -2 }, "full-day": { morning: 2, afternoon: 0, evening: -4 },
+  evening: { morning: -3, afternoon: -1, evening: 3 }, "1-2h": { morning: 1, afternoon: 1, evening: 1 },
+};
+function km(a, b) {
+  const r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lng - a.lng) * r;
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+const hasGeo = (p) => p && p.geo && isFinite(p.geo.lat) && isFinite(p.geo.lng);
+function placeDist(a, b) {
+  if (hasGeo(a) && hasGeo(b)) return km(a.geo, b.geo);
+  if (a.areaId && a.areaId === b.areaId) return 4;
+  if (a.area === b.area) return a.area === "Dubai" ? 15 : 10;
+  const near = [["Dubai", "Sharjah"], ["Dubai", "Desert"], ["Sharjah", "Desert"]];
+  return near.some(([x, y]) => (a.area === x && b.area === y) || (a.area === y && b.area === x)) ? 30 : 120;
+}
+const likedIds = () => visiblePlaces().filter((p) => likesOf(p.id).length).map((p) => p.id);
+const shortlist = () => likedIds().map(place).filter((p) => !placements(p.id).length);
+function travelDay(iso) {
+  const fl = (S.trip && S.trip.flights) || {};
+  return Object.values(fl).some((x) => x && x.date === iso && x.blocksDay);
+}
+function fitFor(p, iso, slot) {
+  if (!p || p.hidden || p.status === "closed") return null;
+  const wd = isoParts(iso).wd, weekend = wd === 0 || wd === 6;
+  const r = { date: iso, slot, score: 0, why: [], warn: [] };
+  const sf = (SLOT_FIT[p.duration] || {})[slot] ?? 0;
+  r.score += sf;
+  if (sf >= 3) r.why.push(p.duration === "evening" ? "an evening place" : `best in the ${slot}`);
+  else if (sf <= -2) r.warn.push(p.duration === "evening" ? "better in the evening" : "needs daylight hours");
+  const d = dayData(iso);
+  const here = d[slot].map(place).filter(Boolean);
+  const real = here.filter((x) => !x.hidden && x.id !== p.id), blk = here.filter((x) => x.hidden);
+  if (!here.length) { r.score += 2; r.why.push("slot is free"); }
+  else if (!real.length) { r.score += 1; r.why.push(`only “${blk[0].name}” there`); }
+  else { r.score -= 2 * real.length; r.warn.push(`${real[0].name}${real.length > 1 ? ` +${real.length - 1}` : ""} already there`); }
+  const others = SLOTS.flatMap((x) => d[x]).map(place).filter((x) => x && !x.hidden && x.id !== p.id);
+  if (others.length) {
+    let best = null;
+    for (const o of others) { const dist = placeDist(p, o); if (!best || dist < best.d) best = { d: dist, o }; }
+    if (best.d < 6) { r.score += 3; r.why.push(`near ${best.o.name}`); }
+    else if (best.d < 20) { r.score += 1.5; r.why.push(`close to ${best.o.name}`); }
+    else if (best.d > 60) { r.score -= 4; r.warn.push(`far from the day's plans (${best.o.area})`); }
+  } else if (!["Dubai", "Sharjah"].includes(p.area)) r.score -= 1;
+  else r.score += 0.5;
+  if (travelDay(iso)) { r.score -= 8; r.warn.push("travel day"); }
+  else if (S.trip && S.trip.flights) {
+    const f = Object.values(S.trip.flights).find((x) => x && x.date === iso && x.slots);
+    if (f && f.slots.includes(slot)) { r.score -= 8; r.warn.push(f.label || "flight"); }
+  }
+  if (whoOf(p).includes("family") && (weekend || slot === "evening")) { r.score += 1; r.why.push(weekend ? "weekend — whole family" : "evening — dad can come"); }
+  if (wd === 5 && slot !== "evening") {
+    if (p.area === "Sharjah" && ["museum", "heritage"].includes(p.category)) { r.score -= 6; r.warn.push("Sharjah museums open only 4–8pm on Fridays"); }
+    if (p.areaId === "dubai-old" && p.category === "market" && slot === "morning") { r.score -= 4; r.warn.push("souks are shut Friday mornings"); }
+  }
+  if (p.id === "expo-city" && slot === "evening") { r.score -= 6; r.warn.push("Winter City evenings are Christmas-themed"); }
+  r.score += Math.min(likesOf(p.id).length, 2) * 1.5;
+  if (pace(iso).cls === "full") { r.score -= 1.5; r.warn.push("day is already full"); }
+  const pl = placements(p.id);
+  if (pl.length) { r.score -= 3; r.warn.push(`already on ${dayLabel(pl[0].date)}`); }
+  return r;
+}
+function bestSlots(p, n = 3) {
+  const out = [];
+  for (const iso of tripDates()) for (const sl of SLOTS) { const f = fitFor(p, iso, sl); if (f && !f.warn.some((w) => w === "travel day")) out.push(f); }
+  return out.sort((a, b) => b.score - a.score).slice(0, n);
+}
+function fitLine(f) {
+  if (!f) return "";
+  if (f.warn.length && f.score < 2) return `<span class="fit bad">${icon("alert", "sm")}${esc(f.warn[0])}</span>`;
+  return f.why.length ? `<span class="fit good">${icon("check", "sm")}${esc(f.why.slice(0, 2).join(" · "))}</span>` : "";
+}
+function likers(p, opts = {}) {
+  const lk = likesOf(p.id);
+  if (!lk.length) return "";
+  const both = lk.length >= 2;
+  return `<span class="likers ${both ? "both" : ""}" title="${esc(lk.join(", "))} want${lk.length === 1 ? "s" : ""} this">${lk.slice(0, 3).map((n) => `<span class="lav" style="background:${avColor(n)}">${esc(initials(n)[0])}</span>`).join("")}${both && !opts.compact ? `<span class="both-txt">${lk.length === 2 ? "Both" : lk.length} want it</span>` : ""}</span>`;
+}
+function fitButtons(id, fits) {
+  if (!fits.length) return `<div class="muted" style="font-size:13px">No open slot fits well — pick a day below.</div>`;
+  return fits.map((f) => `<button class="fitbtn" data-act="fit-add" data-id="${esc(id)}" data-date="${f.date}" data-slot="${f.slot}">
+    <span class="fb-when"><b>${esc(dayLabel(f.date))}</b> · ${SLOT_META[f.slot].label}</span>
+    <span class="fb-why ${f.why.length ? "" : "w"}">${esc((f.why.length ? f.why : f.warn).slice(0, 2).join(" · "))}</span>${icon("plus", "sm")}</button>`).join("");
 }
 
 /* ------------------------------------------------------------------ writes */
@@ -378,10 +465,10 @@ function renderPlan() {
 }
 function renderStrip(dates) {
   const today = localISO("Asia/Dubai");
-  return `<div class="strip">${dates.map((iso) => {
+  return `<div class="strip">${dates.map((iso, i) => {
     const p = isoParts(iso); const d = dayData(iso);
     const we = p.wd === 0 || p.wd === 6;
-    return `<button class="sd ${we ? "we" : ""} ${iso === today ? "today" : ""}" data-act="goto-day" data-date="${iso}" title="${esc(dayLabel(iso, true))}${d.title ? " — " + esc(d.title) : ""}">
+    return `${i && p.d === 1 ? `<span class="sd-mon">${MON[p.m - 1]}</span>` : ""}<button class="sd ${we ? "we" : ""} ${iso === today ? "today" : ""}" data-act="goto-day" data-date="${iso}" title="${esc(dayLabel(iso, true))}${d.title ? " — " + esc(d.title) : ""}">
       <span class="w">${WD[p.wd]}</span><span class="n">${p.d}</span>
       <span class="dots"><i class="${d.morning.length ? "m" : ""}"></i><i class="${d.afternoon.length ? "a" : ""}"></i><i class="${d.evening.length ? "e" : ""}"></i></span></button>`;
   }).join("")}</div>`;
@@ -427,16 +514,29 @@ function renderItem(id, iso, slot, idx) {
     <button class="rm" data-act="rm" data-id="${esc(id)}" data-date="${iso}" data-slot="${slot}" data-idx="${idx}" title="Remove from day">${icon("x", "sm")}</button>
   </div>`;
 }
+function libShow() {
+  if (ui.lib.show) return ui.lib.show;
+  return likedIds().length ? "shortlist" : "all";
+}
 function renderLib() {
+  const sl = shortlist().length, show = libShow();
   return `<aside class="lib">
     <div class="lib-head">
       <h2>Places <span class="muted">${visiblePlaces().length}</span></h2>
-      <label class="search">${icon("search", "sm")}<input data-fk="libq" id="libq" placeholder="Search places, areas, vibes…" value="${esc(ui.lib.q)}" autocomplete="off"></label>
-      <div class="seg">${[["all", "All"], ["unplanned", "Not in plan"], ["liked", "Liked"]].map(([k, l]) => `<button data-act="lib-show" data-k="${k}" class="${ui.lib.show === k ? "on" : ""}">${l}</button>`).join("")}</div>
+      <label class="search">${icon("search", "sm")}<input data-fk="libq" id="libq" placeholder="Search places, vibes, categories…" value="${esc(ui.lib.q)}" autocomplete="off"></label>
+      <div class="seg">${[["shortlist", `${icon("heart", "sm")}Shortlist${sl ? ` <b>${sl}</b>` : ""}`], ["all", "All"], ["unplanned", "Not in plan"]].map(([k, l]) => `<button data-act="lib-show" data-k="${k}" class="${show === k ? "on" : ""}">${l}</button>`).join("")}</div>
     </div>
     <div class="lib-list">${renderLibList()}</div>
-    <div class="lib-foot">${icon("grip", "sm")}Drag onto a day, or click to open</div>
+    <div class="lib-foot">${icon("grip", "sm")}Drag onto a day, or tap + for the best slots</div>
   </aside>`;
+}
+function libRow(p, extra = "") {
+  const pl = placements(p.id);
+  return `<div class="lrow ${extra}" draggable="true" data-act="open" data-id="${esc(p.id)}">
+      ${thumb(p)}<div class="tx"><div class="nm">${esc(p.name)}</div>
+      <div class="mt"><span class="vds">${vibeDots(p)}</span>${pl.length ? `<span class="used">${esc(dayLabel(pl[0].date))}</span> · ` : ""}${esc([catOf(p), DURATION[p.duration]].filter(Boolean).join(" · "))}${p.status === "closed" ? ` · <span style="color:var(--bad)">closed</span>` : ""}</div></div>
+      ${likers(p, { compact: true })}
+      <button class="iconbtn add" data-act="add-to" data-id="${esc(p.id)}" title="Find the best slot">${icon("plus", "sm")}</button></div>`;
 }
 function matchQ(p, q) {
   if (!q) return true;
@@ -444,23 +544,33 @@ function matchQ(p, q) {
   return q.toLowerCase().split(/\s+/).every((w) => hay.includes(w));
 }
 function renderLibList() {
-  const q = ui.lib.q.trim();
-  let list = visiblePlaces().filter((p) => matchQ(p, q));
-  if (ui.lib.show === "unplanned") list = list.filter((p) => !placements(p.id).length);
-  if (ui.lib.show === "liked") list = list.filter((p) => likesOf(p.id).length);
-  list.sort((a, b) => emirateRank(a.area) - emirateRank(b.area) || a.name.localeCompare(b.name));
+  const q = ui.lib.q.trim(), show = libShow();
   let html = "";
-  if (!q && ui.lib.show === "all") {
+  if (show === "shortlist") {
+    const liked = likedIds().map(place).filter((p) => matchQ(p, q));
+    const todo = liked.filter((p) => !placements(p.id).length).sort((a, b) => likesOf(b.id).length - likesOf(a.id).length || a.name.localeCompare(b.name));
+    const done = liked.filter((p) => placements(p.id).length);
+    if (!liked.length) return `<div class="empty" style="margin:8px">${icon("heart")}<div style="margin-top:6px"><b>Your shortlist is empty.</b><br>Tap the heart on anything in <button class="linkbtn" data-act="view" data-view="explore">Explore</button> and it lands here, ready to drop into a day.</div></div>`;
+    if (todo.length) {
+      html += `<div class="lib-group">To schedule · ${todo.length}</div>`;
+      for (const p of todo) {
+        const b = bestSlots(p, 1)[0];
+        html += libRow(p) + (b ? `<button class="lib-fit" data-act="fit-add" data-id="${esc(p.id)}" data-date="${b.date}" data-slot="${b.slot}">${icon("plus", "sm")}<span>Best fit: <b>${esc(dayLabel(b.date))} ${SLOT_META[b.slot].label.toLowerCase()}</b>${b.why.length ? " — " + esc(b.why[0]) : ""}</span></button>` : "");
+      }
+    } else html += `<div class="empty" style="margin:8px">Everything you hearted is scheduled.</div>`;
+    if (done.length) { html += `<div class="lib-group">Scheduled · ${done.length}</div>`; for (const p of done) html += libRow(p, "dim"); }
+    return html;
+  }
+  let list = visiblePlaces().filter((p) => matchQ(p, q));
+  if (show === "unplanned") list = list.filter((p) => !placements(p.id).length);
+  list.sort((a, b) => emirateRank(a.area) - emirateRank(b.area) || a.name.localeCompare(b.name));
+  if (!q && show === "all") {
     html += `<div class="lib-group">Quick blocks</div><div class="blocks">${blocks().map((b) => `<span class="block-chip" draggable="true" data-act="open" data-id="${esc(b.id)}" title="${esc(b.description || "")}">${esc(b.name)}</span>`).join("")}</div>`;
   }
   let cur = null;
   for (const p of list) {
     if (p.area !== cur) { cur = p.area; html += `<div class="lib-group">${esc(cur)}</div>`; }
-    const pl = placements(p.id); const lk = likesOf(p.id).length;
-    html += `<div class="lrow" draggable="true" data-act="open" data-id="${esc(p.id)}">
-      ${thumb(p)}<div class="tx"><div class="nm">${esc(p.name)}</div>
-      <div class="mt"><span class="vds">${vibeDots(p)}</span>${pl.length ? `<span class="used">${esc(dayLabel(pl[0].date))}</span> · ` : ""}${esc([catOf(p), DURATION[p.duration]].filter(Boolean).join(" · "))}${lk ? ` · ♥ ${lk}` : ""}${p.status === "closed" ? ` · <span style="color:var(--bad)">closed</span>` : ""}</div></div>
-      <button class="iconbtn add" data-act="add-to" data-id="${esc(p.id)}" title="Add to a day">${icon("plus", "sm")}</button></div>`;
+    html += libRow(p);
   }
   if (!list.length) html += `<div class="empty" style="margin:8px">Nothing matches.</div>`;
   return html;
@@ -500,7 +610,7 @@ function renderExplore() {
     <select class="select" data-ex="emirate"><option value="">All areas</option>${emirates.map((e) => `<option ${ui.ex.emirate === e ? "selected" : ""}>${esc(e)}</option>`).join("")}</select>
     <select class="select" data-ex="cat"><option value="">All categories</option>${Object.entries(CATEGORIES).filter(([k]) => visiblePlaces().some((p) => p.category === k)).map(([k, c]) => `<option value="${k}" ${ui.ex.cat === k ? "selected" : ""}>${c.many}</option>`).join("")}</select>
     <select class="select" data-ex="tag"><option value="">Any vibe</option><optgroup label="Vibe">${Object.entries(VIBES).map(([t, v]) => `<option value="${t}" ${ui.ex.tag === t ? "selected" : ""}>${v.label}</option>`).join("")}</optgroup><optgroup label="Good for">${Object.entries(WHO).map(([t, l]) => `<option value="${t}" ${ui.ex.tag === t ? "selected" : ""}>${l}</option>`).join("")}</optgroup></select>
-    <select class="select" data-ex="show">${[["all", "Everything"], ["unplanned", "Not in plan"], ["planned", "In the plan"], ["liked", "Liked"], ["book", "Needs booking"], ["new", "Newly added"]].map(([k, l]) => `<option value="${k}" ${ui.ex.show === k ? "selected" : ""}>${l}</option>`).join("")}</select>
+    <select class="select" data-ex="show">${[["all", "Everything"], ["unplanned", "Not in plan"], ["planned", "In the plan"], ["liked", "♥ Shortlist"], ["book", "Needs booking"], ["new", "Newly added"]].map(([k, l]) => `<option value="${k}" ${ui.ex.show === k ? "selected" : ""}>${l}</option>`).join("")}</select>
   </div>
   <div class="grid" id="exgrid">${renderExGrid()}</div>`;
 }
@@ -511,10 +621,10 @@ function renderExGrid() {
     const pl = placements(p.id); const lk = likesOf(p.id); const mine = meLikes(p.id);
     return `<article class="pcard" data-act="open" data-id="${esc(p.id)}" style="position:relative">
       ${thumb(p)}
-      <div class="ov">${p.status === "closed" ? `<span class="chip bad">Closed</span>` : ""}${pl.length ? `<span class="chip accent">${esc(dayLabel(pl[0].date))}</span>` : ""}${p.isNew ? `<span class="chip">New</span>` : ""}</div>
+      <div class="ov">${lk.length >= 2 ? `<span class="chip both">${icon("heart")}${lk.length === 2 ? "Both want it" : lk.length + " want it"}</span>` : ""}${p.status === "closed" ? `<span class="chip bad">Closed</span>` : ""}${pl.length ? `<span class="chip accent">${esc(dayLabel(pl[0].date))}</span>` : ""}${p.isNew ? `<span class="chip">New</span>` : ""}</div>
       <div class="bd">${catOf(p) ? `<div class="cat">${esc(catOf(p))}</div>` : ""}<div class="nm">${esc(p.name)}</div><div class="sm">${esc(p.summary || p.description || "")}</div>
       ${vibeChips(p)}<div class="ft"><span class="chip">${esc(p.neighborhood || p.area)}</span><span class="chip">${esc(DURATION[p.duration] || "")}</span>${bookChip(p)}
-      <button class="likes ${mine ? "on" : ""}" data-act="like" data-id="${esc(p.id)}" title="${esc(lk.join(", ") || "Like")}">${icon("heart")}${lk.length || ""}</button></div></div>
+      <span class="card-acts">${likers(p, { compact: true })}<button class="likes ${mine ? "on" : ""}" data-act="like" data-id="${esc(p.id)}" title="${mine ? "Remove from shortlist" : "Add to shortlist"}">${icon("heart")}</button>${pl.length ? "" : `<button class="planbtn" data-act="add-to" data-id="${esc(p.id)}" title="Find the best slot">${icon("plus", "sm")}Plan</button>`}</span></div></div>
     </article>`;
   }).join("");
 }
@@ -584,8 +694,7 @@ function renderActivity() {
       <div class="card"><h2>${icon("plane")}Trip</h2>
         <div class="facts">
           ${fl.outbound ? `<div class="fact">${icon("plane", "sm")}<div>${esc(fl.outbound.label || "")}</div></div>` : ""}
-          ${fl.arrive ? `<div class="fact">${icon("plane", "sm")}<div><b>Arrive</b> ${esc(dayLabel(fl.arrive.date, true))} — ${esc(fl.arrive.label || "")}</div></div>` : ""}
-          ${fl.depart ? `<div class="fact">${icon("plane", "sm")}<div><b>Depart</b> ${esc(dayLabel(fl.depart.date, true))} — ${esc(fl.depart.label || "")}</div></div>` : ""}
+          ${Object.entries(fl).filter(([k, f]) => k !== "outbound" && f && f.date).sort((a, b) => a[1].date.localeCompare(b[1].date)).map(([k, f]) => `<div class="fact">${icon("plane", "sm")}<div><b>${esc(f.title || (k === "arrive" ? "Arrive" : "Depart"))}</b> ${esc(dayLabel(f.date, true))} — ${esc(f.label || "")}</div></div>`).join("")}
           ${t.base ? `<div class="fact">${icon("pin", "sm")}<div>${esc(t.base)}</div></div>` : ""}
         </div>
       </div>
@@ -653,8 +762,9 @@ function drawerPlace(id) {
       ${vibesOf(p).length || whoOf(p).length ? `<div class="vibe-row">${vibeChips(p)}${whoOf(p).length ? `<span class="who-for">Good for ${esc(whoOf(p).map((t) => WHO[t].toLowerCase()).join(" · "))}</span>` : ""}</div>` : ""}
       ${p.summary ? `<p class="lead">${esc(p.summary)}</p>` : ""}
 
-      <div class="planbox"><h4>In the plan</h4>
+      <div class="planbox"><h4>${pl.length ? "In the plan" : "Best slots for this"}</h4>
         ${pl.length ? `<div class="inplan">${pl.map((x) => `<div class="r">${icon("cal", "sm")}${esc(dayLabel(x.date, true))} · ${SLOT_META[x.slot].label}<span class="spacer"></span><button class="btn sm ghost" data-act="goto-day" data-date="${x.date}">View</button><button class="btn sm ghost danger" data-act="rm" data-id="${esc(id)}" data-date="${x.date}" data-slot="${x.slot}" data-idx="${x.idx}">Remove</button></div>`).join("")}</div>` : ""}
+        ${p.hidden ? "" : `${pl.length ? `<h4 style="margin-top:12px">Best open slots</h4>` : ""}<div class="fits">${fitButtons(id, bestSlots(p, 3))}</div><div class="or">or pick a day</div>`}
         <div class="row">
           <select class="select" id="addDate">${dates.map((iso) => `<option value="${iso}" ${iso === defDate ? "selected" : ""}>${esc(dayLabel(iso, true))}${dayData(iso).title ? " — " + esc(dayData(iso).title).slice(0, 28) : ""}</option>`).join("")}</select>
           <select class="select" id="addSlot">${SLOTS.map((s) => `<option value="${s}" ${s === defSlot ? "selected" : ""}>${SLOT_META[s].label}</option>`).join("")}</select>
@@ -668,7 +778,7 @@ function drawerPlace(id) {
       ${links ? `<div class="links" style="margin-top:10px">${links}</div>` : ""}
       ${arr(p.todo).length ? `<div class="sec"><h3>Don't miss</h3><ul class="checks">${arr(p.todo).map((t) => `<li>${icon("check", "sm")}<span>${esc(t)}</span></li>`).join("")}</ul></div>` : ""}
       ${arr(p.tips).length ? `<div class="sec"><h3>Tips</h3><ul class="list">${arr(p.tips).map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
-      ${p.hidden ? "" : `<div class="sec"><h3>Who wants this</h3><div class="votes"><button class="heart ${mine ? "on" : ""}" data-act="like" data-id="${esc(id)}">${icon("heart", "sm")}${mine ? "You're in" : "I want this"}</button><span class="who">${lk.length ? esc(lk.join(", ")) : "No one yet"}</span></div></div>`}
+      ${p.hidden ? "" : `<div class="sec"><h3>Shortlist</h3><div class="votes"><button class="heart ${mine ? "on" : ""}" data-act="like" data-id="${esc(id)}">${icon("heart", "sm")}${mine ? "On your shortlist" : "Add to shortlist"}</button>${likers(p)}<span class="who">${lk.length ? esc(lk.join(", ")) : "No one yet"}</span></div></div>`}
       <div class="sec"><h3>Comments</h3>
         <div class="comments">${cm.length ? cm.map((c) => `<div class="cmt ${c.kind === "agent" ? "agent" : ""}">${c.kind === "agent" ? `<span class="av" style="background:var(--agent)">${icon("spark", "sm")}</span>` : avatar(c.by || "?")}<div class="b"><div class="h"><b>${esc(c.by || "Someone")}</b> · ${esc(ago(c.at))}</div>${esc(c.text)}</div></div>`).join("") : `<div class="muted" style="font-size:13px">No comments yet.</div>`}</div>
         <form class="compose" data-form="comment" data-id="${esc(id)}"><input data-fk="cmt:${esc(id)}" name="t" placeholder="Add a comment…" autocomplete="off"><button class="btn sm primary">Post</button></form>
@@ -714,8 +824,8 @@ function pickDefaultDate(p) {
 }
 
 /* ------------------------------------------------------------------ modals */
-function openModal(html, onMount) {
-  const m = $("#modal"); m.innerHTML = `<div class="modal" role="dialog" aria-modal="true">${html}</div>`; m.classList.add("on");
+function openModal(html, onMount, cls = "") {
+  const m = $("#modal"); m.innerHTML = `<div class="modal ${cls}" role="dialog" aria-modal="true">${html}</div>`; m.classList.add("on");
   if (onMount) onMount(m);
   const f = $("input,select,textarea", m); if (f && !("ontouchstart" in window)) f.focus();
 }
@@ -732,24 +842,46 @@ function setName(n) {
   toast(`Hi ${n} 👋`);
 }
 function openPicker(date, slot) {
-  openModal(`<h2>Add to ${esc(dayLabel(date, true))}</h2><p>${SLOT_META[slot].label} · pick a place or a quick block</p>
-    <label class="search">${icon("search", "sm")}<input id="pickq" placeholder="Search…" autocomplete="off"></label>
+  const st = { tab: shortlist().length ? "shortlist" : "suggested", q: "" };
+  const d = dayData(date);
+  openModal(`<h2>Add to ${esc(dayLabel(date, true))} · ${SLOT_META[slot].label.toLowerCase()}</h2>
+    <p>${esc([d.title, dayHints(date).map((h) => h.text).join(" · ")].filter(Boolean).join(" — "))}</p>
+    <div class="ptabs" id="ptabs"></div>
+    <label class="search">${icon("search", "sm")}<input id="pickq" placeholder="Search all places, vibes, categories…" autocomplete="off"></label>
     <div class="picker" id="picklist"></div>`, (m) => {
+    const row = (p, f) => `<div class="lrow prow" data-act="pick-place" data-id="${esc(p.id)}" data-date="${date}" data-slot="${slot}">${thumb(p)}<div class="tx"><div class="nm">${esc(p.name)}</div>
+      <div class="mt">${p.hidden ? "Quick block" : `<span class="vds">${vibeDots(p)}</span>` + esc([catOf(p), p.neighborhood || p.area].filter(Boolean).join(" · "))}</div>${fitLine(f)}</div>${p.hidden ? "" : likers(p, { compact: true })}<span class="pick-add">${icon("plus", "sm")}</span></div>`;
     const draw = () => {
-      const q = $("#pickq", m).value.trim();
-      const list = [...(q ? [] : blocks()), ...visiblePlaces().filter((p) => matchQ(p, q)).sort((a, b) => (placements(a.id).length - placements(b.id).length) || (likesOf(b.id).length - likesOf(a.id).length) || emirateRank(a.area) - emirateRank(b.area))];
-      $("#picklist", m).innerHTML = list.slice(0, 80).map((p) => `<div class="lrow" data-act="pick-place" data-id="${esc(p.id)}" data-date="${date}" data-slot="${slot}" style="cursor:pointer">${thumb(p)}<div class="tx"><div class="nm">${esc(p.name)}</div><div class="mt">${p.hidden ? "Quick block" : `<span class="vds">${vibeDots(p)}</span>` + esc([catOf(p), p.area].filter(Boolean).join(" · "))}${placements(p.id).length ? ` · <span class="used">${esc(dayLabel(placements(p.id)[0].date))}</span>` : ""}</div></div></div>`).join("") || `<div class="empty">Nothing matches.</div>`;
+      const q = st.q.trim(); const sl = shortlist();
+      $("#ptabs", m).innerHTML = [["shortlist", `${icon("heart", "sm")}Shortlist <b>${sl.length}</b>`], ["suggested", "Suggested"], ["all", "All"]].map(([k, l]) => `<button data-act="pick-tab" data-k="${k}" class="${st.tab === k && !q ? "on" : ""}">${l}</button>`).join("");
+      let list = [], html = "";
+      const scored = (xs) => xs.map((p) => ({ p, f: fitFor(p, date, slot) })).sort((a, b) => (b.f ? b.f.score : -99) - (a.f ? a.f.score : -99));
+      if (q) list = scored(visiblePlaces().filter((p) => matchQ(p, q)));
+      else if (st.tab === "shortlist") {
+        list = scored(sl);
+        if (!list.length) html = `<div class="empty">Nothing on the shortlist yet. Heart places in Explore and they show up here, ranked for this slot.</div>`;
+      } else if (st.tab === "suggested") list = scored(visiblePlaces().filter((p) => !placements(p.id).length)).filter((x) => x.f && x.f.score > 0).slice(0, 30);
+      else {
+        html = `<div class="lib-group">Quick blocks</div>` + blocks().map((b) => row(b, null)).join("") + `<div class="lib-group">All places</div>`;
+        list = scored(visiblePlaces());
+      }
+      html += list.map(({ p, f }) => row(p, f)).join("");
+      $("#picklist", m).innerHTML = html || `<div class="empty">Nothing matches.</div>`;
     };
-    $("#pickq", m).addEventListener("input", draw); draw();
-  });
+    m._pickTab = (k) => { st.tab = k; st.q = ""; $("#pickq", m).value = ""; draw(); };
+    $("#pickq", m).addEventListener("input", (e) => { st.q = e.target.value; draw(); });
+    draw();
+  }, "wide");
 }
 function openAddTo(id) {
   const p = place(id); if (!p) return;
-  const dates = tripDates(); const defDate = pickDefaultDate(p); const defSlot = defaultSlot(p);
-  openModal(`<h2>Add ${esc(p.name)}</h2><p>${esc(p.area)} · ${esc(DURATION[p.duration] || "")}</p>
-    <label>Day</label><select id="mdDate">${dates.map((iso) => `<option value="${iso}" ${iso === defDate ? "selected" : ""}>${esc(dayLabel(iso, true))}${dayData(iso).title ? " — " + esc(dayData(iso).title) : ""}</option>`).join("")}</select>
-    <label>Time of day</label><select id="mdSlot">${SLOTS.map((s) => `<option value="${s}" ${s === defSlot ? "selected" : ""}>${SLOT_META[s].label}</option>`).join("")}</select>
-    <div class="actions"><button class="btn ghost" data-act="modal-close">Cancel</button><button class="btn primary" data-act="add-modal" data-id="${esc(id)}">Add to plan</button></div>`);
+  const dates = tripDates(); const fits = bestSlots(p, 4); const defDate = fits[0] ? fits[0].date : pickDefaultDate(p); const defSlot = fits[0] ? fits[0].slot : defaultSlot(p);
+  openModal(`<h2>Plan ${esc(p.name)}</h2><p>${esc([catOf(p), p.area, DURATION[p.duration]].filter(Boolean).join(" · "))}</p>
+    <div class="fits">${fitButtons(id, fits)}</div>
+    <div class="or">or pick a day</div>
+    <div class="row2"><select id="mdDate">${dates.map((iso) => `<option value="${iso}" ${iso === defDate ? "selected" : ""}>${esc(dayLabel(iso, true))}${dayData(iso).title ? " — " + esc(dayData(iso).title) : ""}</option>`).join("")}</select>
+    <select id="mdSlot">${SLOTS.map((x) => `<option value="${x}" ${x === defSlot ? "selected" : ""}>${SLOT_META[x].label}</option>`).join("")}</select></div>
+    <div class="actions"><button class="btn ghost" data-act="modal-close">Cancel</button><button class="btn primary" data-act="add-modal" data-id="${esc(id)}">Add</button></div>`);
 }
 function openPlaceForm(id) {
   const p = id ? place(id) : null; const pr = (p && p.practical) || {};
@@ -807,13 +939,15 @@ document.addEventListener("click", (e) => {
     case "pick": openPicker(t.dataset.date, t.dataset.slot); break;
     case "pick-place": closeModal(); moveItem(id, null, { date: t.dataset.date, slot: t.dataset.slot }); toast(`Added ${place(id).name}`); break;
     case "add-to": e.stopPropagation(); openAddTo(id); break;
+    case "fit-add": { e.stopPropagation(); const date = t.dataset.date, slot = t.dataset.slot; closeModal(); moveItem(id, null, { date, slot }); toast(`Added ${place(id).name} to ${dayLabel(date)} ${SLOT_META[slot].label.toLowerCase()}`, "View", () => gotoDay(date)); break; }
+    case "pick-tab": { const m = $("#modal"); if (m._pickTab) m._pickTab(t.dataset.k); break; }
     case "add-modal": { const date = $("#mdDate").value, slot = $("#mdSlot").value; closeModal(); moveItem(id, null, { date, slot }); toast(`Added to ${dayLabel(date)}`, "View", () => gotoDay(date)); break; }
     case "add-here": { const date = $("#addDate").value, slot = $("#addSlot").value; moveItem(id, null, { date, slot }); toast(`Added to ${dayLabel(date)}`, "View", () => gotoDay(date)); break; }
     case "goto-day": gotoDay(t.dataset.date); break;
     case "view": setView(t.dataset.view); break;
     case "toggle-lib": ui.libOpen = !ui.libOpen; localStorage.setItem("uaeTrip2:lib", ui.libOpen ? "1" : "0"); render(); break;
     case "lib-show": ui.lib.show = t.dataset.k; render(); break;
-    case "like": { e.stopPropagation(); const k = keyOf(me()); const on = !meLikes(id); if (!ui.me) return askName(); patch({ [`votes/${id}/${k}`]: on ? me() : null }, on ? `wants to do ${place(id).name}` : null, id); break; }
+    case "like": { e.stopPropagation(); const k = keyOf(me()); const on = !meLikes(id); if (!ui.me) return askName(); patch({ [`votes/${id}/${k}`]: on ? me() : null }, on ? `shortlisted ${place(id).name}` : null, id); if (on && !placements(id).length) toast(`Added ${place(id).name} to the shortlist`, "Plan it", () => openAddTo(id)); break; }
     case "book": { const p = place(id); patch({ [`bookings/${id}/status`]: t.dataset.k, [`bookings/${id}/by`]: me(), [`bookings/${id}/at`]: Date.now() }, t.dataset.k === "booked" ? `booked ${p.name}` : t.dataset.k === "skip" ? `marked ${p.name} as not needing a booking` : `marked ${p.name} as still to book`, id); break; }
     case "gal": ui.galleryIdx = +t.dataset.k; renderDrawer(); break;
     case "new-place": openPlaceForm(null); break;

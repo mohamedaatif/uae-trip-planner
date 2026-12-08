@@ -3,13 +3,13 @@
   "schema": 2,
   "title": "UAE · December 2026",
   "startDate": "2026-12-13",
-  "endDate": "2026-12-27",
-  "updatedAt": 1796701426594,
+  "endDate": "2027-01-03",
+  "updatedAt": 1796702280348,
   "updatedBy": "Claude (setup)"
  },
  "trip": {
   "title": "UAE · December 2026",
-  "subtitle": "Sun 13 – Sun 27 Dec · Dubai base",
+  "subtitle": "Sun 13 Dec – Sun 3 Jan · Dubai base",
   "base": "Staying with family in Al Qusais, east Dubai, right by the Sharjah border: about 15 min to DXB and 20 min to central Sharjah. Friends in Abu Dhabi.",
   "home": {
    "label": "Home (Al Qusais)",
@@ -30,11 +30,22 @@
    },
    "arrive": {
     "date": "2026-12-13",
-    "label": "Land DXB 20:55 · QR1014"
+    "title": "Arrive",
+    "label": "Land DXB 20:55 · QR1014",
+    "blocksDay": true
    },
    "depart": {
     "date": "2026-12-27",
-    "label": "Fly 17:00 to India · leave home ~13:45"
+    "title": "Aatif departs",
+    "label": "Aatif flies 17:00 to India · leave home ~13:45",
+    "slots": [
+     "afternoon"
+    ]
+   },
+   "departZulfiya": {
+    "date": "2027-01-03",
+    "title": "Zulfiya departs",
+    "label": "Zulfiya flies · time TBC"
    }
   },
   "weekdayHints": {
@@ -52,6 +63,7 @@
    "Friday: prayer ~12:45pm. Old Dubai souks (Deira, Bur Dubai) are quiet or shut on Friday mornings.",
    "Rest days stay low-key but active — cultural breakfasts, hammam/spa, cafés, gentle sightseeing, food. Not pool or beach days.",
    "Transport: the family car is likely free for the whole trip, so we drive most days. For Old Dubai and Deira, where parking is painful, take the Metro Green Line from Al Qusais. Roads across the Dubai–Sharjah border jam from about 7 to 10am and 5 to 9pm.",
+   "Aatif flies out Sun 27 Dec; Zulfiya stays with her family until Sun 3 Jan. Days after the 27th are hers: family-paced, mostly Sharjah and east Dubai. Jan 1 is a public holiday.",
    "He grew up in Abu Dhabi, she grew up in Sharjah — favour discovering what neither of us ever explored.",
    "Anything that needs tickets or a slot goes on the Bookings tab; mark it booked and add the reference.",
    "AI agents: read AGENTS.md first and log every change."
@@ -5396,8 +5408,100 @@
    ]
   },
   "2026-12-27": {
-   "title": "Fly 17:00",
-   "note": "Flight to India at 17:00. DXB is about 15 min from Al Qusais; leave home by ~13:45 and confirm the terminal the day before. Light breakfast, last bags.",
+   "title": "Aatif flies 17:00 · Zulfiya stays on",
+   "note": "Aatif's flight to India is at 17:00. DXB is about 15 min from Al Qusais: leave home by ~13:45 and confirm the terminal the day before. Light breakfast, last bags. Zulfiya stays with her family until Sun 3 Jan.",
+   "morning": [
+    "g-brunch-pack"
+   ],
+   "evening": [
+    "g-family-dinner-home"
+   ]
+  },
+  "2026-12-28": {
+   "title": "Easy day · Sharjah Aquarium",
+   "note": "Day after the airport run, so keep it gentle. The Aquarium and the Maritime Museum next door share a ticket; Al Khan is about 20 min from home.",
+   "hint": "Zulfiya + family",
+   "morning": [
+    "g-slow-morning"
+   ],
+   "afternoon": [
+    "sharjah-aquarium"
+   ],
+   "evening": [
+    "g-family-dinner-home"
+   ]
+  },
+  "2026-12-29": {
+   "title": "Sharjah art & the Blue Souk",
+   "note": "Sharjah Art Museum is free. Central Souq (the Blue Souk) is the place for carpets, gold and gifts. Cross back into Dubai before 5pm or after 9pm to miss the border jam.",
+   "hint": "Zulfiya + family",
+   "morning": [
+    "sharjah-art-museum"
+   ],
+   "afternoon": [
+    "central-souq"
+   ],
+   "evening": [
+    "g-family-dinner-home"
+   ]
+  },
+  "2026-12-30": {
+   "title": "Café morning · Al Noor Island",
+   "note": "Al Noor Island is best from late afternoon into the evening, when the light sculptures come on. Dad can join for dinner after work.",
+   "hint": "Zulfiya + family",
+   "morning": [
+    "g-cafe-morning"
+   ],
+   "afternoon": [
+    "al-noor-island"
+   ],
+   "evening": [
+    "g-family-dinner-out"
+   ]
+  },
+  "2026-12-31": {
+   "title": "New Year's Eve at home",
+   "note": "Keep it local. Downtown, Sheikh Zayed Road and the Palm gridlock from mid-afternoon, and road closures start early.",
+   "hint": "Zulfiya + family",
+   "morning": [
+    "g-slow-morning"
+   ],
+   "evening": [
+    "g-family-dinner-home"
+   ]
+  },
+  "2027-01-01": {
+   "title": "New Year's Day · Safari Park",
+   "note": "Public holiday, so the whole family is free. Friday prayer is about 12:45, so head out after. Dubai Safari Park (Al Warqa) is about 20 min from home; check the last-entry time.",
+   "hint": "Public holiday · dad's off",
+   "morning": [
+    "g-slow-morning"
+   ],
+   "afternoon": [
+    "dubai-safari-park"
+   ],
+   "evening": [
+    "g-family-dinner-out"
+   ]
+  },
+  "2027-01-02": {
+   "title": "Last weekend · Mleiha desert",
+   "note": "Saturday, whole family. Mleiha is about 50 min inland: fossil rock, the archaeology centre and sunset over the dunes. Back for a farewell dinner at home.",
+   "hint": "Zulfiya + family",
+   "morning": [
+    "g-brunch"
+   ],
+   "afternoon": [
+    "mleiha"
+   ],
+   "evening": [
+    "g-family-dinner-home"
+   ]
+  },
+  "2027-01-03": {
+   "title": "Zulfiya flies home",
+   "note": "Flight time TBC — add it to the trip facts (or ask an agent) so the day can be planned around it.",
+   "hint": "Zulfiya + family",
    "morning": [
     "g-brunch-pack"
    ]

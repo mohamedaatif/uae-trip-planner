@@ -51,7 +51,7 @@ const isUrl = (u) => typeof u === "string" && /^https?:\/\/\S+$/.test(u);
 
 async function tripDates() {
   const m = (await get("meta")) || {};
-  const out = []; const start = m.startDate || "2026-12-13", end = m.endDate || "2026-12-27";
+  const out = []; const start = m.startDate || "2026-12-13", end = m.endDate || "2027-01-03";
   for (let d = new Date(start + "T00:00:00Z"); d.toISOString().slice(0, 10) <= end; d.setUTCDate(d.getUTCDate() + 1)) out.push(d.toISOString().slice(0, 10));
   return out;
 }
