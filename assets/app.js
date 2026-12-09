@@ -236,7 +236,7 @@ function fitFor(p, iso, slot) {
   if (sf >= 3) r.why.push(p.duration === "evening" ? "an evening place" : `best in the ${slot}`);
   else if (sf <= -2) r.warn.push(p.duration === "evening" ? "better in the evening" : "needs daylight hours");
   const d = dayData(iso);
-  const here = d[slot].map(place).filter(Boolean);
+  const here = d[slot].map(place).filter((x) => x && x.id !== p.id);
   const real = here.filter((x) => !x.hidden && x.id !== p.id), blk = here.filter((x) => x.hidden);
   if (!here.length) { r.score += 2; r.why.push("slot is free"); }
   else if (!real.length) { r.score += 1; r.why.push(`only “${blk[0].name}” there`); }
