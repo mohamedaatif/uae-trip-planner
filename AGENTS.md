@@ -44,7 +44,7 @@ These come from the travellers. The live copy is at `plans/dubai-dec-2026/trip/r
 3. **Friday prayer is about 12:45pm.** Deira and Bur Dubai souks are quiet or closed on Friday mornings. Sharjah museums open only 4–8pm on Fridays.
 4. **Rest days are low-key but active:** cultural breakfasts, hammam or spa, cafés, gentle sightseeing, food. Not pool or beach days.
 5. **Transport:** the family car is likely free for the whole trip, so plan driving days freely. For Old Dubai and Deira, prefer the Metro Green Line from Al Qusais. Roads across the Dubai–Sharjah border jam from about 7 to 10am and 5 to 9pm. Day routes in the app start from `trip.home.mapsQuery`. Set `days/<d>/routeFrom` to `"none"` (or another start point) on days that begin away from home.
-6. **A vacation, not a tour:** he grew up in Abu Dhabi and she grew up in Dubai. Skip the standard tourist circuit; favour rest, good food and family time, with only a few genuinely new things.
+6. **A vacation, not a packed tour:** he grew up in Abu Dhabi and she grew up in Dubai. Some touristy highlights are welcome, but keep days unhurried: one main thing a day (two at most), slow mornings, good food, family time. Aim for Easy or Balanced on the app's pace meter, never Full.
 7. **Fixed times:** land DXB Sun 13 Dec at 20:55. Aatif flies out Sun 27 Dec at 17:00 (leave home about 13:45). Zulfiya flies Sun 3 Jan (time TBC). Dec 28 – Jan 3 are her days with family: keep them family-paced. Jan 1 is a public holiday.
 
 ## Guardrails
