@@ -4,7 +4,7 @@
   "title": "UAE · December 2026",
   "startDate": "2026-12-13",
   "endDate": "2027-01-03",
-  "updatedAt": 1796704907655,
+  "updatedAt": 1796787840744,
   "updatedBy": "Claude (setup)"
  },
  "trip": {
@@ -64,7 +64,7 @@
    "Rest days stay low-key but active — cultural breakfasts, hammam/spa, cafés, gentle sightseeing, food. Not pool or beach days.",
    "Transport: the family car is likely free for the whole trip, so we drive most days. For Old Dubai and Deira, where parking is painful, take the Metro Green Line from Al Qusais. Roads across the Dubai–Sharjah border jam from about 7 to 10am and 5 to 9pm.",
    "Aatif flies out Sun 27 Dec; Zulfiya stays with her family until Sun 3 Jan. Days after the 27th are hers: family-paced, mostly Sharjah and east Dubai. Jan 1 is a public holiday.",
-   "He grew up in Abu Dhabi, she grew up in Sharjah — favour discovering what neither of us ever explored.",
+   "This is a vacation, not a sightseeing tour. He grew up in Abu Dhabi and she grew up in Dubai, so skip the standard tourist circuit. Favour rest, good food and family time, with only a few genuinely new things neither of us got around to.",
    "Anything that needs tickets or a slot goes on the Bookings tab; mark it booked and add the reference.",
    "AI agents: read AGENTS.md first and log every change."
   ]
@@ -7991,32 +7991,26 @@
  },
  "days": {
   "2026-12-13": {
-   "title": "Arrive · welcome home",
-   "note": "Land DXB 20:55 (QR1014). Immigration and bags take about an hour. Al Qusais is about 15 min from the airport, so we're home by ~22:15. Nothing else planned.",
    "evening": [
     "g-arrive"
-   ]
+   ],
+   "note": "Land DXB 20:55 (QR1014). Immigration and bags take about an hour. Al Qusais is about 15 min from the airport, so we're home by ~22:15. Nothing else planned.",
+   "title": "Arrive · welcome home"
   },
   "2026-12-14": {
-   "title": "Jet-lag day · Dubai Frame",
-   "note": "Montreal is 9 hrs behind — keep it gentle. Dubai Frame late afternoon (last entry ≈ 8:15pm) so the sky glass and sunset views overlap.",
-   "morning": [
-    "g-slow-morning"
-   ],
    "afternoon": [
     "dubai-frame"
    ],
    "evening": [
     "g-family-dinner-home"
-   ]
+   ],
+   "morning": [
+    "g-slow-morning"
+   ],
+   "note": "Montreal is 9 hrs behind — keep it gentle. Dubai Frame late afternoon (last entry ≈ 8:15pm) so the sky glass and sunset views overlap.",
+   "title": "Jet-lag day · Dubai Frame"
   },
   "2026-12-15": {
-   "title": "Old Dubai, end to end",
-   "note": "Weekday, souks fully open. Leave the car: take the Green Line from Al Qusais to Gold Souq or Al Ghubaiba, because parking around the souks is painful. Al Fahidi Fort reopened Nov 26 (AED 25). Lunch at Al Ustad, then Shindagha (AED 50). The family meets us at Al Seef after work for dinner at Al Fanar.",
-   "morning": [
-    "al-fahidi-fort-museum",
-    "old-dubai"
-   ],
    "afternoon": [
     "al-ustad-kebab",
     "al-shindagha-museum"
@@ -8024,259 +8018,246 @@
    "evening": [
     "al-seef",
     "al-fanar-al-seef"
-   ]
+   ],
+   "morning": [
+    "old-dubai",
+    "gold-spice-souq"
+   ],
+   "note": "Take the Green Line to Old Dubai; browse Deira Gold and Spice Souqs early for gifts, cross by abra and explore Bur Dubai. Lunch at Al Ustad; Shindagha Museum optional if energy allows. Al Fahidi Fort optional instead of Shindagha. Meet family at Al Seef for dinner.",
+   "title": "Old Dubai, end to end"
   },
   "2026-12-16": {
-   "title": "Downtown & Burj Khalifa",
-   "note": "Book At the Top for 7:30pm or later — cheaper non-peak and dad can join after work (sunset ≈ 5:31pm needs a 4:30pm prime slot, couple only). Watch the 6pm+ fountain shows first. Alserkal galleries open Tue–Sun.",
-   "morning": [
-    "alserkal"
-   ],
    "afternoon": [
     "dubai-mall",
     "logma"
    ],
    "evening": [
     "burj-khalifa"
-   ]
+   ],
+   "morning": [
+    "alserkal"
+   ],
+   "note": "Book At the Top for 7:30pm or later — cheaper non-peak and dad can join after work (sunset ≈ 5:31pm needs a 4:30pm prime slot, couple only). Watch the 6pm+ fountain shows first. Alserkal galleries open Tue–Sun.",
+   "title": "Downtown & Burj Khalifa"
   },
   "2026-12-17": {
-   "title": "Sharjah homecoming",
-   "note": "Zulfiya's city, seen properly: the Museum of Islamic Civilization, then the restored Heart of Sharjah lanes, House of Wisdom in the afternoon, and Al Majaz Waterfront at sunset. Dad can meet you there after work for dinner. About 20 min from home; avoid the 5–9pm border jam by staying in Sharjah for dinner.",
-   "morning": [
-    "sharjah-islamic-civilization",
-    "heart-sharjah"
-   ],
    "afternoon": [
     "house-of-wisdom"
    ],
    "evening": [
     "al-majaz"
-   ]
+   ],
+   "morning": [
+    "sharjah-islamic-civilization",
+    "heart-sharjah"
+   ],
+   "note": "Zulfiya's city, seen properly: the Museum of Islamic Civilization, then the restored Heart of Sharjah lanes, House of Wisdom in the afternoon, and Al Majaz Waterfront at sunset. Dad can meet you there after work for dinner. About 20 min from home; avoid the 5–9pm border jam by staying in Sharjah for dinner.",
+   "title": "Sharjah homecoming"
   },
   "2026-12-18": {
-   "title": "Friday brunch · Global Village",
-   "note": "Slow start and Jumu'ah (~12:45), then a proper Dubai Friday brunch. Global Village opens at 4pm. Dad finishes early on Fridays, so the whole family can come. Fridays are busy, so arrive near opening.",
+   "evening": [
+    "global-village"
+   ],
    "morning": [
     "g-slow-morning"
    ],
-   "afternoon": [
-    "friday-brunch"
-   ],
-   "evening": [
-    "global-village"
-   ]
+   "note": "Slow morning, Jumu'ah around 12:45, lunch at home or a casual café. Head to Global Village with family near opening; Saturday morning is free.",
+   "title": "Friday · Jumu'ah & Global Village"
   },
   "2026-12-19": {
-   "title": "Hatta mountain day",
-   "note": "Whole family — weekend. Leave by 7:30am (about 1h30 from Al Qusais via the E44). Kayak early before the dam gets busy. Hatta fireworks for 2026 aren't officially published — check Visit Hatta socials Dec 17–18; if none, head home for dinner. Hatta Glow Run (DSF) is also tonight if anyone wants to register.",
-   "morning": [
-    "hatta-kayak"
+   "afternoon": [
+    "avengers-doomsday"
    ],
+   "evening": [
+    "creek-harbour",
+    "g-family-dinner-out"
+   ],
+   "note": "Keep morning free as dad is busy. Aim for a movie around 1pm; exact session and cinema TBC, allow until 4:30pm. Creek Harbour around sunset and family dinner if everyone feels up to it.",
+   "title": "Doomsday · Creek Harbour"
+  },
+  "2026-12-20": {
    "afternoon": [
     "hatta-heritage"
    ],
-   "evening": [
-    "hatta-fireworks"
-   ]
-  },
-  "2026-12-20": {
-   "title": "Miracle Garden & desert safari",
-   "note": "Whole family — weekend. Miracle Garden at the 9am opening (AED 100, 3-hr max). Home for lunch. Safari pickup ≈ 3pm, back ≈ 9pm — book a heritage-style safari (e.g. vintage Land Rover) for everyone. Bring jackets — desert nights are 10–15°C.",
    "morning": [
-    "miracle-garden"
+    "hatta-kayak"
    ],
-   "afternoon": [
-    "g-downtime"
-   ],
-   "evening": [
-    "desert-safari"
-   ]
+   "note": "Family Hatta day. Kayak early, enjoy heritage village and leisurely lunch. Return for dinner and rest.",
+   "title": "Hatta mountain day"
   },
   "2026-12-21": {
-   "title": "Recharge · Emirati breakfast & hammam",
-   "note": "Cultural breakfast at SMCCU in Al Fahidi (Mondays 9am, book ahead), then a hammam afternoon. Pack an overnight bag for Abu Dhabi tomorrow.",
+   "evening": [
+    "g-family-dinner-home"
+   ],
    "morning": [
     "smccu-breakfast"
    ],
-   "afternoon": [
-    "hammam-spa"
-   ],
-   "evening": [
-    "g-family-dinner-home"
-   ]
+   "note": "SMCCU breakfast if interested and booked; otherwise sleep in. Hammam, cafés or seeing friends optional, no afternoon commitments. Pack an overnight bag for Abu Dhabi.",
+   "title": "Recharge · optional cultural breakfast"
   },
   "2026-12-22": {
-   "title": "Abu Dhabi · Qasr Al Hosn, Grand Mosque, Corniche",
-   "note": "Leave around 9:30, after the morning rush (about 1h40 to Abu Dhabi). Qasr Al Hosn, his childhood city's oldest building, then the Grand Mosque from about 4pm so you see it at sunset (modest dress, Zulfiya needs a headscarf). Corniche walk and dinner with friends. Book one night near the Corniche or on Saadiyat.",
-   "hint": "Overnight in Abu Dhabi",
-   "morning": [
-    "g-drive-adh",
-    "qasr-al-hosn"
-   ],
    "afternoon": [
     "grand-mosque"
    ],
    "evening": [
     "corniche",
     "g-friends-dinner"
-   ]
+   ],
+   "hint": "Overnight in Abu Dhabi",
+   "morning": [
+    "g-drive-adh"
+   ],
+   "note": "Drive after morning rush, allow breaks. Lunch and revisit Aatif's old neighbourhood and favourite places together; Qasr Al Hosn optional. Grand Mosque around sunset, then Corniche and dinner with friends. Overnight at a reasonably priced city hotel; confirm mosque entry and hotel price.",
+   "title": "Abu Dhabi · childhood memories & Grand Mosque"
   },
   "2026-12-23": {
-   "title": "Abu Dhabi · Saadiyat museums, drive home",
-   "note": "Breakfast, then the Louvre when it opens (10am), and the new Guggenheim next door in the afternoon. Drive back by 4:30, or after 8pm to dodge the evening jam. The Guggenheim's hours aren't published yet, so check before going.",
-   "hint": "Overnight in Abu Dhabi",
-   "routeFrom": "none",
+   "afternoon": [
+    "jubail-mangrove-park"
+   ],
+   "evening": [
+    "g-drive-back"
+   ],
+   "hint": "Return to Dubai tonight",
    "morning": [
     "meylas",
     "louvre"
    ],
-   "afternoon": [
-    "guggenheim-abu-dhabi"
-   ],
-   "evening": [
-    "g-drive-back"
-   ]
+   "note": "Breakfast and Louvre; take a relaxed lunch. Jubail Mangrove Park boardwalk optional, subject to tide, weather and opening hours. Guggenheim can substitute for Louvre if confirmed open and preferred; avoid doing both museums. Drive home before peak traffic or after dinner.",
+   "routeFrom": "none",
+   "title": "Abu Dhabi · Louvre & mangroves"
   },
   "2026-12-24": {
-   "title": "The story of the UAE",
-   "note": "Museum of the Future is closed until Q1 2027, and Expo City evenings are Christmas-themed (Winter City), so: Etihad Museum (where the UAE was signed into being, AED 25) → Mohammed bin Rashid Library (free, open till 9pm Thu) → Creek Harbour promenade at sunset. Malls will be very busy today.",
-   "morning": [
-    "etihad-museum"
-   ],
    "afternoon": [
-    "mbr-library"
+    "g-downtime"
    ],
    "evening": [
-    "creek-harbour",
-    "g-family-dinner-out"
-   ]
+    "desert-safari"
+   ],
+   "note": "Keep morning flexible after Abu Dhabi. Tentative gentle Dubai heritage-style desert safari in afternoon/evening, without dune bashing. Confirm dad's availability on this working Thursday, Dubai pickup and timing before booking. Bring jackets.",
+   "title": "Flexible morning · desert safari"
   },
   "2026-12-25": {
-   "title": "Friday · Marina & drone show",
-   "note": "Public holiday crowds at malls — stay away from them. Slow morning, Jumu'ah, rest. Evening with the whole family: JBR/Marina walk and the free DSF drone show (8pm or 10pm). Bu Qtair (cash only) is a short drive for fried fish.",
-   "morning": [
-    "g-slow-morning"
-   ],
    "afternoon": [
     "g-downtime"
    ],
    "evening": [
     "jbr-marina",
     "dsf-drone-show"
-   ]
-  },
-  "2026-12-26": {
-   "title": "Last full day · gifts & farewell",
-   "note": "Weekend — whole family. Late brunch, then Gold & Spice Souqs for gifts to take to India (Saturday, all open). Pack tonight. Optional: Rahat Fateh Ali Khan, Coca-Cola Arena, 8pm (from AED 95).",
-   "morning": [
-    "g-brunch"
    ],
-   "afternoon": [
-    "gold-spice-souq"
-   ],
-   "evening": [
-    "g-farewell-dinner"
-   ]
-  },
-  "2026-12-27": {
-   "title": "Aatif flies 17:00 · Zulfiya stays on",
-   "note": "Aatif's flight to India is at 17:00. DXB is about 15 min from Al Qusais: leave home by ~13:45 and confirm the terminal the day before. Light breakfast, last bags. Zulfiya stays with her family until Sun 3 Jan.",
-   "morning": [
-    "g-brunch-pack"
-   ],
-   "evening": [
-    "g-family-dinner-home"
-   ]
-  },
-  "2026-12-28": {
-   "title": "Easy day · Sharjah Aquarium",
-   "note": "Day after the airport run, so keep it gentle. The Aquarium and the Maritime Museum next door share a ticket; Al Khan is about 20 min from home.",
-   "hint": "Zulfiya + family",
    "morning": [
     "g-slow-morning"
    ],
+   "note": "Friday prayer around 12:45, slow morning and rest. December 25 is not a UAE public holiday, but tourist crowds are possible. Family Marina/JBR walk and drone show if schedule and location confirmed; Bu Qtair optional.",
+   "title": "Friday · Marina & drone show"
+  },
+  "2026-12-26": {
+   "afternoon": [
+    "g-downtime"
+   ],
+   "evening": [
+    "g-farewell-dinner"
+   ],
+   "morning": [
+    "g-brunch"
+   ],
+   "note": "Family brunch, relaxed time together and pack before farewell dinner. Gift shopping should already be done; only go out for last-minute essentials.",
+   "title": "Last full day · family & packing"
+  },
+  "2026-12-27": {
+   "evening": [
+    "g-family-dinner-home"
+   ],
+   "morning": [
+    "g-brunch-pack"
+   ],
+   "note": "Aatif's flight to India is at 17:00. DXB is about 15 min from Al Qusais: leave home by ~13:45 and confirm the terminal the day before. Light breakfast, last bags. Zulfiya stays with her family until Sun 3 Jan.",
+   "title": "Aatif flies 17:00 · Zulfiya stays on"
+  },
+  "2026-12-28": {
    "afternoon": [
     "sharjah-aquarium"
    ],
    "evening": [
     "g-family-dinner-home"
-   ]
-  },
-  "2026-12-29": {
-   "title": "Sharjah art & the Blue Souk",
-   "note": "Sharjah Art Museum is free. Central Souq (the Blue Souk) is the place for carpets, gold and gifts. Cross back into Dubai before 5pm or after 9pm to miss the border jam.",
+   ],
    "hint": "Zulfiya + family",
    "morning": [
-    "sharjah-art-museum"
+    "g-slow-morning"
    ],
+   "note": "Day after the airport run, so keep it gentle. The Aquarium and the Maritime Museum next door share a ticket; Al Khan is about 20 min from home.",
+   "title": "Easy day · Sharjah Aquarium"
+  },
+  "2026-12-29": {
    "afternoon": [
     "central-souq"
    ],
    "evening": [
     "g-family-dinner-home"
-   ]
-  },
-  "2026-12-30": {
-   "title": "Café morning · Al Noor Island",
-   "note": "Al Noor Island is best from late afternoon into the evening, when the light sculptures come on. Dad can join for dinner after work.",
+   ],
    "hint": "Zulfiya + family",
    "morning": [
-    "g-cafe-morning"
+    "sharjah-art-museum"
    ],
+   "note": "Sharjah Art Museum is free. Central Souq (the Blue Souk) is the place for carpets, gold and gifts. Cross back into Dubai before 5pm or after 9pm to miss the border jam.",
+   "title": "Sharjah art & the Blue Souk"
+  },
+  "2026-12-30": {
    "afternoon": [
     "al-noor-island"
    ],
    "evening": [
     "g-family-dinner-out"
-   ]
+   ],
+   "hint": "Zulfiya + family",
+   "morning": [
+    "g-cafe-morning"
+   ],
+   "note": "Al Noor Island is best from late afternoon into the evening, when the light sculptures come on. Dad can join for dinner after work.",
+   "title": "Café morning · Al Noor Island"
   },
   "2026-12-31": {
-   "title": "New Year's Eve at home",
-   "note": "Keep it local. Downtown, Sheikh Zayed Road and the Palm gridlock from mid-afternoon, and road closures start early.",
-   "hint": "Zulfiya + family",
-   "morning": [
-    "g-slow-morning"
-   ],
    "evening": [
     "g-family-dinner-home"
-   ]
-  },
-  "2027-01-01": {
-   "title": "New Year's Day · Safari Park",
-   "note": "Public holiday, so the whole family is free. Friday prayer is about 12:45, so head out after. Dubai Safari Park (Al Warqa) is about 20 min from home; check the last-entry time.",
-   "hint": "Public holiday · dad's off",
+   ],
+   "hint": "Zulfiya + family",
    "morning": [
     "g-slow-morning"
    ],
-   "afternoon": [
-    "dubai-safari-park"
-   ],
-   "evening": [
-    "g-family-dinner-out"
-   ]
+   "note": "Keep it local. Downtown, Sheikh Zayed Road and the Palm gridlock from mid-afternoon, and road closures start early.",
+   "title": "New Year's Eve at home"
   },
-  "2027-01-02": {
-   "title": "Last weekend · Mleiha desert",
-   "note": "Saturday, whole family. Mleiha is about 50 min inland: fossil rock, the archaeology centre and sunset over the dunes. Back for a farewell dinner at home.",
-   "hint": "Zulfiya + family",
-   "morning": [
-    "g-brunch"
-   ],
+  "2027-01-01": {
    "afternoon": [
     "mleiha"
    ],
    "evening": [
+    "g-family-dinner-out"
+   ],
+   "hint": "Public holiday · dad's off",
+   "morning": [
+    "g-slow-morning"
+   ],
+   "note": "Public holiday and family day. Jumu'ah around 12:45, then Mleiha archaeology centre and a gentle desert sunset outing; confirm hours and any tour reservations. Avoid rough off-road activities.",
+   "title": "New Year's Day · Mleiha"
+  },
+  "2027-01-02": {
+   "evening": [
     "g-family-dinner-home"
-   ]
+   ],
+   "hint": "Zulfiya + family",
+   "morning": [
+    "dubai-safari-park"
+   ],
+   "note": "Whole family: arrive around 9am and allow 4–5 hours (official park hours 9am–6pm). Lunch at or after the park, then rest and farewell dinner at home.",
+   "title": "Last weekend · Dubai Safari Park"
   },
   "2027-01-03": {
-   "title": "Zulfiya flies home",
-   "note": "Flight time TBC — add it to the trip facts (or ask an agent) so the day can be planned around it.",
    "hint": "Zulfiya + family",
    "morning": [
     "g-brunch-pack"
-   ]
+   ],
+   "note": "Flight time TBC — add it to the trip facts (or ask an agent) so the day can be planned around it.",
+   "title": "Zulfiya flies home"
   }
  }
 }
