@@ -115,6 +115,7 @@ Day plan
   move <placeId> <fromDate> <fromSlot> <toDate> <toSlot> [index]
   set-slot <date> <slot> <id,id,…|->  replace a whole slot ("-" empties it)
   title <date> "<text>"              day title ("-" clears)
+  parking day|area|place <date-or-id> <key> <file|json|->  save one parking entry ("-" clears it)
   note <date> "<text>"               day note ("-" clears)
 
 Places & areas
@@ -136,6 +137,7 @@ Other
       const d = (days || {})[date] || {};
       console.log(`\n${fmtSlot(date, "").replace(" · ", "")}  ${date}${d.title ? "  — " + d.title : ""}`);
       for (const s of SLOTS) { const ids = list(d[s]); console.log(`  ${s.padEnd(9)} ${ids.map((id) => `${(cat[id] || {}).name || "??"} [${id}]`).join(", ") || "·"}`); }
+      for (const [key,r] of Object.entries(d.parking || {})) console.log(`  parking   [${key}] ${r.area || "Whole day"} · ${r.name} · Waze: ${r.waze} · ${r.instructions || ""}`);
       if (d.note) console.log(`  note      ${d.note}`);
     }
   },
@@ -174,6 +176,24 @@ Other
   },
   async title(date, text) { await assertDay(date); await patchRoom({ [`days/${date}/title`]: !text || text === "-" ? null : text }); await log(`retitled ${fmtSlot(date, "").replace(" · ", "")}: “${text}”`); console.log("✓"); },
   async note(date, text) { await assertDay(date); await patchRoom({ [`days/${date}/note`]: !text || text === "-" ? null : text }); await log(`updated the note for ${fmtSlot(date, "").replace(" · ", "")}`); console.log("✓"); },
+  async parking(scope, target, key, src) {
+    const collection = new Map([["day","days"],["area","areas"],["place","catalog"]]).get(scope);
+    const valid = value => typeof value === "string" && /^[a-zA-Z0-9_-]+$/.test(value) && !(value in Object.prototype);
+    if (!collection || !valid(target) || !valid(key)) fail("Use parking day|area|place <date-or-id> <key> <json|->");
+    const record = src === "-" ? null : readJsonArg(src);
+    if (src !== "-") {
+      if (!record || !["name","waze"].every(k=>typeof record[k] === "string" && record[k].trim())) fail("Parking needs name and waze");
+      for (const [field,value] of Object.entries(record)) {
+        if (!["area","name","waze","instructions","source"].includes(field) || typeof value !== "string") fail("Invalid parking field: " + field);
+      }
+      if (record.source && !isUrl(record.source)) fail("Invalid parking source URL");
+    }
+    if (scope === "day") await assertDay(target);
+    else if (!await get(collection + "/" + target)) fail("Unknown " + scope + " " + target);
+    await patchRoom({[`${collection}/${target}/parking/${key}`]:record});
+    await log(`${record?"updated":"removed"} parking for ${target} (${key})`,scope==="place"?target:null);
+    console.log("✓ parking " + key);
+  },
   async "put-place"(src) {
     const p = readJsonArg(src); validatePlace(p);
     if (await get(`catalog/${p.id}`)) fail(`"${p.id}" already exists — use patch-place`);

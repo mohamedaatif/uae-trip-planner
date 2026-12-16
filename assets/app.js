@@ -147,11 +147,108 @@ function editTiming(date, index) {
   });
 }
 const doneKey = (date,s) => `trip-done:${ROOM}:${date}:${s.slot}:${s.id}`;
+// Restricted agent connectors can supply parking in a human-readable note line.
+function splitParking(note) {
+  const lines = [], entries = [];
+  for (const line of String(note || "").split("\n")) {
+    const match = /^Parking(?: \[([^\]]+)\])?:\s*([^|]+)\|\s*Waze:\s*([^|]+)(?:\|(.*))?$/i.exec(line.trim());
+    if (!match || !match[2].trim() || !match[3].trim()) { lines.push(line); continue; }
+    entries.push({area:match[1]?.trim(), name:match[2].trim(), waze:match[3].trim(), instructions:match[4]?.trim(), inline:true});
+  }
+  return {text:lines.join("\n").trim(),entries};
+}
+function parkingRecords(entity, label, date) {
+  return Object.entries(entity?.parking || {}).flatMap(([key,record]) => {
+    if (!record || typeof record.name !== "string" || !record.name.trim() ||
+        typeof record.waze !== "string" || !record.waze.trim()) return [];
+    return [{...record,area:record.area || label,key,date,inline:false}];
+  });
+}
+function dayParking(date) {
+  const day = S.days[date];
+  const entries = [...parkingRecords(day,"Whole day",date), ...splitParking(day?.note).entries];
+  // A day-specific plan replaces generic suggestions for the outing.
+  if (entries.length) return entries;
+  const seen = new Set();
+  for (const slot of SLOTS) for (const id of arr(day?.[slot])) {
+    const p = place(id);
+    if (!p || p.hidden) continue;
+    const area = areaGuideFor(p);
+    for (const entity of [p,area]) {
+      if (!entity || seen.has(entity)) continue;
+      seen.add(entity);
+      entries.push(...parkingRecords(entity,entity.name));
+    }
+  }
+  return entries;
+}
+function parkingCards(entries, inPlan=false) {
+  if (!entries.length) return "";
+  return `<section class="parking" aria-label="Parking"><h3><span aria-hidden="true">P</span> Parking</h3>
+    ${entries.map(r=>{
+      const q = encodeURIComponent(r.waze);
+      const source = safeUrl(r.source);
+      const edit = inPlan && r.date && /^[a-zA-Z0-9_-]+$/.test(r.key);
+      return `<div class="park-entry">
+        ${edit?`<button class="park-edit" data-act="parking" data-date="${r.date}" data-key="${r.key}">Edit</button>`:""}
+        <small>${esc(r.area || "Whole day")}</small>
+        ${inPlan && r.inline ? "" : `<strong>${esc(r.name)}</strong>
+        ${r.instructions?`<p>${esc(r.instructions)}</p>`:""}`}
+        <div class="park-query">Waze · <b>${esc(r.waze)}</b></div>
+        <div class="park-actions">
+          <a class="btn primary" href="https://www.waze.com/ul?q=${q}" target="_blank" rel="noopener noreferrer">Open Waze ↗</a>
+          <button class="btn" data-act="copy-search" data-v="${esc(r.waze)}">Copy search</button>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+          ${source?`<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">Source ↗</a>`:""}
+        </div></div>`;
+    }).join("")}</section>`;
+}
+function parkingEditor(date,key) {
+  if (!tripDates().includes(date) || (key && !/^[\w-]+$/.test(key))) return;
+  const current = S.days[date]?.parking?.[key] || {};
+  const field = (name,label,required=false)=>`<label>${label}<input type="text" name="${name}" value="${esc(current[name])}" ${required?'required pattern=".*\\S.*"':""}></label>`;
+  openModal(`<h2>${key?"Edit":"Add"} parking</h2><p>${dayLabel(date,true)} · Leave the area blank for the whole day. Add another entry if you move the car.</p>
+    <button class="btn" type="button" id="copy-parking-task">Copy request for AI</button>
+    <form id="parking-form">${field("area","Area or stop")}${field("name","Where to park",true)}${field("waze","Exact Waze search",true)}
+      <label>Instructions<textarea name="instructions" rows="3" placeholder="Entrance, fees, walking route or backup lot">${esc(current.instructions)}</textarea></label>
+      <label>Source (optional)<input type="url" name="source" value="${esc(current.source)}"></label>
+      <div class="trip-actions"><button class="btn primary">Save</button>
+      <button class="btn" type="button" data-act="modal-close">Cancel</button>
+      ${key?'<button class="btn" type="button" id="remove-parking">Remove</button>':""}</div>
+    </form>`,m=>{
+    $("#copy-parking-task",m).onclick = ()=>{
+      const task = `Plan parking for ${date} in the UAE trip planner. Read the day and verify one convenient car park per driving area. Preserve existing notes and add or update one line per car park in the day note using this exact format:
+Parking [Area]: Car park name | Waze: Exact search phrase | Entrance, fees, walk back, backup and source URL
+For one lot all day, start with "Parking:" instead. Flag uncertainty and skip transit-only stops. Keep the itinerary unchanged.`;
+      const fallback = ()=>prompt("Copy this request",task);
+      if (!navigator.clipboard) fallback();
+      else navigator.clipboard.writeText(task).then(()=>toast("Request copied"),fallback);
+    };
+    const form = $("#parking-form",m);
+    async function save(record) {
+      if (!canEdit()) return blocked();
+      const id = key || crypto.randomUUID();
+      if (await patch({[`days/${date}/parking/${id}`]:record},`${record?"updated":"removed"} parking for ${dayLabel(date)}`)) {
+        if (form.isConnected) closeModal();
+      }
+    }
+    form.onsubmit = e=>{
+      e.preventDefault();
+      const record = Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
+      if (!record.name || !record.waze) return toast("Enter a parking location and Waze search.");
+      if (record.source && !safeUrl(record.source)) return toast("Use an http or https source.");
+      save(record);
+    };
+    if (key) $("#remove-parking",m).onclick = ()=>{ if (confirm("Remove this parking entry?")) save(null); };
+  });
+}
+
 function renderJourney() {
   const dates = tripDates(), now = localISO("Asia/Dubai"), today = ui.view === "today", map = ui.view === "map";
   const date = !today && dates.includes(selectedDay) ? selectedDay : dates.includes(now) ? now : now < dates[0] ? dates[0] : dates.at(-1);
   selectedDay = date;
   const day = dayData(date), {stops} = schedule(date);
+  const note = splitParking(day.note).text;
   const next = stops.find(s=>!localStorage.getItem(doneKey(date,s)));
   const route = routeUrl(date);
   return `${today ? `<div class="trip-eyebrow">${date===now?"Today in Dubai":now<date?"First day preview":"Trip complete · Last day"} · ${dayLabel(date,true)}</div>` : chooseDay(date)}
@@ -164,7 +261,8 @@ function renderJourney() {
       ${next?`<h2>${next.start ? next.start+" · " : ""}${esc(next.p.name)}</h2>
       ${!next.p.hidden?`<a class="btn primary" href="${esc(mapsUrl(next.p))}" target="_blank" rel="noopener">Directions ↗</a>`:""}`:""}
       </div>`:""}
-    ${day.note?`<div class="trip-note">${esc(day.note)}</div>`:""}
+    ${note?`<div class="trip-note">${esc(note)}</div>`:""}
+    ${parkingCards(dayParking(date))}
     ${stops.map((s,i)=>{
       const {p,slot,number,start,duration,id} = s;
       const done = today && localStorage.getItem(doneKey(date,s));
@@ -641,8 +739,10 @@ function renderDay(iso, i) {
         ${hints ? `<div class="dchips">${hints}</div>` : ""}
       </div>
       <textarea class="dnote" data-fk="note:${iso}" data-date="${iso}" rows="2" aria-label="Notes for ${iso}" placeholder="Notes, timings, who's joining…">${esc(d.note)}</textarea>
+      ${parkingCards(dayParking(iso),true)}
       <div class="slots">${SLOTS.map((s) => renderSlot(iso, s, d[s])).join("")}</div>
       <div class="dfoot">
+        <button class="park-edit" data-act="parking" data-date="${iso}">+ Parking</button>
         <button data-act="trip-view" data-mode="timeline" data-date="${iso}">Timeline</button>
         <button data-act="trip-view" data-mode="map" data-date="${iso}">Map</button>
         ${route ? `<a href="${esc(route)}" target="_blank" rel="noopener">${icon("route", "sm")}Route in Google Maps</a>` : ""}
@@ -928,6 +1028,7 @@ function drawerPlace(id) {
 
       ${aboutText(p) ? `<div class="sec"><h3>About</h3><p style="margin:0;font-size:14.5px;color:var(--ink-2)">${esc(aboutText(p))}</p></div>` : ""}
       ${kv.length || pr.note ? `<div class="sec"><h3>Practical</h3><dl class="kv">${kv.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}${pr.note ? `<dt>Note</dt><dd>${esc(pr.note)}</dd>` : ""}</dl></div>` : ""}
+      ${parkingCards([...parkingRecords(p,p.name),...parkingRecords(ag,ag?.name)])}
       ${p.location ? `<div class="sec"><h3>Getting there</h3><p style="margin:0 0 10px;font-size:14px;color:var(--ink-2)">${esc(typeof p.location === "string" ? p.location : p.location.text || "")}</p></div>` : ""}
       ${links ? `<div class="links" style="margin-top:10px">${links}</div>` : ""}
       ${arr(p.todo).length ? `<div class="sec"><h3>Don't miss</h3><ul class="checks">${arr(p.todo).map((t) => `<li>${icon("check", "sm")}<span>${esc(t)}</span></li>`).join("")}</ul></div>` : ""}
@@ -963,6 +1064,7 @@ function drawerArea(id) {
       ${a.summary ? `<p style="font-size:14.5px;color:var(--ink-2);margin:0">${esc(a.summary)}</p>` : ""}
       ${arr(a.highlights).length ? `<div class="sec"><h3>Highlights</h3><ul class="checks">${arr(a.highlights).map((t) => `<li>${icon("check", "sm")}<span>${esc(t)}</span></li>`).join("")}</ul></div>` : ""}
       ${arr(a.eat).length ? `<div class="sec"><h3>Where to eat</h3><div class="eat">${arr(a.eat).map((e) => `<div><b>${esc(e.name)}</b> — ${esc(e.what || "")}</div>`).join("")}</div></div>` : ""}
+      ${parkingCards(parkingRecords(a,a.name))}
       ${a.gettingThere ? `<div class="sec"><h3>Getting there</h3><p style="margin:0;font-size:14px;color:var(--ink-2)">${esc(a.gettingThere)}</p></div>` : ""}
       ${arr(a.tips).length ? `<div class="sec"><h3>Good to know</h3><ul class="list">${arr(a.tips).map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
       ${places.length ? `<div class="sec"><h3>Places here · ${places.length}</h3><div class="mini-grid">${places.map((p) => `<div class="mini" data-act="open" data-id="${esc(p.id)}">${thumb(p)}<div class="nm">${esc(p.name)}${placements(p.id).length ? ` <span style="color:var(--accent-ink);font-size:11.5px">· ${esc(dayLabel(placements(p.id)[0].date))}</span>` : ""}</div></div>`).join("")}</div></div>` : ""}
@@ -1100,6 +1202,14 @@ document.addEventListener("click", (e) => {
     case "add-modal": { const date = $("#mdDate").value, slot = $("#mdSlot").value; closeModal(); moveItem(id, null, { date, slot }); toast(`Added to ${dayLabel(date)}`, "View", () => gotoDay(date)); break; }
     case "add-here": { const date = $("#addDate").value, slot = $("#addSlot").value; moveItem(id, null, { date, slot }); toast(`Added to ${dayLabel(date)}`, "View", () => gotoDay(date)); break; }
     case "trip-view": showTripView(t.dataset.mode,t.dataset.date); break;
+    case "parking": parkingEditor(t.dataset.date,t.dataset.key); break;
+    case "copy-search": {
+      const query = t.dataset.v;
+      const fallback = () => prompt("Copy this Waze search",query);
+      if (!navigator.clipboard) fallback();
+      else navigator.clipboard.writeText(query).then(()=>toast("Waze search copied"),fallback);
+      break;
+    }
     case "timing": editTiming(t.dataset.date,+t.dataset.index); break;
     case "done": {
       const date = t.dataset.date;
@@ -1329,7 +1439,7 @@ let role = restricted ? "viewer" : "editor";
 let auth, api, savedAt, shellReady = false, cacheFailed = false, locked = false;
 const cacheKey = () => restricted ? CACHE_KEY + ":" + session?.uid : CACHE_KEY;
 const canEdit = () => !locked && mode === "live" && ["owner","editor"].includes(role);
-const mutations = new Set("rm pick pick-place add-to fit-add add-modal add-here timing like book new-place edit-place snapshot restore putback".split(" "));
+const mutations = new Set("parking rm pick pick-place add-to fit-add add-modal add-here timing like book new-place edit-place snapshot restore putback".split(" "));
 const blocked = () => toast(mode === "live" ? "View only. Ask the owner for edit access." : "Reconnect to edit the shared plan.");
 function updateAccess() {
   const readOnly = !canEdit();

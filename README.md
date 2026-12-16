@@ -50,3 +50,9 @@ They stay with that date, slot and place, including when a stop is removed and a
 The interactive map uses bundled Leaflet 1.9.4 (license in assets/leaflet)
 and requests visible tiles from OpenStreetMap. Numbered pins follow plan
 order. The route link opens Google Maps for road directions.
+
+### Parking
+
+Use **+ Parking** below a day's stops to add a car park or copy a dated request for your AI assistant. Leave Area blank if you only park once. Include one entry per area when you move the car. Parking appears by the daily notes in Plan, Today, Timeline and Map. The search text and instructions work offline. Open Waze searches for the parking entrance, so confirm the result before starting navigation.
+
+Agents can use [the parking schema and CLI](AGENTS.md#parking-for-driving-days). Day entries take priority over general advice from place and area guides. Assistants limited to note edits can use a separate line such as `Parking [Area]: Facility | Waze: Search phrase | Instructions`. Edit those lines directly in Notes.

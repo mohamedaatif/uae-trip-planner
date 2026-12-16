@@ -37,6 +37,24 @@ node tools/trip.mjs --as "Claude" comment burj-khalifa "7:30pm slots are AED 149
 
 Always pass `--as "<your name>"` so people can tell who changed what. Use `--dry-run` to print a request without sending it. Use `--room v2-test` to experiment in a scratch room.
 
+## Parking for driving days
+
+Include parking when planning a driving day, without waiting for a separate request. Respect any explicit transit plan. Recommend one convenient lot for a walkable cluster. For a day with multiple drives, give each parking area its own entry in visit order. Account for picking up the car again. Verify the vehicle entrance and search phrase with a reliable source, cite it, and flag uncertain fees, hours or access. Never invent a Waze pin. Avoid changing existing guidance unless the request calls for it.
+
+Store one record at `days/<date>/parking/<key>` for that outing. Use a stable key such as `01-deira`. Reuse the same key when revising it. Use `areas/<areaId>/parking/<key>` or `catalog/<placeId>/parking/<key>` for general advice that applies to every visit. The app shows day-specific parking instead of reusable suggestions when present, so include every required car move on that day. Leave the area blank for whole-day parking.
+
+```json
+{"area":"Area or stop","name":"Parking facility and entrance","waze":"Exact search phrase","instructions":"Entrance, payment, walking directions, return and backup","source":"https://example.org/replace-with-verified-source"}
+```
+
+Only name and waze are required by the app. Replace all placeholders. Use `node tools/trip.mjs --as "Agent name" parking day YYYY-MM-DD 01-main parking.json`, or replace `day YYYY-MM-DD` with `area AREA_ID` or `place PLACE_ID`. Pass `-` instead of the file to remove only that key. Check existing keys first.
+
+If a connector only supports changing the day note, preserve the current note and append one line per parking area in this format. Omit the bracketed label for the whole day. Include any source in the instructions. Update matching lines in place and keep other lines intact.
+
+```text
+Parking [Area or stop]: Facility name | Waze: Exact search phrase | Entrance and walking instructions
+```
+
 ## Ground rules
 
 These come from the travellers. The live copy is at `plans/dubai-dec-2026/trip/rules`.
