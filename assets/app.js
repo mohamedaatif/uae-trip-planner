@@ -89,6 +89,187 @@ function ago(t) {
   const d = new Date(t); return `${d.getDate()} ${MON[d.getMonth()]}`;
 }
 
+// Shared schedule for Timeline, Today, Map and Checks. Keep the plan's stop order.
+const plannerViews = { plan: "Plan", today: "Today", timeline: "Timeline", map: "Map", checks: "Checks" };
+let selectedDay = location.hash.split("/")[1];
+const timeLabel = n => [Math.floor(n / 60) % 24, n % 60].map(x => String(x).padStart(2, "0")).join(":") + (n >= 1440 ? " +1" : "");
+function driveMinutes(a, b) {
+  if (!a || !b) return 0;
+  const km = Math.hypot((a.lat - b.lat) * 111, (a.lng - b.lng) * 101);
+  return km < .1 ? 0 : Math.ceil((km * 1.3 / 50 * 60 + 10) / 5) * 5;
+}
+function schedule(date) {
+  const d = dayData(date), stops = [], warnings = [], seen = new Set();
+  const flights = Object.values(S.trip.flights || {}).filter(f => f?.date === date);
+  for (const [i, slot] of SLOTS.entries()) {
+    for (const id of d[slot]) {
+      const p = place(id);
+      if (!p) { warnings.push("Missing place: " + id); continue; }
+      const geo = !p.hidden && Number.isFinite(p.geo?.lat) && Number.isFinite(p.geo?.lng) ? p.geo : null;
+      const prev = stops.at(-1);
+      const drive = driveMinutes(prev?.geo, geo);
+      const ready = prev ? prev.end + drive : 0;
+      const timing = S.days[date]?.times?.[slot]?.[id];
+      const arrival = S.trip.flights?.arrive;
+      const landing = id === "g-arrive" && arrival?.date === date
+        ? arrival.label?.match(/\b(?:[01]\d|2[0-3]):[0-5]\d\b/)?.[0] : null;
+      const clock = timing?.start || landing;
+      const fixed = typeof clock === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(clock);
+      const start = fixed ? Number(clock.slice(0,2))*60 + Number(clock.slice(3)) : Math.max([540,780,1080][i], ready);
+      const duration = Number.isInteger(timing?.minutes) && timing.minutes > 0 && timing.minutes <= 720 ? timing.minutes :
+        ({"half-day":210,"full-day":420,morning:180,afternoon:180,evening:150}[p.duration] || 90);
+      const end = start + duration;
+      if (seen.has(id)) warnings.push(p.name + " appears twice.");
+      seen.add(id);
+      if (p.status === "closed") warnings.push(p.name + " is marked closed.");
+      if (p.status === "check") warnings.push("Confirm availability for " + p.name + ".");
+      if (!p.hidden && flights.some(f => f.blocksDay || arr(f.slots).includes(slot))) warnings.push(p.name + " conflicts with a flight block.");
+      if (start < ready) warnings.push(p.name + " may start too early. Estimated arrival " + timeLabel(ready) + ".");
+      if (start < [0,780,1080][i] || end > [780,1080,1440][i]) warnings.push(p.name + " falls outside " + slot + " hours.");
+      stops.push({ id, p, slot, geo, drive, start, end, duration, fixed, number: stops.length+1 });
+    }
+  }
+  if (pace(date).cls === "full") warnings.push("Full day. Consider moving one activity.");
+  return {date, stops, warnings};
+}
+function plannerNav() {
+  return `<nav class="trip-nav" aria-label="Itinerary views">${Object.entries(plannerViews).map(([v,label]) =>
+    `<button data-act="trip-view" data-mode="${v}" aria-pressed="${ui.view===v}">${label}</button>`).join("")}</nav>`;
+}
+function chooseDay(date) {
+  const dates = tripDates();
+  return `<div class="trip-picker">${[-1,0,1].map(dir => {
+    const next = dates[dates.indexOf(date)+dir];
+    return dir ? `<button class="btn" aria-label="${dir<0?"Previous":"Next"} day" data-act="trip-view" data-mode="${ui.view}" data-date="${next||""}" ${next?"":"disabled"}>${dir<0?"‹":"›"}</button>` :
+      `<select aria-label="Trip day" id="trip-date">${dates.map(x=>`<option value="${x}" ${x===date?"selected":""}>${dayLabel(x,true)}</option>`).join("")}</select>`;
+  }).join("")}</div>`;
+}
+function issues({date,warnings}) {
+  return warnings.length ? `<section class="trip-alert"><b>${dayLabel(date,true)} · ${esc(dayData(date).title)}</b>
+    <ul>${warnings.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
+    <button class="btn" data-act="goto-day" data-date="${date}">Edit plan</button>
+    <button class="btn" data-act="trip-view" data-mode="timeline" data-date="${date}">Review times</button></section>` : "";
+}
+function renderChecks() {
+  const days = tripDates().map(schedule).filter(d=>d.warnings.length);
+  return `<h1>Plan checks</h1><p>${days.length ? days.length+" days to review" : "No conflicts detected"}. Checks use the saved venue status, flight blocks, repeated stops, pace and estimated timing. Verify opening hours and traffic separately.</p>${days.map(issues).join("")}`;
+}
+function editTiming(date, index) {
+  const stop = schedule(date).stops[index];
+  if (!stop || !/^[\w-]+$/.test(stop.id)) return;
+  const {id,p,start,duration,slot} = stop;
+  openModal(`<h2>${esc(p.name)}</h2><p>${dayLabel(date,true)} · Dubai time · Shared with everyone</p>
+    <form id="trip-time"><label>Start<input required type="time" name="start" value="${timeLabel(start%1440)}"></label>
+    <label>Minutes here<input required type="number" name="minutes" min="1" max="720" value="${duration}"></label>
+    <div class="trip-actions"><button class="btn primary">Save</button><button type="button" class="btn" id="estimate">Use estimate</button><button type="button" class="btn" id="dismiss-time">Cancel</button></div></form>`, m=>{
+    function save(value) {
+      if (!dayData(date)[slot].includes(id)) return toast("Stop moved. Reopen the timeline.");
+      closeModal();
+      patch({[`days/${date}/times/${slot}/${id}`]: value}, `${value?"set":"reset"} timing for ${p.name} on ${dayLabel(date)}`, id);
+    }
+    $("#trip-time",m).onsubmit = e=>{
+      e.preventDefault();
+      const fields = new FormData(e.target);
+      save({start:fields.get("start"),minutes:Number(fields.get("minutes"))});
+    };
+    $("#estimate",m).onclick = ()=>save(null);
+    $("#dismiss-time",m).onclick = closeModal;
+  });
+}
+const doneKey = (date,s) => `trip-done:${ROOM}:${date}:${s.slot}:${s.id}`;
+function renderJourney() {
+  if (ui.view === "checks") return renderChecks();
+  const dates = tripDates(), now = localISO("Asia/Dubai"), today = ui.view === "today", map = ui.view === "map";
+  const date = !today && dates.includes(selectedDay) ? selectedDay : dates.includes(now) ? now : now < dates[0] ? dates[0] : dates.at(-1);
+  selectedDay = date;
+  const day = dayData(date), plan = schedule(date), {stops,warnings} = plan;
+  const next = stops.find(s=>!localStorage.getItem(doneKey(date,s)));
+  const route = routeUrl(date);
+  return `${today ? `<div class="trip-eyebrow">${date===now?"Today in Dubai":now<date?"First day preview":"Trip complete · Last day"} · ${dayLabel(date,true)}</div>` : chooseDay(date)}
+    <h1>${esc(day.title || dayLabel(date,true))}</h1>
+    <div class="trip-actions">${dayHints(date).map(h=>`<span class="chip accent">${esc(h.text)}</span>`).join("")}
+    <button class="btn" data-act="goto-day" data-date="${date}">Edit day</button>
+    ${route?`<a class="btn" href="${esc(route)}" target="_blank" rel="noopener">Route in Google Maps ↗</a>`:""}</div>
+    ${map?`<div id="trip-map" data-date="${date}"></div><p id="tile-status">Lines show stop order. Use Google Maps for roads. Stops without coordinates are listed below.</p>`:""}
+    ${today && stops.length ? `<div class="trip-next"><div class="trip-eyebrow">${next?"Next unfinished stop":"All stops complete"}</div>
+      ${next?`<h2>${timeLabel(next.start)}${next.fixed?"":" est."} · ${esc(next.p.name)}</h2>
+      ${!next.p.hidden?`<a class="btn primary" href="${esc(mapsUrl(next.p))}" target="_blank" rel="noopener">Directions ↗</a>`:""}`:""}
+      <p>Check off stops on this device as you go.</p></div>`:""}
+    ${day.note?`<div class="trip-note">${esc(day.note)}</div>`:""}
+    ${warnings.length?`<details><summary>${warnings.length} checks for this day</summary>${issues(plan)}</details>`:""}
+    ${!map?`<p>Dubai time · Estimated times use typical visit lengths and rough driving distances, without live traffic or timings in notes. ${today?"":"Tap a time to adjust it."}</p>`:""}
+    ${stops.map((s,i)=>{
+      const {p,slot,number,start,end,drive,id} = s;
+      const done = today && localStorage.getItem(doneKey(date,s));
+      return `${!map && drive?`<div class="trip-drive">↓ &nbsp; ~${drive} min drive · leave by ${timeLabel(Math.max(0,start-drive))}</div>`:""}
+        <div class="trip-stop ${done?"complete":""}">
+        ${map?`<button class="trip-num" data-act="pin" data-index="${i}" ${s.geo?"":"disabled"} aria-label="Locate stop ${number}">${number}</button>`:
+        `<button class="trip-clock" data-act="timing" data-date="${date}" data-index="${i}">${timeLabel(start)}<small>${s.fixed?"Planned":"Est."}</small></button>`}
+        <div><small style="color:var(--${slot})">${SLOT_META[slot].label}${map?(s.geo?"":" · No pin"):" · until "+timeLabel(end)}</small>
+        <button class="trip-name" data-act="open" data-id="${esc(id)}">${esc(p.name)}</button>
+        ${needsBooking(p)?`<button class="chip sand" data-view="bookings">${({todo:"To book",booked:"Booked",skip:"Skipped"})[bookingOf(id).status]||"Booking"}</button>`:""}
+        ${!p.hidden?`<a href="${esc(mapsUrl(p))}" target="_blank" rel="noopener">Directions ↗</a>`:""}</div>
+        ${today?`<button class="btn" data-act="done" data-date="${date}" data-index="${i}" aria-pressed="${!!done}">${done?"Undo":"Done"}</button>`:""}</div>`;
+    }).join("") || "<p>No stops scheduled.</p>"}`;
+}
+
+let tripMap, pins = [];
+function mountMap() {
+  const box = $("#trip-map");
+  // Keep the viewport and open popup across unrelated Firebase updates.
+  if (box && tripMap) {
+    const current = tripMap.getContainer();
+    if (current.dataset.date === box.dataset.date && current.dataset.stops === JSON.stringify(schedule(box.dataset.date).stops)) {
+      box.replaceWith(current);
+      tripMap.invalidateSize();
+      return;
+    }
+  }
+  const previous = tripMap && [tripMap.getContainer().dataset.date,tripMap.getCenter(),tripMap.getZoom()];
+  tripMap?.remove();
+  tripMap = null;
+  pins = [];
+  if (!box) return;
+  const {date} = box.dataset;
+  const all = schedule(date).stops;
+  box.dataset.stops = JSON.stringify(all);
+  const stops = all.filter(s=>s.geo);
+  if (!stops.length || !window.L) {
+    box.textContent = stops.length ? "Map unavailable" : "No mapped stops for this day";
+    box.style.height = "auto";
+    return;
+  }
+  const map = tripMap = L.map(box,{scrollWheelZoom:false});
+  const points = stops.map(s=>[s.geo.lat,s.geo.lng]);
+  if (previous?.[0] === date) map.setView(previous[1],previous[2]);
+  else map.fitBounds(points,{padding:[32,32],maxZoom:15});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).on("tileerror",()=>{
+    if (tripMap === map) $("#tile-status").textContent = "Some map tiles are unavailable. Use the directions links below.";
+  }).addTo(map);
+  L.polyline(points,{color:"#0e7468",weight:4,dashArray:"6 7"}).addTo(map);
+  stops.forEach((s,i)=>{
+    const marker = L.marker(points[i],{title:String(s.p.name),icon:L.divIcon({
+      className:"trip-num",html:String(s.number),iconSize:[34,34]
+    })}).addTo(map);
+    pins[s.number-1] = marker.bindPopup(`<button class="trip-name" data-act="open" data-id="${esc(s.id)}">${esc(s.p.name)}</button>${timeLabel(s.start)} ${s.fixed?"":"est."}`);
+  });
+}
+function showTripView(view,date) {
+  selectedDay = date || (ui.view==="today" ? undefined : selectedDay);
+  setView(view);
+}
+document.addEventListener("change",e=>{
+  if (e.target.id==="trip-date") showTripView(ui.view,e.target.value);
+});
+let lastDubaiDay = localISO("Asia/Dubai");
+setInterval(()=>{
+  const now = localISO("Asia/Dubai");
+  if (now !== lastDubaiDay && ui.view==="today") scheduleRender();
+  lastDubaiDay = now;
+},60000);
+
 /* ------------------------------------------------------------------ state */
 const S = { meta: {}, trip: {}, catalog: {}, areas: {}, days: {}, bookings: {}, votes: {}, comments: {}, log: [], presence: {}, snapshots: null };
 const ui = {
@@ -98,7 +279,7 @@ const ui = {
   ex: { q: "", emirate: "", tag: "", cat: "", show: "all" },
   drag: null, me: localStorage.getItem(NAME_KEY) || "",
 };
-if (!["plan", "explore", "bookings", "activity"].includes(ui.view)) ui.view = "plan";
+if (![...Object.keys(plannerViews), "explore", "bookings", "activity"].includes(ui.view)) ui.view = "plan";
 
 let fb = null;           // { db, api }
 let mode = "connecting"; // connecting | live | offline | local
@@ -405,10 +586,13 @@ function render() {
   const scrolls = $$(".lib-list,.areas,.dr-scroll").map((el) => ({ sel: el.className.split(" ")[0], t: el.scrollTop, l: el.scrollLeft }));
 
   renderChrome();
-  if (ui.view === "plan") main.innerHTML = renderPlan();
+  if (Object.hasOwn(plannerViews, ui.view)) {
+    main.innerHTML = plannerNav() + (ui.view === "plan" ? renderPlan() : `<section class="journey">${renderJourney()}</section>`);
+  }
   else if (ui.view === "explore") main.innerHTML = renderExplore();
   else if (ui.view === "bookings") main.innerHTML = renderBookings();
   else main.innerHTML = renderActivity();
+  mountMap();
   if (ui.drawer) renderDrawer();
 
   for (const s of scrolls) { const el = $("." + s.sel); if (el) { el.scrollTop = s.t; el.scrollLeft = s.l; } }
@@ -426,7 +610,7 @@ function renderChrome() {
   $("#tripTitle").textContent = t.title || "UAE Trip";
   $("#tripSub").textContent = t.subtitle || `${dayLabel(dates[0], true)} – ${dayLabel(dates[dates.length - 1], true)}`;
   $("#countdown").textContent = countdown();
-  for (const b of $$("[data-view]")) b.classList.toggle("on", b.dataset.view === ui.view);
+  for (const b of $$("[data-view]")) b.classList.toggle("on", b.dataset.view === (Object.hasOwn(plannerViews,ui.view) ? "plan" : ui.view));
   const todo = bookingRows().filter((r) => r.status === "todo").length;
   const bb = $("#bookBadge"); bb.hidden = !todo; bb.textContent = todo;
   let mb = $("#bottomTabs [data-view=bookings] .badge");
@@ -492,6 +676,8 @@ function renderDay(iso, i) {
       <div class="slots">${SLOTS.map((s) => renderSlot(iso, s, d[s])).join("")}</div>
       <textarea class="dnote" data-fk="note:${iso}" data-date="${iso}" rows="2" aria-label="Notes for ${iso}" placeholder="Notes, timings, who's joining…">${esc(d.note)}</textarea>
       <div class="dfoot">
+        <button data-act="trip-view" data-mode="timeline" data-date="${iso}">Timeline</button>
+        <button data-act="trip-view" data-mode="map" data-date="${iso}">Map</button>
         ${route ? `<a href="${esc(route)}" target="_blank" rel="noopener">${icon("route", "sm")}Route in Google Maps</a>` : ""}
         ${toBook.length ? `<button data-act="view" data-view="bookings">${icon("ticket", "sm")}<span style="color:var(--sand)">${toBook.length} to book</span></button>` : ""}
       </div>
@@ -917,12 +1103,13 @@ function toast(msg, actLabel, act) {
   clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), actLabel ? 6000 : 2600);
 }
 function setView(v) {
-  ui.view = v; history.replaceState(null, "", location.pathname + location.search + "#" + v);
+  ui.view = v; history.replaceState(null, "", location.pathname + location.search + "#" + v + (["timeline","map"].includes(v) && selectedDay ? "/" + selectedDay : ""));
   if (v === "activity") loadSnapshots();
   updatePresence(); render(); window.scrollTo({ top: 0 });
 }
 function gotoDay(iso) {
   closeDrawer();
+  selectedDay = iso;
   if (ui.view !== "plan") setView("plan");
   requestAnimationFrame(() => { const el = $("#day-" + iso); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); });
 }
@@ -944,6 +1131,25 @@ document.addEventListener("click", (e) => {
     case "pick-tab": { const m = $("#modal"); if (m._pickTab) m._pickTab(t.dataset.k); break; }
     case "add-modal": { const date = $("#mdDate").value, slot = $("#mdSlot").value; closeModal(); moveItem(id, null, { date, slot }); toast(`Added to ${dayLabel(date)}`, "View", () => gotoDay(date)); break; }
     case "add-here": { const date = $("#addDate").value, slot = $("#addSlot").value; moveItem(id, null, { date, slot }); toast(`Added to ${dayLabel(date)}`, "View", () => gotoDay(date)); break; }
+    case "trip-view": showTripView(t.dataset.mode,t.dataset.date); break;
+    case "timing": editTiming(t.dataset.date,+t.dataset.index); break;
+    case "done": {
+      const date = t.dataset.date;
+      const key = doneKey(date,schedule(date).stops[+t.dataset.index]);
+      if (localStorage.getItem(key)) localStorage.removeItem(key);
+      else localStorage.setItem(key,"1");
+      render();
+      break;
+    }
+    case "pin": {
+      const marker = pins[+t.dataset.index];
+      if (marker) {
+        $("#trip-map").scrollIntoView({block:"center"});
+        tripMap.setView(marker.getLatLng(),16,{animate:false});
+        marker.openPopup();
+      }
+      break;
+    }
     case "goto-day": gotoDay(t.dataset.date); break;
     case "view": setView(t.dataset.view); break;
     case "toggle-lib": ui.libOpen = !ui.libOpen; localStorage.setItem("uaeTrip2:lib", ui.libOpen ? "1" : "0"); render(); break;
@@ -1181,7 +1387,8 @@ async function boot() {
     saveCache(); scheduleRender();
   }, errored);
   listen("meta"); listen("trip"); listen("catalog", { heal: ["catalog", "areas", "trip", "meta"] }); listen("areas", { heal: ["areas"] });
-  listen("days", { heal: ["days"] }); listen("bookings"); listen("votes"); listen("comments"); listen("presence");
+  listen("days", { heal: ["days"] }); listen("bookings"); listen("votes"); listen("comments");
+  api.onValue(R("presence"), s => { S.presence = s.val() || {}; renderChrome(); }, errored);
   api.onValue(api.query(R("log"), api.limitToLast(150)), (s) => { S.log = Object.values(s.val() || {}); scheduleRender(); });
   if (ui.view === "activity") loadSnapshots();
   setInterval(() => renderChrome(), 60e3);
