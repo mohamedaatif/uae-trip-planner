@@ -552,3 +552,12 @@ main{max-width:1480px;margin:0 auto;padding:20px 20px 120px}
 #trip-map .leaflet-popup-content button{color:inherit}
 @media(max-width:400px){.trip-stop{gap:9px;padding:11px}.trip-stop .btn{padding:0 9px}}
 @media print{.trip-nav,.trip-picker{display:none}}
+
+#connection{padding:10px 16px;background:var(--warn-soft);color:var(--warn);font-size:14px;text-align:center}
+#connection button{font-weight:700;text-decoration:underline;margin-left:8px}
+body.locked > :not(#account){display:none}
+.account{margin:12vh auto 24px;padding:24px;max-width:400px;background:var(--surface);border-radius:18px;line-height:1.55;overflow-wrap:anywhere}
+.account p,.account-info{color:var(--ink-2);line-height:1.55}
+.account button,.account-info button{margin:6px 6px 6px 0;min-height:42px}
+body.read-only :is(.dtitle,.dnote,.ref){cursor:default}
+body.read-only [data-act=timing]{cursor:default}

@@ -296,9 +296,14 @@ function saveCache() {
   saveCache.t = setTimeout(() => {
     try {
       const { meta, trip, catalog, areas, days, bookings, votes, comments } = S;
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ meta, trip, catalog, areas, days, bookings, votes, comments, savedAt: Date.now() }));
-    } catch (e) { /* quota — ignore */ }
-  }, 800);
+      if (locked) return;
+      const timestamp = Date.now();
+      localStorage.setItem(cacheKey(), JSON.stringify({meta, trip, catalog, areas, days, bookings, votes, comments, savedAt:timestamp}));
+      savedAt = timestamp;
+      cacheFailed = false;
+    } catch { cacheFailed = true; }
+    updateAccess();
+  }, 150);
 }
 
 /* ------------------------------------------------------------------ derived */
@@ -479,6 +484,7 @@ function setPathLocal(obj, path, val) {
   if (val === null) delete o[ks[ks.length - 1]]; else o[ks[ks.length - 1]] = val;
 }
 async function patch(paths, logText, logRef) {
+  if (!canEdit()) { blocked(); return false; }
   const stamp = { "meta/updatedAt": fb ? fb.api.serverTimestamp() : Date.now(), "meta/updatedBy": me() };
   if (fb) {
     try { await fb.api.update(fb.api.ref(fb.db, BASE), { ...paths, ...stamp }); }
@@ -491,6 +497,7 @@ async function patch(paths, logText, logRef) {
   return true;
 }
 async function daysTxn(fn, logText, logRef) {
+  if (!canEdit()) return blocked();
   const apply = (cur) => {
     const d = clone(cur || {});
     for (const iso of Object.keys(d)) for (const s of SLOTS) if (d[iso] && d[iso][s] != null) d[iso][s] = arr(d[iso][s]);
@@ -600,11 +607,13 @@ function render() {
     const el = $(`[data-fk="${CSS.escape(fk.k)}"]`);
     if (el) { el.value = fk.v; el.focus(); try { el.setSelectionRange(fk.s, fk.e); } catch (e) {} }
   }
+  updateAccess();
   $("#app").classList.remove("booting");
   if (ui.view === "plan") fitDayNotes();
 }
 
 function renderChrome() {
+  updateAccess();
   const t = S.trip || {};
   const dates = tripDates();
   $("#tripTitle").textContent = t.title || "UAE Trip";
@@ -892,7 +901,7 @@ function renderActivity() {
         <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="snapshot">${icon("plus", "sm")}Save current plan</button><button class="btn sm ghost" data-act="export">${icon("download", "sm")}Download backup</button></div>
       </div>
       <div class="card"><h2>${icon("link")}Share</h2>
-        <p class="muted" style="margin:-6px 0 10px;font-size:13px">Anyone with this link can view and edit the plan.</p>
+        <p class="muted" style="margin:-6px 0 10px;font-size:13px">${restricted?"Only invited members can open this plan.":"Anyone with this link can view and edit the plan."}</p>
         <div class="sharebox"><input readonly value="${esc(share)}"><button class="btn sm primary" data-act="copy" data-v="${esc(share)}">Copy</button></div>
         <p class="muted" style="margin:12px 0 0;font-size:12.5px">AI agents: read <a href="https://github.com/mohamedaatif/uae-trip-planner/blob/main/AGENTS.md" target="_blank" rel="noopener">AGENTS.md</a> — it explains the data and the safe way to edit it.</p>
       </div>
@@ -1024,6 +1033,7 @@ function askName(force) {
     <label>Someone else</label><form data-form="name" style="display:flex;gap:8px"><input type="text" name="n" placeholder="Your name" maxlength="30" value="${force ? esc(ui.me) : ""}"><button class="btn primary">Continue</button></form>`);
 }
 function setName(n) {
+  if (restricted) return;
   n = String(n || "").trim().slice(0, 30); if (!n) return;
   ui.me = n; localStorage.setItem(NAME_KEY, n); closeModal(); updatePresence(); render();
   toast(`Hi ${n} 👋`);
@@ -1169,8 +1179,8 @@ document.addEventListener("click", (e) => {
     case "copy": navigator.clipboard.writeText(t.dataset.v).then(() => toast("Link copied")); break;
   }
 });
-$("#meBtn").addEventListener("click", () => askName(true));
-$("#syncBtn").addEventListener("click", () => toast($("#syncBtn").title));
+$("#meBtn").addEventListener("click", accountPanel);
+$("#syncBtn").addEventListener("click", accountPanel);
 $("#scrim").addEventListener("click", closeDrawer);
 $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal" && ui.me) closeModal(); });
 document.addEventListener("keydown", (e) => {
@@ -1181,6 +1191,7 @@ document.addEventListener("input", (e) => {
   const t = e.target;
   if (t.id === "libq") { ui.lib.q = t.value; const l = $(".lib-list"); if (l) l.innerHTML = renderLibList(); return; }
   if (t.id === "exq") { ui.ex.q = t.value; $("#exgrid").innerHTML = renderExGrid(); return; }
+  if (!canEdit()) return;
   if (t.classList.contains("dnote")) { autoGrow(t); saveDayField(t.dataset.date, "note", t.value); return; }
   if (t.classList.contains("dtitle")) { saveDayField(t.dataset.date, "title", t.value); return; }
   if (t.classList.contains("ref")) { clearTimeout(noteTimers["ref" + t.dataset.id]); const id = t.dataset.id, v = t.value; noteTimers["ref" + id] = setTimeout(() => patch({ [`bookings/${id}/ref`]: v || null }), 700); }
@@ -1339,7 +1350,7 @@ function exportJson() {
 /* ------------------------------------------------------------------ presence */
 const SID = Math.random().toString(36).slice(2, 10);
 function updatePresence() {
-  if (!fb || !ui.me) return;
+  if (!fb || !ui.me || locked || role === "viewer") return;
   const r = fb.api.ref(fb.db, `${BASE}/presence/${SID}`);
   fb.api.set(r, { name: ui.me, at: fb.api.serverTimestamp(), view: ui.view }).catch(() => {});
   if (!updatePresence.armed) { updatePresence.armed = true; fb.api.onDisconnect(r).remove(); setInterval(updatePresence, 5 * 60e3); }
@@ -1349,26 +1360,243 @@ function updatePresence() {
 function applyData(d) {
   for (const k of ["meta", "trip", "catalog", "areas", "days", "bookings", "votes", "comments"]) if (d[k]) S[k] = d[k];
 }
-async function boot() {
-  // 1) instant paint from cache, else bundled seed
-  try { const c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); if (c && c.catalog) applyData(c); } catch (e) {}
-  if (!Object.keys(S.catalog).length) { try { applyData(await loadSeed()); } catch (e) { console.warn("seed load failed", e); } }
-  render();
-  if (!ui.me) askName();
-
-  // 2) live data
-  let api;
+// Deploy private rules after provisioning the owner. A permission denial also
+// switches older, public-mode clients to the Google sign-in screen.
+const PRIVATE = false;
+const sessionKey = "uae-session:" + ROOM;
+const lockKey = "uae-locked:" + ROOM;
+let session = JSON.parse(localStorage.getItem(sessionKey) || "null");
+let restricted = PRIVATE || !!session || !!localStorage.getItem(lockKey) || params.has("signin");
+let role = restricted ? "viewer" : "editor";
+let auth, api, savedAt, shellReady = false, cacheFailed = false, locked = false;
+const cacheKey = () => restricted ? CACHE_KEY + ":" + session?.uid : CACHE_KEY;
+const canEdit = () => !locked && mode === "live" && ["owner","editor"].includes(role);
+const mutations = new Set("rm pick pick-place add-to fit-add add-modal add-here timing like book new-place edit-place snapshot restore putback".split(" "));
+const blocked = () => toast(mode === "live" ? "View only. Ask the owner for edit access." : "Reconnect to edit the shared plan.");
+function updateAccess() {
+  const readOnly = !canEdit();
+  document.body.classList.toggle("read-only",readOnly);
+  for (const field of $$(".dnote,.dtitle,.ref,[data-form=comment] input")) field.readOnly = readOnly;
+  const banner = $("#connection");
+  banner.hidden = !readOnly && !cacheFailed;
+  const copy = savedAt ? "Saved " + new Date(savedAt).toLocaleString() : restricted ? "No saved copy" : "Bundled itinerary";
+  banner.textContent = cacheFailed ? "Device storage full. Offline copy may be outdated." :
+    mode === "live" ? "View only" : (mode === "connecting" ? "Connecting" : "Offline") + " · " + copy + " · View only";
+  if (mode === "local") {
+    const retry = document.createElement("button");
+    retry.textContent = "Reconnect";
+    retry.onclick = () => location.reload();
+    banner.append(retry);
+  }
+}
+function forgetSession() {
+  clearTimeout(saveCache.t);
+  localStorage.removeItem(cacheKey());
+  for (const key of Object.keys(localStorage)) {
+    if (key.startsWith("trip-done:"+ROOM+":")) localStorage.removeItem(key);
+  }
+  localStorage.removeItem(sessionKey);
+  session = null;
+}
+async function logout() {
+  locked = true;
+  document.body.classList.add("locked");
+  forgetSession();
+  if (auth) await api.signOut(auth);
+  else {
+    localStorage.setItem("uae-logout","1");
+    $("#main").replaceChildren();
+    closeModal();
+    gate("Signed out on this device. Reconnect to finish signing out of Firebase.");
+    return;
+  }
+  location.reload();
+}
+function gate(message, user) {
+  locked = true;
+  document.body.classList.add("locked");
+  $("#account")?.remove();
+  const panel = document.createElement("section");
+  panel.className = "account";
+  panel.id = "account";
+  panel.innerHTML = `<h1>UAE Trip</h1><p role="status">${esc(message)}</p>
+    ${user?`<p>Account ID<br><code>${esc(user.uid)}</code></p><button class="btn" id="leave">Sign out</button>`:
+    auth?'<button class="btn primary" id="google">Sign in with Google</button>':""}
+    <button class="btn" id="retry">Retry</button>`;
+  document.body.append(panel);
+  $("#retry").onclick = () => location.reload();
+  if (user) $("#leave").onclick = logout;
+  if ($("#google")) $("#google").onclick = async () => {
+    try {
+      await api.signInWithPopup(auth,new api.GoogleAuthProvider());
+      location.reload();
+    } catch (e) { panel.querySelector("p").textContent = "Sign-in failed. " + e.code; }
+  };
+}
+function manageMembers() {
+  if (!restricted || role !== "owner" || !canEdit()) return blocked();
+  openModal(`<h2>Trip access</h2><p>Check the account ID with the traveler before granting access.</p>
+    <form id="members">
+      <label>Firebase account ID<input required type="text" name="uid" pattern="[A-Za-z0-9_\\-]{1,128}" autocomplete="off"></label>
+      <label>Role<select name="role"><option value="viewer">Viewer</option><option value="editor">Editor</option><option value="agent">Agent</option><option value="">Remove access</option></select></label>
+      <div class="trip-actions"><button class="btn primary">Apply</button><button type="button" class="btn" data-act="modal-close">Cancel</button></div>
+      <p role="status"></p>
+    </form>`);
+  const form = $("#members");
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const uid = data.get("uid");
+    const status = $("p",form);
+    if (uid === session.uid) { status.textContent = "You cannot change your own access."; return; }
+    try {
+      await api.set(api.ref(fb.db,"members/"+ROOM+"/"+uid),data.get("role") || null);
+      status.textContent = "Access updated.";
+      form.reset();
+    } catch { status.textContent = "Could not update access. Check your connection and permissions."; }
+  };
+}
+function accountPanel() {
+  openModal(`<h2>Account & offline access</h2><div class="account-info">
+    <p>${restricted ? esc(ui.me)+" · "+esc(role) : "Link sharing is active. Anyone with the link can edit."}</p>
+    <p>${shellReady?"App saved for offline use.":"Offline app download unavailable or still in progress."}
+    ${savedAt?"Itinerary saved "+esc(new Date(savedAt).toLocaleString())+".":"No synced itinerary saved yet."}</p>
+    <p>Open once online on this device. Offline, you can view saved plans and addresses and check off stops. Maps, photos and syncing need internet.</p>
+    ${restricted?'<button id="leave" class="btn">Sign out & clear saved plan</button>':'<button id="rename" class="btn">Change name</button>'}
+    ${restricted && role==="owner" ? '<button class="btn" id="manage">Manage access</button>' : ""}
+    <button id="clear-trip" class="btn">Clear saved plan</button>
+    <button class="btn" data-act="modal-close">Close</button></div>`);
+  if (restricted) $("#leave").onclick = logout;
+  else $("#rename").onclick = () => askName(true);
+  if ($("#manage")) $("#manage").onclick = manageMembers;
+  $("#clear-trip").onclick = () => {
+    clearTimeout(saveCache.t);
+    localStorage.removeItem(cacheKey());
+    savedAt = null;
+    closeModal();
+    updateAccess();
+    toast("Saved plan cleared. Live updates will save a new copy.");
+  };
+}
+document.addEventListener("click", e => {
+  if (!canEdit() && mutations.has(e.target.closest("[data-act]")?.dataset.act)) {
+    e.preventDefault(); e.stopImmediatePropagation(); blocked();
+  }
+},true);
+document.addEventListener("dragstart", e => {
+  if (!canEdit()) { e.preventDefault(); e.stopImmediatePropagation(); }
+},true);
+document.addEventListener("submit", e => {
+  if (!canEdit() && e.target.matches("[data-form=comment],[data-form=place],#trip-time")) {
+    e.preventDefault(); e.stopImmediatePropagation(); blocked();
+  }
+},true);
+window.addEventListener("online", () => {
+  if (!fb) location.reload();
+});
+window.addEventListener("offline", () => {
+  mode = "offline";
+  renderChrome();
+});
+window.addEventListener("storage", e => {
+  if (e.key === sessionKey && session && e.newValue !== JSON.stringify(session)) {
+    locked = true;
+    clearTimeout(saveCache.t);
+    location.reload();
+  }
+});
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").then(()=>navigator.serviceWorker.ready)
+    .then(()=>{ shellReady = true; }).catch(e=>console.warn("Offline install failed",e));
+}
+function restoreCopy() {
   try {
-    const [app, db] = await Promise.all([import(SDK + "firebase-app.js"), import(SDK + "firebase-database.js")]);
-    api = { ...app, ...db };
-  } catch (e) {
-    mode = "local"; render(); toast("Couldn't load the sync library — working offline on this device."); return;
+    const c = JSON.parse(localStorage.getItem(cacheKey()) || "null");
+    if (c?.catalog && c.days) { applyData(c); savedAt = c.savedAt; return true; }
+  } catch {}
+  return false;
+}
+async function boot() {
+  if (restricted) {
+    localStorage.removeItem(CACHE_KEY);
+    document.body.classList.add("locked");
+    if (session && !localStorage.getItem("uae-logout") && restoreCopy()) {
+      ui.me = session.name;
+      document.body.classList.remove("locked");
+      render();
+    } else gate("Connecting to your private trip…");
+  } else {
+    if (!restoreCopy()) {
+      try { applyData(await loadSeed()); } catch (e) { console.warn("Seed load failed",e); }
+    }
+    render();
+    if (!ui.me && navigator.onLine) askName();
+  }
+  try {
+    const [app, db, identity] = await Promise.all([import(SDK+"firebase-app.js"),import(SDK+"firebase-database.js"),
+      restricted ? import(SDK+"firebase-auth.js") : null]);
+    api = {...app,...db,...identity};
+  } catch {
+    mode = "local";
+    if (locked) gate("Connect to the internet to sign in.");
+    else render();
+    return;
   }
   const appi = api.initializeApp(FIREBASE_CONFIG);
   const db = api.getDatabase(appi);
+  if (restricted) {
+    auth = api.getAuth(appi);
+    await auth.authStateReady();
+    api.onAuthStateChanged(auth,user=>{
+      if (!locked && session && session.uid !== user?.uid) {
+        forgetSession();
+        location.reload();
+      }
+    });
+    if (localStorage.getItem("uae-logout")) {
+      await api.signOut(auth);
+      localStorage.removeItem("uae-logout");
+    }
+    const user = auth.currentUser;
+    if (!user) {
+      forgetSession();
+      return gate("Sign in with your invited Google account.");
+    }
+    if (session && user.uid !== session.uid) { forgetSession(); location.reload(); return; }
+    const member = api.ref(db,"members/"+ROOM+"/"+user.uid);
+    const deny = () => {
+      localStorage.setItem(lockKey,"1");
+      forgetSession();
+      gate("Ask the trip owner to grant access to this account ID.",user);
+    };
+    let started = false;
+    api.onValue(member,snap=>{
+      const value = snap.val();
+      if (!["owner","editor","viewer"].includes(value)) return deny();
+      if (started && value !== role) return location.reload();
+      if (started) return;
+      started = true;
+      role = value;
+      session = {uid:user.uid,name:user.displayName || "Traveler"};
+      localStorage.setItem(sessionKey,JSON.stringify(session));
+      localStorage.setItem(lockKey,"1");
+      ui.me = session.name;
+      locked = false;
+      $("#account")?.remove();
+      document.body.classList.remove("locked");
+      render();
+      connect(db);
+    },deny);
+    return;
+  }
+  connect(db);
+}
+function connect(db) {
   fb = { db, api };
+  const pending = new Set(["meta","trip","catalog","areas","days","bookings","votes","comments"]);
+  let connected = false;
   const R = (p) => api.ref(db, `${BASE}/${p}`);
-  api.onValue(api.ref(db, ".info/connected"), (s) => { mode = s.val() ? "live" : (mode === "connecting" ? "connecting" : "offline"); renderChrome(); if (s.val()) updatePresence(); });
+  api.onValue(api.ref(db, ".info/connected"), (s) => { connected = !!s.val(); mode = connected && !pending.size ? "live" : (mode === "connecting" ? "connecting" : "offline"); renderChrome(); if (s.val()) { updatePresence(); if (!pending.size) saveCache(); } });
   setTimeout(() => { if (mode === "connecting") { mode = "offline"; renderChrome(); } }, 8000);
 
   const healed = {};
@@ -1378,13 +1606,29 @@ async function boot() {
     for (const k of what) if (seed[k]) up[k] = seed[k];
     if (Object.keys(up).length) { await api.update(api.ref(db, BASE), up); console.info("Seeded room from data/seed.json:", Object.keys(up)); }
   };
-  const errored = (e) => { console.error(e); mode = "local"; renderChrome(); toast("Can't read the shared plan (database rules?) — showing the saved copy."); };
+  const errored = e => {
+    if (locked) return;
+    if (/permission.denied/i.test(e.code || e.message)) {
+      locked = true;
+      localStorage.setItem(lockKey,"1");
+      forgetSession();
+      if (!restricted) location.reload();
+      else gate("This account cannot read the trip.",auth.currentUser);
+      return;
+    }
+    mode = "offline"; renderChrome();
+  };
   const listen = (k, opts = {}) => api.onValue(R(k), (s) => {
     const v = s.val();
-    if (v == null && opts.heal) heal(opts.heal);
+    if (!restricted && v == null && opts.heal) heal(opts.heal);
     S[k] = v || (k === "log" ? [] : {});
     if (k === "log") S.log = Object.values(v || {});
-    saveCache(); scheduleRender();
+    pending.delete(k);
+    if (!pending.size && connected && !locked) {
+      mode = "live";
+      saveCache();
+    }
+    scheduleRender();
   }, errored);
   listen("meta"); listen("trip"); listen("catalog", { heal: ["catalog", "areas", "trip", "meta"] }); listen("areas", { heal: ["areas"] });
   listen("days", { heal: ["days"] }); listen("bookings"); listen("votes"); listen("comments");

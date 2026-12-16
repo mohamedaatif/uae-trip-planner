@@ -1,0 +1,59 @@
+{
+  "rules": {
+    "members": {
+      "$room": {
+        ".read": "auth != null && (root.child('members').child($room).child(auth.uid).val() === 'owner')",
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && (root.child('members').child($room).child(auth.uid).val() === 'owner') && auth.uid !== $uid",
+          ".validate": "newData.val() === 'editor' || newData.val() === 'viewer' || newData.val() === 'agent'"
+        }
+      }
+    },
+    "plans": {
+      "$room": {
+        ".read": "auth != null && (root.child('members').child($room).child(auth.uid).val() === 'owner' || root.child('members').child($room).child(auth.uid).val() === 'editor' || root.child('members').child($room).child(auth.uid).val() === 'viewer')",
+        ".write": "auth != null && (root.child('members').child($room).child(auth.uid).val() === 'owner' || root.child('members').child($room).child(auth.uid).val() === 'editor')",
+        "meta": {
+          ".write": "auth != null && (root.child('members').child($room).child(auth.uid).val() === 'agent')",
+          ".read": "auth != null && (root.child('members').child($room).child(auth.uid).val() === 'agent')"
+        },
+        "days": {
+          ".write": "auth != null && (root.child('members').child($room).child(auth.uid).val() === 'agent')",
+          ".read": "auth != null && (root.child('members').child($room).child(auth.uid).val() === 'agent')"
+        },
+        "catalog": {
+          ".write": "auth != null && (root.child('members').child($room).child(auth.uid).val() === 'agent')",
+          ".read": "auth != null && (root.child('members').child($room).child(auth.uid).val() === 'agent')"
+        },
+        "areas": {
+          ".write": "auth != null && (root.child('members').child($room).child(auth.uid).val() === 'agent')",
+          ".read": "auth != null && (root.child('members').child($room).child(auth.uid).val() === 'agent')"
+        },
+        "log": {
+          ".read": "auth != null && (root.child('members').child($room).child(auth.uid).val() === 'agent')",
+          "$entry": {
+            ".write": "auth != null && (root.child('members').child($room).child(auth.uid).val() === 'agent') && !data.exists()"
+          }
+        },
+        "snapshots": {
+          ".read": "auth != null && (root.child('members').child($room).child(auth.uid).val() === 'agent')",
+          "$entry": {
+            ".write": "auth != null && (root.child('members').child($room).child(auth.uid).val() === 'agent') && !data.exists()"
+          }
+        },
+        "comments": {
+          "$place": {
+            "$comment": {
+              ".write": "auth != null && (root.child('members').child($room).child(auth.uid).val() === 'agent') && !data.exists() && newData.child('kind').val() === 'agent'"
+            }
+          },
+          ".read": "auth != null && (root.child('members').child($room).child(auth.uid).val() === 'agent')"
+        },
+        "trip": {
+          ".read": "auth != null && (root.child('members').child($room).child(auth.uid).val() === 'agent')"
+        }
+      }
+    }
+  }
+}

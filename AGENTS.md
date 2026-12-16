@@ -7,6 +7,8 @@ The live app is at <https://mohamedaatif.github.io/uae-trip-planner/>. People us
 
 ## How it works
 
+When private access is active, use the agent role and a Firebase ID token via TRIP_ID_TOKEN as described in ACCESS.md. Never export authenticated data to the public seed. The open-access and export instructions below apply only to public rooms.
+
 - `index.html`, `assets/app.js` and `assets/app.css` make up a static app on GitHub Pages. They contain **no trip content**.
 - All content lives in **Firebase Realtime Database** under one room:
   `https://dubai-trip-planner-default-rtdb.firebaseio.com/plans/dubai-dec-2026`.

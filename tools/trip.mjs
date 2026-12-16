@@ -32,7 +32,9 @@ const [cmd, ...args] = argv;
 async function req(method, p, body) {
   const url = `${BASE}${p ? "/" + p : ""}.json`;
   if (DRY && method !== "GET") { console.log(`[dry-run] ${method} ${url}\n${JSON.stringify(body, null, 2)}`); return null; }
-  const r = await fetch(url, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
+  const token = process.env.TRIP_ID_TOKEN;
+  const endpoint = token ? url + "?auth=" + encodeURIComponent(token) : url;
+  const r = await fetch(endpoint, { redirect: "error", method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
   const text = await r.text();
   if (!r.ok) throw new Error(`${method} ${p} → ${r.status} ${text}`);
   return text ? JSON.parse(text) : null;
@@ -225,6 +227,7 @@ Other
     if (problems.length) process.exitCode = 1;
   },
   async export() {
+    if (process.env.TRIP_ID_TOKEN) fail("Private trip data must stay out of the public fallback.");
     const [meta, trip, catalog, areas, days] = await Promise.all(["meta", "trip", "catalog", "areas", "days"].map(get));
     const file = path.join(ROOT, "data", "seed.json");
     fs.writeFileSync(file, JSON.stringify({ meta, trip, catalog, areas, days }, null, 1));

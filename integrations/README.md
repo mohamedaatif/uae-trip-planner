@@ -1,5 +1,7 @@
 # Let ChatGPT or Claude edit the trip
 
+**Private rooms** require authenticated requests. The anonymous instructions below apply only while public sharing is enabled. See [access setup](../ACCESS.md).
+
 ## ChatGPT on your phone: a Custom GPT (about 5 minutes, once)
 
 You need a paid ChatGPT plan (Plus or higher) to create a GPT. You create it once on a computer; after that it's in the ChatGPT app on your phone.

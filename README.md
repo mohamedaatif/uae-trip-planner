@@ -18,6 +18,10 @@ A shared, live itinerary for the family trip. Open it, pick your name, and plan 
 - AI agents edit the data directly (no redeploy) with `node tools/trip.mjs`. See [AGENTS.md](AGENTS.md).
 - To let ChatGPT (including the phone app) or Claude edit the plan, see [integrations/README.md](integrations/README.md).
 
+## Offline access and sign-in
+
+Open the avatar menu to check offline readiness. Saved itineraries are read-only offline. Today checkmarks work on this device. [Private access setup and permissions](ACCESS.md) covers owner provisioning, Firebase rules and agent migration.
+
 ## Firebase
 
 - Console: <https://console.firebase.google.com/project/dubai-trip-planner/database>
