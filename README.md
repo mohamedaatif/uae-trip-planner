@@ -39,17 +39,13 @@ Open **Plan** to switch views. Timeline and Map accept links like
 shows the first or last day outside the trip, and remembers completed stops
 on this device. The next stop is the first unchecked item in plan order.
 
-In Timeline, tap a time to share a start and duration. Overrides live at
-`days/<date>/times/<slot>/<placeId>` as `{"start":"17:30","minutes":90}`.
-Use estimate clears an override. Overrides stay with that date, slot and
-place, including if it's removed and added back. Moving to another slot uses
-that slot's timings. Two occurrences within the same slot share the override.
+Timeline follows the plan order. Tap **+ Time** to share a start time in Dubai
+and an optional duration. Tap a saved time to edit or clear it. Stops without
+times stay grouped by morning, afternoon or evening. The arrival block can
+also show the scheduled landing time from the flight details.
 
-Unscheduled stops default to 09:00, 13:00 or 18:00 or the estimated arrival,
-whichever is later. The DXB arrival block uses the flight label when possible.
-Drive estimates between mapped stops assume 1.3 times straight-line distance,
-50 km/h and a 10-minute buffer. They exclude the initial trip from home.
-Checks are advisory. Notes, venue hours and traffic aren't parsed.
+Times live at `days/<date>/times/<slot>/<placeId>` as `{"start":"17:30","minutes":90}`.
+They stay with that date, slot and place, including when a stop is removed and added back.
 
 The interactive map uses bundled Leaflet 1.9.4 (license in assets/leaflet)
 and requests visible tiles from OpenStreetMap. Numbered pins follow plan

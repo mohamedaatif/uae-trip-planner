@@ -21,12 +21,12 @@ const CACHE_KEY = `uaeTrip2:${ROOM}`;
 const NAME_KEY = "uaeTrip2:name";
 const SLOTS = ["morning", "afternoon", "evening"];
 const SLOT_META = {
-  morning: { label: "Morning", hint: "until 1pm", color: "var(--morning)" },
-  afternoon: { label: "Afternoon", hint: "1 – 6pm", color: "var(--afternoon)" },
-  evening: { label: "Evening", hint: "after 6pm", color: "var(--evening)" },
+  morning: { label: "Morning", color: "var(--morning)" },
+  afternoon: { label: "Afternoon", color: "var(--afternoon)" },
+  evening: { label: "Evening", color: "var(--evening)" },
 };
 const DURATION = { morning: "Morning", afternoon: "Afternoon", "half-day": "Half day", "full-day": "Full day", evening: "Evening", "1-2h": "1–2 hrs" };
-const WEIGHT = { "full-day": 3, "half-day": 2, morning: 1, afternoon: 1, evening: 1, "1-2h": 1 };
+
 const EMIRATE_ORDER = ["Dubai", "Abu Dhabi", "Sharjah", "Hatta", "Desert", "Al Ain", "Fujairah", "Ras Al Khaimah", "Umm Al Quwain", "Al Dhafra"];
 const AREA_GRAD = {
   Dubai: ["#0e7468", "#22a593"], "Abu Dhabi": ["#a8671a", "#e0a64a"], Sharjah: ["#2f5fb3", "#5a92e6"], Hatta: ["#3f7d3a", "#73ad64"],
@@ -89,48 +89,27 @@ function ago(t) {
   const d = new Date(t); return `${d.getDate()} ${MON[d.getMonth()]}`;
 }
 
-// Shared schedule for Timeline, Today, Map and Checks. Keep the plan's stop order.
-const plannerViews = { plan: "Plan", today: "Today", timeline: "Timeline", map: "Map", checks: "Checks" };
+// Shared schedule for Timeline, Today and Map. Keep the plan's stop order.
+const plannerViews = { plan: "Plan", today: "Today", timeline: "Timeline", map: "Map" };
 let selectedDay = location.hash.split("/")[1];
-const timeLabel = n => [Math.floor(n / 60) % 24, n % 60].map(x => String(x).padStart(2, "0")).join(":") + (n >= 1440 ? " +1" : "");
-function driveMinutes(a, b) {
-  if (!a || !b) return 0;
-  const km = Math.hypot((a.lat - b.lat) * 111, (a.lng - b.lng) * 101);
-  return km < .1 ? 0 : Math.ceil((km * 1.3 / 50 * 60 + 10) / 5) * 5;
-}
 function schedule(date) {
-  const d = dayData(date), stops = [], warnings = [], seen = new Set();
-  const flights = Object.values(S.trip.flights || {}).filter(f => f?.date === date);
-  for (const [i, slot] of SLOTS.entries()) {
-    for (const id of d[slot]) {
+  const day = dayData(date), stops = [];
+  for (const slot of SLOTS) {
+    for (const id of day[slot]) {
       const p = place(id);
-      if (!p) { warnings.push("Missing place: " + id); continue; }
+      if (!p) continue;
       const geo = !p.hidden && Number.isFinite(p.geo?.lat) && Number.isFinite(p.geo?.lng) ? p.geo : null;
-      const prev = stops.at(-1);
-      const drive = driveMinutes(prev?.geo, geo);
-      const ready = prev ? prev.end + drive : 0;
       const timing = S.days[date]?.times?.[slot]?.[id];
       const arrival = S.trip.flights?.arrive;
       const landing = id === "g-arrive" && arrival?.date === date
-        ? arrival.label?.match(/\b(?:[01]\d|2[0-3]):[0-5]\d\b/)?.[0] : null;
-      const clock = timing?.start || landing;
-      const fixed = typeof clock === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(clock);
-      const start = fixed ? Number(clock.slice(0,2))*60 + Number(clock.slice(3)) : Math.max([540,780,1080][i], ready);
-      const duration = Number.isInteger(timing?.minutes) && timing.minutes > 0 && timing.minutes <= 720 ? timing.minutes :
-        ({"half-day":210,"full-day":420,morning:180,afternoon:180,evening:150}[p.duration] || 90);
-      const end = start + duration;
-      if (seen.has(id)) warnings.push(p.name + " appears twice.");
-      seen.add(id);
-      if (p.status === "closed") warnings.push(p.name + " is marked closed.");
-      if (p.status === "check") warnings.push("Confirm availability for " + p.name + ".");
-      if (!p.hidden && flights.some(f => f.blocksDay || arr(f.slots).includes(slot))) warnings.push(p.name + " conflicts with a flight block.");
-      if (start < ready) warnings.push(p.name + " may start too early. Estimated arrival " + timeLabel(ready) + ".");
-      if (start < [0,780,1080][i] || end > [780,1080,1440][i]) warnings.push(p.name + " falls outside " + slot + " hours.");
-      stops.push({ id, p, slot, geo, drive, start, end, duration, fixed, number: stops.length+1 });
+        ? arrival.label?.match(/\b(?:[01]\d|2[0-3]):[0-5]\d\b/)?.[0] : "";
+      const custom = typeof timing?.start === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(timing.start);
+      const start = custom ? timing.start : landing || "";
+      const duration = custom && Number.isInteger(timing.minutes) && timing.minutes > 0 && timing.minutes <= 720 ? timing.minutes : "";
+      stops.push({id, p, slot, geo, start, duration, custom, number:stops.length+1});
     }
   }
-  if (pace(date).cls === "full") warnings.push("Full day. Consider moving one activity.");
-  return {date, stops, warnings};
+  return {stops};
 }
 function plannerNav() {
   return `<nav class="trip-nav" aria-label="Itinerary views">${Object.entries(plannerViews).map(([v,label]) =>
@@ -144,24 +123,14 @@ function chooseDay(date) {
       `<select aria-label="Trip day" id="trip-date">${dates.map(x=>`<option value="${x}" ${x===date?"selected":""}>${dayLabel(x,true)}</option>`).join("")}</select>`;
   }).join("")}</div>`;
 }
-function issues({date,warnings}) {
-  return warnings.length ? `<section class="trip-alert"><b>${dayLabel(date,true)} · ${esc(dayData(date).title)}</b>
-    <ul>${warnings.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
-    <button class="btn" data-act="goto-day" data-date="${date}">Edit plan</button>
-    <button class="btn" data-act="trip-view" data-mode="timeline" data-date="${date}">Review times</button></section>` : "";
-}
-function renderChecks() {
-  const days = tripDates().map(schedule).filter(d=>d.warnings.length);
-  return `<h1>Plan checks</h1><p>${days.length ? days.length+" days to review" : "No conflicts detected"}. Checks use the saved venue status, flight blocks, repeated stops, pace and estimated timing. Verify opening hours and traffic separately.</p>${days.map(issues).join("")}`;
-}
 function editTiming(date, index) {
   const stop = schedule(date).stops[index];
   if (!stop || !/^[\w-]+$/.test(stop.id)) return;
   const {id,p,start,duration,slot} = stop;
   openModal(`<h2>${esc(p.name)}</h2><p>${dayLabel(date,true)} · Dubai time · Shared with everyone</p>
-    <form id="trip-time"><label>Start<input required type="time" name="start" value="${timeLabel(start%1440)}"></label>
-    <label>Minutes here<input required type="number" name="minutes" min="1" max="720" value="${duration}"></label>
-    <div class="trip-actions"><button class="btn primary">Save</button><button type="button" class="btn" id="estimate">Use estimate</button><button type="button" class="btn" id="dismiss-time">Cancel</button></div></form>`, m=>{
+    <form id="trip-time"><label>Start<input required type="time" name="start" value="${start}"></label>
+    <label>Minutes here (optional)<input type="number" name="minutes" min="1" max="720" value="${duration}"></label>
+    <div class="trip-actions"><button class="btn primary">Save</button>${stop.custom ? '<button type="button" class="btn" id="clear-time">Clear time</button>' : ""}<button type="button" class="btn" id="dismiss-time">Cancel</button></div></form>`, m=>{
     function save(value) {
       if (!dayData(date)[slot].includes(id)) return toast("Stop moved. Reopen the timeline.");
       closeModal();
@@ -170,19 +139,19 @@ function editTiming(date, index) {
     $("#trip-time",m).onsubmit = e=>{
       e.preventDefault();
       const fields = new FormData(e.target);
-      save({start:fields.get("start"),minutes:Number(fields.get("minutes"))});
+      const minutes = Number(fields.get("minutes"));
+      save({start:fields.get("start"), ...(minutes ? {minutes} : {})});
     };
-    $("#estimate",m).onclick = ()=>save(null);
+    if (stop.custom) $("#clear-time",m).onclick = ()=>save(null);
     $("#dismiss-time",m).onclick = closeModal;
   });
 }
 const doneKey = (date,s) => `trip-done:${ROOM}:${date}:${s.slot}:${s.id}`;
 function renderJourney() {
-  if (ui.view === "checks") return renderChecks();
   const dates = tripDates(), now = localISO("Asia/Dubai"), today = ui.view === "today", map = ui.view === "map";
   const date = !today && dates.includes(selectedDay) ? selectedDay : dates.includes(now) ? now : now < dates[0] ? dates[0] : dates.at(-1);
   selectedDay = date;
-  const day = dayData(date), plan = schedule(date), {stops,warnings} = plan;
+  const day = dayData(date), {stops} = schedule(date);
   const next = stops.find(s=>!localStorage.getItem(doneKey(date,s)));
   const route = routeUrl(date);
   return `${today ? `<div class="trip-eyebrow">${date===now?"Today in Dubai":now<date?"First day preview":"Trip complete · Last day"} · ${dayLabel(date,true)}</div>` : chooseDay(date)}
@@ -191,21 +160,21 @@ function renderJourney() {
     <button class="btn" data-act="goto-day" data-date="${date}">Edit day</button>
     ${route?`<a class="btn" href="${esc(route)}" target="_blank" rel="noopener">Route in Google Maps ↗</a>`:""}</div>
     ${map?`<div id="trip-map" data-date="${date}"></div><p id="tile-status">Lines show stop order. Use Google Maps for roads. Stops without coordinates are listed below.</p>`:""}
-    ${today && stops.length ? `<div class="trip-next"><div class="trip-eyebrow">${next?"Next unfinished stop":"All stops complete"}</div>
-      ${next?`<h2>${timeLabel(next.start)}${next.fixed?"":" est."} · ${esc(next.p.name)}</h2>
+    ${today && stops.length ? `<div class="trip-next"><div class="trip-eyebrow">${next?"Up next":"All stops complete"}</div>
+      ${next?`<h2>${next.start ? next.start+" · " : ""}${esc(next.p.name)}</h2>
       ${!next.p.hidden?`<a class="btn primary" href="${esc(mapsUrl(next.p))}" target="_blank" rel="noopener">Directions ↗</a>`:""}`:""}
-      <p>Check off stops on this device as you go.</p></div>`:""}
+      </div>`:""}
     ${day.note?`<div class="trip-note">${esc(day.note)}</div>`:""}
-    ${warnings.length?`<details><summary>${warnings.length} checks for this day</summary>${issues(plan)}</details>`:""}
-    ${!map?`<p>Dubai time · Estimated times use typical visit lengths and rough driving distances, without live traffic or timings in notes. ${today?"":"Tap a time to adjust it."}</p>`:""}
     ${stops.map((s,i)=>{
-      const {p,slot,number,start,end,drive,id} = s;
+      const {p,slot,number,start,duration,id} = s;
       const done = today && localStorage.getItem(doneKey(date,s));
-      return `${!map && drive?`<div class="trip-drive">↓ &nbsp; ~${drive} min drive · leave by ${timeLabel(Math.max(0,start-drive))}</div>`:""}
-        <div class="trip-stop ${done?"complete":""}">
-        ${map?`<button class="trip-num" data-act="pin" data-index="${i}" ${s.geo?"":"disabled"} aria-label="Locate stop ${number}">${number}</button>`:
-        `<button class="trip-clock" data-act="timing" data-date="${date}" data-index="${i}">${timeLabel(start)}<small>${s.fixed?"Planned":"Est."}</small></button>`}
-        <div><small style="color:var(--${slot})">${SLOT_META[slot].label}${map?(s.geo?"":" · No pin"):" · until "+timeLabel(end)}</small>
+      const clock = start ? `${start}${duration ? `<small>${duration} min</small>` : ""}` : "";
+      const time = today || !canEdit()
+        ? (clock ? `<span class="trip-clock">${clock}</span>` : "")
+        : `<button class="trip-clock" data-act="timing" data-date="${date}" data-index="${i}" aria-label="Time for ${esc(p.name)}">${clock || "+ Time"}</button>`;
+      return `<div class="trip-stop ${done?"complete":""}">
+        ${map?`<button class="trip-num" data-act="pin" data-index="${i}" ${s.geo?"":"disabled"} aria-label="Locate stop ${number}">${number}</button>`:time}
+        <div><small style="color:var(--${slot})">${SLOT_META[slot].label}${map && !s.geo?" · No pin":""}</small>
         <button class="trip-name" data-act="open" data-id="${esc(id)}">${esc(p.name)}</button>
         ${needsBooking(p)?`<button class="chip sand" data-view="bookings">${({todo:"To book",booked:"Booked",skip:"Skipped"})[bookingOf(id).status]||"Booking"}</button>`:""}
         ${!p.hidden?`<a href="${esc(mapsUrl(p))}" target="_blank" rel="noopener">Directions ↗</a>`:""}</div>
@@ -253,7 +222,7 @@ function mountMap() {
     const marker = L.marker(points[i],{title:String(s.p.name),icon:L.divIcon({
       className:"trip-num",html:String(s.number),iconSize:[34,34]
     })}).addTo(map);
-    pins[s.number-1] = marker.bindPopup(`<button class="trip-name" data-act="open" data-id="${esc(s.id)}">${esc(s.p.name)}</button>${timeLabel(s.start)} ${s.fixed?"":"est."}`);
+    pins[s.number-1] = marker.bindPopup(`<button class="trip-name" data-act="open" data-id="${esc(s.id)}">${esc(s.p.name)}</button>${s.start}`);
   });
 }
 function showTripView(view,date) {
@@ -342,14 +311,6 @@ function areaGuideFor(p) {
   if (!p) return null;
   if (p.areaId && S.areas[p.areaId]) return S.areas[p.areaId];
   return null;
-}
-function pace(iso) {
-  const d = dayData(iso);
-  let w = 0;
-  for (const s of SLOTS) for (const id of d[s]) { const p = place(id); if (!p) continue; if (p.hidden && vibesOf(p).includes("relaxing")) continue; w += WEIGHT[p.duration] || 1; }
-  if (w <= 2) return { cls: "easy", label: "Easy", n: Math.max(1, w ? 1 : 0) };
-  if (w <= 4) return { cls: "balanced", label: "Balanced", n: 2 };
-  return { cls: "full", label: "Full", n: 3 };
 }
 function dayHints(iso) {
   const t = S.trip || {}; const p = isoParts(iso); const out = [];
@@ -448,7 +409,6 @@ function fitFor(p, iso, slot) {
   }
   if (p.id === "expo-city" && slot === "evening") { r.score -= 6; r.warn.push("Winter City evenings are Christmas-themed"); }
   r.score += Math.min(likesOf(p.id).length, 2) * 1.5;
-  if (pace(iso).cls === "full") { r.score -= 1.5; r.warn.push("day is already full"); }
   const pl = placements(p.id);
   if (pl.length) { r.score -= 3; r.warn.push(`already on ${dayLabel(pl[0].date)}`); }
   return r;
@@ -668,7 +628,7 @@ function renderStrip(dates) {
   }).join("")}</div>`;
 }
 function renderDay(iso, i) {
-  const p = isoParts(iso); const d = dayData(iso); const pc = pace(iso);
+  const p = isoParts(iso); const d = dayData(iso);
   const we = p.wd === 0 || p.wd === 6; const today = iso === localISO("Asia/Dubai");
   const hints = dayHints(iso).map((h) => `<span class="chip ${h.cls}">${h.icon ? icon(h.icon) : ""}${esc(h.text)}</span>`).join("");
   const toBook = SLOTS.flatMap((s) => d[s]).map(place).filter((x) => x && needsBooking(x) && bookingOf(x.id).status === "todo");
@@ -678,12 +638,10 @@ function renderDay(iso, i) {
     <div class="dmain">
       <div class="dtop">
         <input class="dtitle" data-fk="title:${iso}" data-date="${iso}" value="${esc(d.title)}" placeholder="Name this day…" maxlength="80" aria-label="Day title">
-        <div class="dchips">${hints}
-          <span class="pace ${pc.cls}" title="Pace"><span class="bar">${[0, 1, 2].map((k) => `<i class="${k < pc.n ? "f" : ""}"></i>`).join("")}</span>${pc.label}</span>
-        </div>
+        ${hints ? `<div class="dchips">${hints}</div>` : ""}
       </div>
-      <div class="slots">${SLOTS.map((s) => renderSlot(iso, s, d[s])).join("")}</div>
       <textarea class="dnote" data-fk="note:${iso}" data-date="${iso}" rows="2" aria-label="Notes for ${iso}" placeholder="Notes, timings, who's joining…">${esc(d.note)}</textarea>
+      <div class="slots">${SLOTS.map((s) => renderSlot(iso, s, d[s])).join("")}</div>
       <div class="dfoot">
         <button data-act="trip-view" data-mode="timeline" data-date="${iso}">Timeline</button>
         <button data-act="trip-view" data-mode="map" data-date="${iso}">Map</button>
@@ -696,7 +654,7 @@ function renderDay(iso, i) {
 function renderSlot(iso, slot, ids) {
   const m = SLOT_META[slot];
   return `<div class="slot" data-drop="1" data-date="${iso}" data-slot="${slot}">
-    <div class="slot-h"><span class="d" style="background:${m.color}"></span>${m.label}<span class="t">${m.hint}</span>
+    <div class="slot-h"><span class="d" style="background:${m.color}"></span>${m.label}
       <button class="add" data-act="pick" data-date="${iso}" data-slot="${slot}" title="Add to ${m.label.toLowerCase()}">${icon("plus", "sm")}</button></div>
     ${ids.length ? ids.map((id, idx) => renderItem(id, iso, slot, idx)).join("") : `<div class="slot-empty" data-act="pick" data-date="${iso}" data-slot="${slot}">Drop a place or tap +</div>`}
   </div>`;
@@ -1596,7 +1554,8 @@ function connect(db) {
   const pending = new Set(["meta","trip","catalog","areas","days","bookings","votes","comments"]);
   let connected = false;
   const R = (p) => api.ref(db, `${BASE}/${p}`);
-  api.onValue(api.ref(db, ".info/connected"), (s) => { connected = !!s.val(); mode = connected && !pending.size ? "live" : (mode === "connecting" ? "connecting" : "offline"); renderChrome(); if (s.val()) { updatePresence(); if (!pending.size) saveCache(); } });
+  api.onValue(api.ref(db, ".info/connected"), (s) => { connected = !!s.val(); mode = connected && !pending.size ? "live" : (mode === "connecting" ? "connecting" : "offline"); renderChrome(); if (s.val()) { updatePresence(); if (!pending.size) saveCache(); }
+    if (ui.view === "timeline") scheduleRender(); });
   setTimeout(() => { if (mode === "connecting") { mode = "offline"; renderChrome(); } }, 8000);
 
   const healed = {};

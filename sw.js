@@ -1,5 +1,5 @@
 // Cache only this release's static files. Never intercept database, login or map traffic.
-const VERSION = "2.2.0";
+const VERSION = "2.2.1";
 const PREFIX = "uae-trip-shell-";
 const CACHE = PREFIX + VERSION;
 const shell = [
@@ -25,6 +25,7 @@ self.addEventListener("fetch", event => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   url.search = "";
+  url.hash = "";
   const page = req.mode === "navigate" && [absolute("."),absolute("index.html")].includes(url.href);
   if (!page && !files.has(req.url)) return;
   event.respondWith((async () => {
