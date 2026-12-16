@@ -79,3 +79,21 @@ mode the app matches the selected display name. This is a convenience,
 not an authenticated permission check. Private comments use the author's
 account ID. Old Activity entries may still contain excerpts of older comments.
 **Clear notes** removes shared note text while preserving formatted parking lines.
+
+### Alternative itineraries
+
+On **Plan**, tap **+ Alternative** on a day, or **Compare** if it has options.
+Start blank with **New alternative** or choose **Copy** under any plan.
+Name the option, describe when to use it, and search for places or events
+in each part of the day. Add times and notes if needed.
+
+**Use this plan** saves a snapshot and switches the shared active itinerary.
+The previous itinerary stays available as an alternative. Each plan keeps
+its stops, times, notes, parking, hint and route origin. Day comments remain
+shared. Only the active itinerary drives Today, Timeline, Map and the booking
+list. Switching doesn't make or cancel reservations.
+
+Agents can [create an alternative directly](AGENTS.md#day-alternatives).
+For a chat assistant without write access, select **From AI**, copy the
+request and paste its JSON reply for review. Saved plans can be compared
+offline. Changes require a live connection and edit access.

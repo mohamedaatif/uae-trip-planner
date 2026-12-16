@@ -3,6 +3,7 @@
 // Node 18+, no dependencies. Every write is validated and appended to the in-app activity feed.
 // Run `node tools/trip.mjs help` for commands. Read AGENTS.md before editing.
 
+import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -110,6 +111,7 @@ Read
   validate                           integrity check (ids, dates, URLs)
 
 Day plan
+  alternative <date> <file|json>      create a named alternative without changing the active plan
   add <date> <slot> <placeId> [index]
   remove <date> <slot> <placeId>
   move <placeId> <fromDate> <fromSlot> <toDate> <toSlot> [index]
@@ -138,6 +140,7 @@ Other
       console.log(`\n${fmtSlot(date, "").replace(" · ", "")}  ${date}${d.title ? "  — " + d.title : ""}`);
       for (const s of SLOTS) { const ids = list(d[s]); console.log(`  ${s.padEnd(9)} ${ids.map((id) => `${(cat[id] || {}).name || "??"} [${id}]`).join(", ") || "·"}`); }
       for (const [key,r] of Object.entries(d.parking || {})) console.log(`  parking   [${key}] ${r.area || "Whole day"} · ${r.name} · Waze: ${r.waze} · ${r.instructions || ""}`);
+      for (const [key,v] of Object.entries(d.alternatives || {})) console.log(`  option    [${key}] ${v.title} · ${v.description || ""}`);
       if (d.note) console.log(`  note      ${d.note}`);
     }
   },
@@ -176,6 +179,32 @@ Other
   },
   async title(date, text) { await assertDay(date); await patchRoom({ [`days/${date}/title`]: !text || text === "-" ? null : text }); await log(`retitled ${fmtSlot(date, "").replace(" · ", "")}: “${text}”`); console.log("✓"); },
   async note(date, text) { await assertDay(date); await patchRoom({ [`days/${date}/note`]: !text || text === "-" ? null : text }); await log(`updated the note for ${fmtSlot(date, "").replace(" · ", "")}`); console.log("✓"); },
+  async alternative(date, source) {
+    await assertDay(date);
+    const plan = readJsonArg(source);
+    if (!plan || typeof plan.title !== "string" || !plan.title.trim() || plan.title.length > 80)
+      fail("Give the alternative a title up to 80 characters");
+    plan.title = plan.title.trim();
+    if (typeof plan.description !== "string" || !plan.description.trim() || plan.description.length > 180)
+      fail("Include a short description up to 180 characters");
+    for (const [name,value] of Object.entries(plan)) {
+      if (SLOTS.includes(name)) {
+        if (!Array.isArray(value) || value.some(id=>typeof id !== "string")) fail(name+" must be an array of place IDs");
+      } else if (!["title","description","note","hint","routeFrom"].includes(name) || typeof value !== "string") {
+        fail("Unsupported alternative field: "+name);
+      }
+    }
+    const [day,cat] = await Promise.all([get("days/"+date),get("catalog")]);
+    const titles = [day?.title,...Object.values(day?.alternatives || {}).map(v=>v.title)];
+    if (titles.some(t=>t?.trim().toLowerCase()===plan.title.toLowerCase())) fail("Choose a distinct title");
+    for (const slot of SLOTS) for (const id of plan[slot] || []) {
+      if (!cat || !Object.hasOwn(cat,id) || cat[id].status==="closed") fail("Unknown or closed place: "+id);
+    }
+    const key = randomUUID();
+    await patchRoom({[`days/${date}/alternatives/${key}`]:plan});
+    await log(`created alternative “${plan.title}” for ${date}`);
+    console.log("✓ alternative",key);
+  },
   async parking(scope, target, key, src) {
     const collection = new Map([["day","days"],["area","areas"],["place","catalog"]]).get(scope);
     const valid = value => typeof value === "string" && /^[a-zA-Z0-9_-]+$/.test(value) && !(value in Object.prototype);
@@ -237,6 +266,13 @@ Other
       for (const ph of list(p.photos)) if (!isUrl(ph.url)) problems.push(`catalog/${id}: bad photo url`);
     }
     for (const [date, d] of Object.entries(days || {})) {
+      for (const [key,v] of Object.entries(d.alternatives || {})) {
+        const prefix = `days/${date}/alternatives/${key}`;
+        if (!v.title) problems.push(prefix+": missing title");
+        for (const slot of SLOTS) for (const id of list(v[slot])) {
+          if (!cat || !Object.hasOwn(cat,id) || cat[id].status==="closed") problems.push(prefix+": unknown or closed place "+id);
+        }
+      }
       if (!dates.includes(date)) problems.push(`days/${date}: outside ${meta && meta.startDate}…${meta && meta.endDate}`);
       for (const s of SLOTS) for (const id of list(d[s])) {
         if (!cat || !cat[id]) problems.push(`days/${date}/${s}: unknown place "${id}"`);

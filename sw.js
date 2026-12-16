@@ -1,5 +1,5 @@
 // Cache only this release's static files. Never intercept database, login or map traffic.
-const VERSION = "2.4.0";
+const VERSION = "2.5.0";
 const PREFIX = "uae-trip-shell-";
 const CACHE = PREFIX + VERSION;
 const shell = [

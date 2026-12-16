@@ -319,6 +319,7 @@ function renderJourney() {
     <div class="trip-actions">${dayHints(date).map(h=>`<span class="chip accent">${esc(h.text)}</span>`).join("")}
     <button class="btn" data-act="goto-day" data-date="${date}">Edit day</button>
     ${route?`<a class="btn" href="${esc(route)}" target="_blank" rel="noopener">Route in Google Maps ↗</a>`:""}</div>
+    ${variants(S.days[date]).length ? variantLink(date) : ""}
     ${map?`<div id="trip-map" data-date="${date}"></div><p id="tile-status">Lines show stop order. Use Google Maps for roads. Stops without coordinates are listed below.</p>`:""}
     ${today && stops.length ? `<div class="trip-next"><div class="trip-eyebrow">${next?"Up next":"All stops complete"}</div>
       ${next?`<h2>${next.start ? next.start+" · " : ""}${esc(next.p.name)}</h2>
@@ -673,9 +674,23 @@ function removeItem(id, date, slot, idx) {
   toast(`Removed ${p ? p.name : "item"}`, "Undo", () => moveItem(id, null, { date, slot }, idx));
 }
 const noteTimers = {};
+const pendingDayFields = new Map();
+function flushDayField(iso,field) {
+  const key = iso + field;
+  const draft = pendingDayFields.get(key);
+  if (!draft) return;
+  clearTimeout(noteTimers[key]);
+  pendingDayFields.delete(key);
+  if (draft.activeId !== S.days[iso]?.activeId) {
+    toast("The active plan changed. Your edit was not saved.");
+    return;
+  }
+  return patch({[`days/${iso}/${field}`]:draft.value || null});
+}
 function saveDayField(iso, field, value) {
   clearTimeout(noteTimers[iso + field]);
-  noteTimers[iso + field] = setTimeout(() => patch({ [`days/${iso}/${field}`]: value || null }), 650);
+  pendingDayFields.set(iso + field,{value,activeId:S.days[iso]?.activeId});
+  noteTimers[iso + field] = setTimeout(()=>flushDayField(iso,field),650);
 }
 
 /* ------------------------------------------------------------------ rendering */
@@ -804,6 +819,7 @@ function renderDay(iso, i) {
         ${hints ? `<div class="dchips">${hints}</div>` : ""}
       </div>
       ${dayActions(iso)}
+      ${variantLink(iso)}
       ${planNotes(iso,d.note)}
       ${foldSection(iso,"parking",parkingCards(dayParking(iso),true))}
       <div class="slots">${SLOTS.map((s) => renderSlot(iso, s, d[s])).join("")}</div>
@@ -1181,6 +1197,225 @@ function commentThread(id) {
     </div>`).join("") || '<div class="muted">No comments yet.</div>'}</div>
     <form class="compose" data-form="comment" data-id="${esc(id)}"><input data-fk="cmt:${esc(id)}" name="t" placeholder="Add a comment…" aria-label="Add a comment" autocomplete="off" required><button class="btn sm primary">Post</button></form>`;
 }
+// A day's top-level fields remain the active itinerary for existing clients.
+// Alternatives contain only itinerary fields, never the other alternatives.
+const itineraryFields = ["title","description","note","hint","routeFrom","parking","times",...SLOTS];
+function itineraryOf(day) {
+  return Object.fromEntries(itineraryFields.filter(k=>day?.[k]!=null).map(k=>[k,clone(day[k])]));
+}
+function variants(day) {
+  return Object.entries(day?.alternatives || {}).filter(([id,v])=>v && typeof v.title==="string" && /^[\w-]+$/.test(id));
+}
+function variantLink(date) {
+  const day = S.days[date], options = variants(day);
+  if (!options.length) return `<button class="variant-empty" data-act="options" data-date="${date}">+ Alternative</button>`;
+  return `<button class="variant-overview" data-act="options" data-date="${date}">
+    <span class="variant-label">Active · ${esc(day.title || "Original plan")}</span>
+    ${day.description ? `<span>${esc(day.description)}</span>` : ""}
+    <b>${options.length} alternative${options.length===1?"":"s"} · Compare ›</b>
+    ${options.map(([,v])=>`<span class="variant-line"><strong>${esc(v.title)}</strong>${v.description?" · "+esc(v.description):""}</span>`).join("")}
+  </button>`;
+}
+function variantCard(plan,id,index) {
+  const active = !id;
+  const sections = SLOTS.map(slot=>{
+    const stops = arr(plan[slot]).map(key=>{
+      const start = plan.times?.[slot]?.[key]?.start;
+      return esc((start ? start+" " : "") + (place(key)?.name || key));
+    });
+    return `<div class="variant-period"><b style="border-color:var(--${slot})">${SLOT_META[slot].label}</b>${stops.join(" → ") || "Open"}</div>`;
+  }).join("");
+  const parking = parkingRecords(plan,"Whole day");
+  return `<article class="variant-card ${active?"current":""}">
+    <div class="variant-label">${active?"Active plan":"Option "+index}</div>
+    <h3>${esc(plan.title || "Original plan")}</h3>
+    ${plan.description?`<p>${esc(plan.description)}</p>`:""}${sections}
+    ${plan.note || parking.length || plan.hint ? `<details><summary>Details</summary><div class="variant-text">${esc([plan.hint,plan.note].filter(Boolean).join("\n"))}</div>${parkingCards(parking)}</details>`:""}
+    ${canEdit()?`<div class="variant-actions">
+      ${active?"":`<button class="btn primary" data-switch="${id}">Use this plan</button>`}
+      <button class="btn" data-edit="${id}">${active?"Name & description":"Edit"}</button>
+      <button class="btn" data-copy="${id}">Copy</button>
+      ${active?"":`<button class="btn ghost variant-delete" data-remove="${id}">Delete</button>`}
+    </div>`:""}</article>`;
+}
+
+// Compare canonical values so a stale editor can never overwrite newer work.
+function fingerprint(value) {
+  return JSON.stringify(value,(_,v)=>v && typeof v==="object" && !Array.isArray(v)
+    ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])) : v);
+}
+async function changeVariant(date, expected, change, message, snapshot=false) {
+  if (!canEdit()) { blocked(); return false; }
+  const panel = $("#modal .modal");
+  if (panel.inert) return false;
+  panel.inert = true;
+  try {
+    if (snapshot) await saveSnapshot("Before switching "+dayLabel(date,true));
+    const result = await fb.api.runTransaction(fb.api.ref(fb.db,BASE+"/days/"+date), raw=>{
+      const day = raw || {};
+      if (fingerprint(day)!==fingerprint(expected)) return;
+      return change(clone(day));
+    }, {applyLocally:false});
+    if (!result.committed) {
+      alert("This day changed while you were reviewing it. Reopen the options to see the latest plan.");
+      return false;
+    }
+    addLog(message+" · "+dayLabel(date,true));
+    return true;
+  } catch (error) {
+    alert("Could not save the plan. "+error.message);
+    return false;
+  } finally { panel.inert = false; }
+}
+function openVariants(date) {
+  const day = clone(S.days[date] || {});
+  const choices = variants(day);
+  const get = id=>id ? day.alternatives[id] : day;
+  openModal(`<div class="variant-head"><h2>${dayLabel(date,true)} · Plans</h2><button class="btn" data-act="modal-close">Close</button></div>
+    ${canEdit()?`<div class="variant-actions"><button class="btn primary" id="alt-new">+ New alternative</button>
+    <button class="btn" id="alt-ai">From AI</button></div>`:""}
+    <div class="variant-grid">${variantCard(day,"",0)}${choices.map(([id,v],i)=>variantCard(v,id,i+1)).join("")}</div>`,m=>{
+    if (!canEdit()) return;
+    $("#alt-new",m).onclick = ()=>variantEditor(date,day,null,{});
+    $("#alt-ai",m).onclick = ()=>importVariant(date,day);
+    for (const b of $$("[data-copy]",m)) b.onclick = ()=>{
+      const draft = itineraryOf(get(b.dataset.copy));
+      draft.title = ("Copy of "+(draft.title || "Original plan")).slice(0,80);
+      variantEditor(date,day,null,draft);
+    };
+    for (const b of $$("[data-edit]",m)) b.onclick = ()=>variantEditor(date,day,b.dataset.edit,itineraryOf(get(b.dataset.edit)));
+    for (const b of $$("[data-remove]",m)) b.onclick = async ()=>{
+      const key = b.dataset.remove, title = get(key).title;
+      if (!confirm(`Delete “${title}” for everyone? The active plan stays unchanged.`)) return;
+      if (await changeVariant(date,day,d=>{delete d.alternatives[key];return d;}, "deleted alternative "+title)) openVariants(date);
+    };
+    for (const b of $$("[data-switch]",m)) b.onclick = async ()=>{
+      const key = b.dataset.switch, option = get(key);
+      if (SLOTS.some(slot=>arr(option[slot]).some(id=>!place(id)))) return alert("Edit the option to replace missing places first.");
+      if (!confirm(`Use “${option.title}” on ${dayLabel(date,true)} for everyone? The current plan becomes an alternative. Existing reservations stay unchanged.`)) return;
+      const oldId = typeof day.activeId==="string" && /^[\w-]+$/.test(day.activeId) && !(day.activeId in Object.prototype) && !Object.hasOwn(day.alternatives,day.activeId) ? day.activeId : crypto.randomUUID();
+      const success = await changeVariant(date,day,d=>{
+        const previous = itineraryOf(d);
+        previous.title ||= "Original plan";
+        d.alternatives[oldId] = previous;
+        delete d.alternatives[key];
+        for (const k of itineraryFields) delete d[k];
+        return Object.assign(d,itineraryOf(option),{activeId:key});
+      }, "activated "+option.title,true);
+      if (success) { closeModal(); toast("Active plan: "+option.title); }
+    };
+  },"variant-modal");
+}
+
+function importVariant(date,day) {
+  const request = `Suggest one alternative for ${date} in our UAE planner. Read the current day and trip rules. Keep the active plan unchanged. Return only JSON with title, description (under 180 characters), morning, afternoon, evening and note. Each period is an ordered array of existing catalog IDs, not place names. Include parking and practical instructions in note.`;
+  openModal(`<h2>Alternative from AI</h2><p>Copy the request to your trip assistant and paste its reply here. You can edit everything before saving.</p>
+    <button class="btn" id="alt-request">Copy request</button>
+    <label>Reply for ${dayLabel(date,true)}<textarea id="alt-json" rows="6" placeholder="Paste JSON"></textarea></label>
+    <p role="alert"></p><div class="variant-actions"><button class="btn" id="alt-back">Back</button><button class="btn primary" id="alt-review">Review</button></div>`,m=>{
+    $("#alt-back",m).onclick = ()=>openVariants(date);
+    $("#alt-request",m).onclick = async ()=>{
+      try { await navigator.clipboard.writeText(request); toast("Request copied"); }
+      catch { prompt("Copy this request",request); }
+    };
+    $("#alt-review",m).onclick = ()=>{
+      try {
+        const v = JSON.parse($("#alt-json",m).value.trim().replace(/^```(?:json)?\s*|\s*```$/gi,""));
+        if (!v || typeof v.title!=="string" || (v.date && v.date!==date)) throw Error("Check the title and date.");
+        const draft = {title:v.title,description:String(v.description || ""),note:String(v.note || "")};
+        for (const slot of SLOTS) {
+          const ids = v[slot] ?? [];
+          if (!Array.isArray(ids) || ids.some(id=>typeof id!=="string" || !Object.hasOwn(S.catalog,id))) throw Error("Use existing place IDs in "+slot+".");
+          draft[slot] = ids;
+        }
+        variantEditor(date,day,null,draft);
+      } catch (e) { $('[role="alert"]',m).textContent = "Check the reply. "+e.message; }
+    };
+  });
+}
+
+function variantEditor(date,day,key,draft) {
+  const active = key==="";
+  const heading = active?"Active plan":key?"Edit alternative":"New alternative";
+  openModal(`<h2>${heading} · ${dayLabel(date,true)}</h2>
+    <form id="variant-form">
+      <label>Name<input required type="text" name="title" maxlength="80" placeholder="Rainy day in Downtown" value="${esc(draft.title)}"></label>
+      <label>Short description<textarea name="description" maxlength="180" rows="2" placeholder="Indoors, less walking, close to dinner">${esc(draft.description)}</textarea></label>
+      ${active?"":`<div id="alt-stops"></div>
+        <label>Notes<textarea name="note" rows="3" placeholder="Timings, parking and meeting points">${esc(draft.note)}</textarea></label>
+        ${draft.parking?`<label><input type="checkbox" name="keepParking" checked> Keep saved parking entries</label>`:""}`}
+      <p role="alert"></p>
+      <div class="variant-actions"><button class="btn" type="button" id="alt-back">Cancel</button>
+      <button class="btn primary">${active?"Save details":"Save alternative"}</button></div>
+    </form>`,m=>{
+    const form = $("#variant-form",m);
+    $("#alt-back",m).onclick = ()=>openVariants(date);
+    const slots = Object.fromEntries(SLOTS.map(slot=>[slot,arr(draft[slot])]));
+    const names = Object.values(S.catalog).filter(p=>p?.id && p.name).sort((a,b)=>a.name.localeCompare(b.name));
+    function draw() {
+      const stops = $("#alt-stops",m);
+      stops.innerHTML = SLOTS.map(slot=>`<div class="variant-period" data-period="${slot}">
+        <b style="border-color:var(--${slot})">${SLOT_META[slot].label}</b>
+        ${slots[slot].map((id,i)=>`<div class="variant-stop"><span>${esc(place(id)?.name || id)}</span>
+          <input type="time" aria-label="Start time" value="${esc(draft.times?.[slot]?.[id]?.start)}">
+          <button type="button" class="btn" aria-label="Move earlier" ${i?"":"disabled"}>↑</button>
+          <button type="button" class="btn" aria-label="Remove stop">×</button></div>`).join("")}
+        <input type="search" placeholder="+ Find a place or event" aria-label="Add to ${slot}" autocomplete="off">
+        <div class="variant-results"></div></div>`).join("");
+      for (const group of $$("[data-period]",stops)) {
+        const slot = group.dataset.period, ids = slots[slot];
+        $$(".variant-stop",group).forEach((row,i)=>{
+          const [up,remove] = $$("button",row);
+          up.onclick = ()=>{ [ids[i-1],ids[i]]=[ids[i],ids[i-1]]; draw(); };
+          remove.onclick = ()=>{ ids.splice(i,1); draw(); };
+          $("input",row).oninput = e=>{
+            const id = ids[i];
+            draft.times ||= {};
+            draft.times[slot] ||= {};
+            if (e.target.value) draft.times[slot][id] = {...draft.times[slot][id],start:e.target.value};
+            else delete draft.times[slot][id];
+          };
+        });
+        const input = $('input[type="search"]',group), results = $(".variant-results",group);
+        input.oninput = input.onfocus = ()=>{
+          const found = names.filter(p=>!ids.includes(p.id) && matchQ(p,input.value.trim())).slice(0,12);
+          results.innerHTML = found.map(p=>`<button type="button">${esc(p.name)} <small>${esc(p.area)}</small></button>`).join("") || "No matching places";
+          $$("button",results).forEach((b,i)=>b.onclick=()=>{ids.push(found[i].id); draw();});
+        };
+        input.onkeydown = e=>{ if (e.key==="Enter") { e.preventDefault(); $("button",results)?.click(); } };
+        group.onfocusout = e=>{
+          if (e.relatedTarget && !group.contains(e.relatedTarget)) results.replaceChildren();
+        };
+      }
+    }
+    if (!active) draw();
+    form.onsubmit = async e=>{
+      e.preventDefault();
+      const fd = new FormData(form), title = fd.get("title").trim(), description = fd.get("description").trim();
+      const error = message=>{ $('[role="alert"]',m).textContent=message; };
+      if (!title || title.length>80 || description.length>180) return error("Use a name up to 80 characters and a description up to 180.");
+      if ([["",day],...variants(day)].some(([id,p])=>id!==key && p.title?.trim().toLowerCase()===title.toLowerCase())) return error("Choose a distinct name for this plan.");
+      draft.title = title;
+      draft.description = description;
+      if (!active) {
+        draft.note = fd.get("note").trim();
+        if (!fd.has("keepParking")) delete draft.parking;
+        for (const slot of SLOTS) {
+          draft[slot] = slots[slot];
+          if (slots[slot].some(id=>!place(id))) return error("Remove missing places before saving.");
+          for (const id of Object.keys(draft.times?.[slot] || {})) if (!slots[slot].includes(id)) delete draft.times[slot][id];
+        }
+      }
+      const id = key || crypto.randomUUID();
+      const saved = await changeVariant(date,day,d=>{
+        if (active) return {...d,title,description};
+        return {...d,alternatives:{...d.alternatives,[id]:draft}};
+      },active?"renamed active plan":(key?"edited ":"created ")+"alternative "+title);
+      if (saved) openVariants(date);
+    };
+  },"variant-editor");
+}
+
 function dayActions(date) {
   const thread = dayThread(date);
   const count = Object.keys(S.comments[thread] || {}).length;
@@ -1200,6 +1435,7 @@ async function clearNotes(date) {
   const raw = field.value;
   if (!splitParking(raw).text || !confirm("Clear the shared notes for "+dayLabel(date,true)+"? Parking and comments will stay.")) return;
   clearTimeout(noteTimers[date+"note"]);
+  pendingDayFields.delete(date+"note");
   const parking = raw.split("\n").filter(line=>splitParking(line).entries.length).join("\n");
   const expected = dayData(date).note;
   try {
@@ -1420,6 +1656,14 @@ document.addEventListener("click", (e) => {
     case "like": { e.stopPropagation(); const k = keyOf(me()); const on = !meLikes(id); if (!ui.me) return askName(); patch({ [`votes/${id}/${k}`]: on ? me() : null }, on ? `shortlisted ${place(id).name}` : null, id); if (on && !placements(id).length) toast(`Added ${place(id).name} to the shortlist`, "Plan it", () => openAddTo(id)); break; }
     case "book": { const p = place(id); patch({ [`bookings/${id}/status`]: t.dataset.k, [`bookings/${id}/by`]: me(), [`bookings/${id}/at`]: Date.now() }, t.dataset.k === "booked" ? `booked ${p.name}` : t.dataset.k === "skip" ? `marked ${p.name} as not needing a booking` : `marked ${p.name} as still to book`, id); break; }
     case "gal": ui.galleryIdx = +t.dataset.k; renderDrawer(); break;
+    case "options": {
+      const date = t.dataset.date;
+      // Include unsaved note and title edits before copying or switching.
+      flushDayField(date,"title");
+      flushDayField(date,"note");
+      openVariants(date);
+      break;
+    }
     case "event": openEvent(t.dataset.date,t.dataset.slot); break;
     case "delete-comment": deleteComment(id,t.dataset.key); break;
     case "clear-notes": clearNotes(t.dataset.date); break;
@@ -1592,6 +1836,10 @@ function snapDiff(then) {
     for (const sl of SLOTS) {
       const x = arr(a[sl]), y = arr(b[sl]);
       if (x.join() !== y.join()) rows.push({ k: SLOT_META[sl].label, was: x.map(nm).join(", ") || "—", now: y.map(nm).join(", ") || "—" });
+    }
+    if (fingerprint(a.alternatives)!==fingerprint(b.alternatives)) {
+      const labels = d=>variants(d).map(([,v])=>v.title).join(", ") || "None";
+      rows.push({k:"Alternatives",was:labels(a),now:labels(b)});
     }
     if (rows.length) out.push({ iso, rows });
   }

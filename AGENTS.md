@@ -37,6 +37,16 @@ node tools/trip.mjs --as "Claude" comment burj-khalifa "7:30pm slots are AED 149
 
 Always pass `--as "<your name>"` so people can tell who changed what. Use `--dry-run` to print a request without sending it. Use `--room v2-test` to experiment in a scratch room.
 
+## Day alternatives
+
+When asked for an alternative, preserve the active itinerary. Read the day and current alternatives first. Use a distinct title up to 80 characters and a description up to 180 characters explaining when to pick this option. Include parking and travel instructions in the note. Reference existing catalog IDs, ordered by visit. Never change bookings when proposing an option.
+
+```bash
+node tools/trip.mjs --as "Agent name" alternative 2026-12-16 '{"title":"Short evening","description":"One meal if we start late","evening":["logma"],"note":"Add verified parking advice here."}'
+```
+
+This creates one fresh child at `days/<date>/alternatives/<id>`. An alternative is a flat day object with title, description, morning, afternoon, evening, note, hint, routeFrom and optional times and parking. Omitted slots are empty. The CLI accepts the text fields and slot arrays. The app also preserves structured times and parking on copies. Never nest alternatives or include activeId. The day root remains the active plan. Use the app's **Use this plan** action to switch safely. If the connector cannot write alternative fields, provide one JSON object for **From AI** containing title, description, slot arrays and note. Do not substitute edits to the active day.
+
 ## Parking for driving days
 
 Include parking when planning a driving day, without waiting for a separate request. Respect any explicit transit plan. Recommend one convenient lot for a walkable cluster. For a day with multiple drives, give each parking area its own entry in visit order. Account for picking up the car again. Verify the vehicle entrance and search phrase with a reliable source, cite it, and flag uncertain fees, hours or access. Never invent a Waze pin. Avoid changing existing guidance unless the request calls for it.
