@@ -171,7 +171,7 @@ function planNotes(iso, raw) {
   // Show parking lines in their own section, keeping the complete editable note intact.
   const preview = note.entries.length ? `<button class="note-preview" data-act="edit-note">${esc(note.text || "Edit notes and parking")}</button>` : "";
   return foldSection(iso,"notes",`${preview}<textarea class="dnote" data-fk="note:${iso}" data-date="${iso}" rows="2"
-    aria-label="Notes for ${iso}" placeholder="Notes, timings, who's joining…">${esc(raw)}</textarea>`);
+    aria-label="Notes for ${iso}" placeholder="Notes, timings, who's joining…">${esc(raw)}</textarea>${note.text?`<button class="clear-notes" data-act="clear-notes" data-date="${iso}">Clear notes</button>`:""}`);
 }
 
 function plannerNav() {
@@ -770,7 +770,7 @@ function renderPlan() {
     <div><h1>Itinerary</h1><p>${dates.length} days · ${planned.size} places planned${lastBy}</p></div>
     <span class="spacer"></span>
     <button class="btn ghost sm lib-toggle" data-act="toggle-lib">${icon("panel", "sm")}${ui.libOpen ? "Hide places" : "Show places"}</button>
-    <button class="btn sm" data-act="new-place">${icon("plus", "sm")}New place</button>
+    <button class="btn sm primary event-add" data-act="event">${icon("plus","sm")}Add event</button>
   </div>
   <div class="plan ${ui.libOpen ? "" : "no-lib"}">
     ${ui.libOpen ? renderLib() : ""}
@@ -803,6 +803,7 @@ function renderDay(iso, i) {
         <input class="dtitle" data-fk="title:${iso}" data-date="${iso}" value="${esc(d.title)}" placeholder="Name this day…" maxlength="80" aria-label="Day title">
         ${hints ? `<div class="dchips">${hints}</div>` : ""}
       </div>
+      ${dayActions(iso)}
       ${planNotes(iso,d.note)}
       ${foldSection(iso,"parking",parkingCards(dayParking(iso),true))}
       <div class="slots">${SLOTS.map((s) => renderSlot(iso, s, d[s])).join("")}</div>
@@ -827,9 +828,10 @@ function renderSlot(iso, slot, ids) {
 function renderItem(id, iso, slot, idx) {
   const p = place(id);
   if (!p) return `<div class="item closed" data-id="${esc(id)}"><div class="tx"><div class="nm">Unknown: ${esc(id)}</div></div><button class="rm" data-act="rm" data-id="${esc(id)}" data-date="${iso}" data-slot="${slot}" data-idx="${idx}" title="Remove">${icon("x", "sm")}</button></div>`;
+  const start = S.days[iso]?.times?.[slot]?.[id]?.start;
   const meta = p.hidden ? "" : `<div class="mt">${esc([catOf(p), p.neighborhood || p.area].filter(Boolean).join(" · "))} ${bookChip(p)} ${statusChip(p)}</div><div class="mt">${vibeChips(p, 3)}</div>`;
   return `<div class="item ${p.hidden ? "block" : ""} ${p.status === "closed" ? "closed" : ""}" draggable="true" data-act="open" data-id="${esc(id)}" data-date="${iso}" data-slot="${slot}" data-idx="${idx}">
-    ${thumb(p)}<div class="tx"><div class="nm">${esc(p.name)}</div>${meta}</div>
+    ${thumb(p)}<div class="tx"><div class="nm">${start?esc(start)+" · ":""}${esc(p.name)}</div>${meta}</div>
     <button class="rm" data-act="rm" data-id="${esc(id)}" data-date="${iso}" data-slot="${slot}" data-idx="${idx}" title="Remove from day">${icon("x", "sm")}</button>
   </div>`;
 }
@@ -1056,7 +1058,6 @@ function drawerPlace(id) {
   if (!p) return `<div class="dr-scroll"><div class="dr-body"><button class="dr-close" data-act="close">${icon("x")}</button><p>That place no longer exists.</p></div></div>`;
   const pr = p.practical || {}; const pl = placements(id); const ag = areaGuideFor(p);
   const lk = likesOf(id); const mine = meLikes(id);
-  const cm = Object.entries(S.comments[id] || {}).map(([k, v]) => ({ k, ...v })).sort((a, b) => (a.at || 0) - (b.at || 0));
   const dates = tripDates();
   const defDate = ui.drawer.date || pickDefaultDate(p);
   const defSlot = ui.drawer.slot || defaultSlot(p);
@@ -1100,8 +1101,7 @@ function drawerPlace(id) {
       ${arr(p.tips).length ? `<div class="sec"><h3>Tips</h3><ul class="list">${arr(p.tips).map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
       ${p.hidden ? "" : `<div class="sec"><h3>Shortlist</h3><div class="votes"><button class="heart ${mine ? "on" : ""}" data-act="like" data-id="${esc(id)}">${icon("heart", "sm")}${mine ? "On your shortlist" : "Add to shortlist"}</button>${likers(p)}<span class="who">${lk.length ? esc(lk.join(", ")) : "No one yet"}</span></div></div>`}
       <div class="sec"><h3>Comments</h3>
-        <div class="comments">${cm.length ? cm.map((c) => `<div class="cmt ${c.kind === "agent" ? "agent" : ""}">${c.kind === "agent" ? `<span class="av" style="background:var(--agent)">${icon("spark", "sm")}</span>` : avatar(c.by || "?")}<div class="b"><div class="h"><b>${esc(c.by || "Someone")}</b> · ${esc(ago(c.at))}</div>${esc(c.text)}</div></div>`).join("") : `<div class="muted" style="font-size:13px">No comments yet.</div>`}</div>
-        <form class="compose" data-form="comment" data-id="${esc(id)}"><input data-fk="cmt:${esc(id)}" name="t" placeholder="Add a comment…" autocomplete="off"><button class="btn sm primary">Post</button></form>
+        ${commentThread(id)}
       </div>
       <div style="margin-top:20px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="edit-place" data-id="${esc(id)}">Edit details</button></div>
       ${arr(p.sources).length ? `<div class="src">Sources: ${arr(p.sources).filter(safeUrl).map((u, k) => `<a href="${esc(u)}" target="_blank" rel="noopener">[${k + 1}]</a>`).join(" ")}</div>` : ""}
@@ -1163,11 +1163,116 @@ function setName(n) {
   ui.me = n; localStorage.setItem(NAME_KEY, n); closeModal(); updatePresence(); render();
   toast(`Hi ${n} 👋`);
 }
+// Keep dated discussions separate from reusable places and itinerary snapshots.
+const openDiscussions = new Set();
+const dayThread = date => "@" + date;
+function ownComment(c) {
+  if (!c || c.kind === "agent") return false;
+  return c.uid ? c.uid === session?.uid : !!ui.me && c.by === ui.me;
+}
+function commentThread(id) {
+  const comments = Object.entries(S.comments[id] || {}).sort(([,a],[,b])=>a.at-b.at);
+  return `<div class="comments">${comments.map(([key,c])=>`
+    <div class="cmt ${c.kind==="agent"?"agent":""}">
+      ${c.kind==="agent"?`<span class="av" style="background:var(--agent)">${icon("spark","sm")}</span>`:avatar(c.by || "?")}
+      <div class="b"><div class="h"><b>${esc(c.by || "Someone")}</b> · ${esc(ago(c.at))}
+        ${ownComment(c)?`<button class="comment-delete" data-act="delete-comment" data-id="${esc(id)}" data-key="${esc(key)}">Delete</button>`:""}
+      </div>${esc(c.text)}</div>
+    </div>`).join("") || '<div class="muted">No comments yet.</div>'}</div>
+    <form class="compose" data-form="comment" data-id="${esc(id)}"><input data-fk="cmt:${esc(id)}" name="t" placeholder="Add a comment…" aria-label="Add a comment" autocomplete="off" required><button class="btn sm primary">Post</button></form>`;
+}
+function dayActions(date) {
+  const thread = dayThread(date);
+  const count = Object.keys(S.comments[thread] || {}).length;
+  const open = openDiscussions.has(date);
+  return `<div class="day-actions">
+    <button class="btn primary event-add" data-act="event" data-date="${date}">${icon("plus","sm")}Add event</button>
+    <button class="btn" data-act="discussion" data-date="${date}" aria-controls="talk-${date}" aria-expanded="${open}">Comments${count?" · "+count:""}</button>
+  </div><div id="talk-${date}" class="day-talk" ${open?"":"hidden"}>${open?commentThread(thread):""}</div>`;
+}
+async function deleteComment(id,key) {
+  const c = S.comments[id]?.[key];
+  if (!ownComment(c) || !confirm("Delete your comment for everyone?")) return;
+  if (await patch({[`comments/${id}/${key}`]:null})) toast("Comment deleted");
+}
+async function clearNotes(date) {
+  const field = $("#day-"+date+" .dnote");
+  const raw = field.value;
+  if (!splitParking(raw).text || !confirm("Clear the shared notes for "+dayLabel(date,true)+"? Parking and comments will stay.")) return;
+  clearTimeout(noteTimers[date+"note"]);
+  const parking = raw.split("\n").filter(line=>splitParking(line).entries.length).join("\n");
+  const expected = dayData(date).note;
+  try {
+    const result = await fb.api.runTransaction(fb.api.ref(fb.db,BASE+"/days/"+date+"/note"), value=>{
+      if ((value || "") !== expected && value !== raw) return;
+      return parking || null;
+    });
+    if (!result.committed) { toast("Notes changed. Review them before clearing."); return; }
+    addLog("cleared notes for "+dayLabel(date));
+    toast("Notes cleared");
+  } catch { toast("Couldn't clear notes. Check your connection."); }
+}
+
+function openEvent(date,slot) {
+  const dates = tripDates();
+  if (!dates.includes(date)) {
+    const today = localISO("Asia/Dubai");
+    date = dates.includes(selectedDay) ? selectedDay : dates.includes(today) ? today : dates[0];
+  }
+  const area = SLOTS.flatMap(s=>dayData(date)[s]).map(id=>place(id)?.area).find(a=>EMIRATE_ORDER.includes(a));
+  openModal(`<h2>Add event</h2>
+    <form id="quick-event">
+      <label>Event name<input type="text" name="name" placeholder="Dinner with family" required maxlength="80"></label>
+      <div class="row2"><label>Day<select name="date">${dates.map(d=>`<option value="${d}" ${date===d?"selected":""}>${dayLabel(d,true)}</option>`).join("")}</select></label>
+      <label>When<select name="slot">${SLOTS.map(s=>`<option value="${s}" ${slot===s?"selected":""}>${SLOT_META[s].label}</option>`).join("")}</select></label></div>
+      <div class="row2"><label>Time (optional)<input type="time" name="time"></label>
+      <label>Area<select name="area">${EMIRATE_ORDER.map(a=>`<option ${area===a?"selected":""}>${esc(a)}</option>`).join("")}</select></label></div>
+      <label>Location (optional)<input type="text" name="location" maxlength="180"></label>
+      <div class="actions"><button type="button" class="btn ghost" data-act="modal-close">Cancel</button><button class="btn primary" type="submit">Add to plan</button></div>
+    </form>`, m=>{
+    const form = $("#quick-event",m);
+    const submit = $("button[type=submit]",form);
+    form.elements.time.onchange = e=>{
+      if (e.target.value) form.elements.slot.value = e.target.value < "13:00" ? "morning" : e.target.value < "18:00" ? "afternoon" : "evening";
+    };
+    const id = "event-"+crypto.randomUUID();
+    form.onsubmit = async e=>{
+      e.preventDefault();
+      if (!canEdit()) return blocked();
+      if (submit.disabled) return;
+      const fields = Object.fromEntries(new FormData(form));
+      const {date,slot,area,time} = fields;
+      const name = fields.name.trim(), location = fields.location.trim();
+      if (!name) return toast("Enter an event name.");
+      submit.disabled = true;
+      try {
+        const item = {id,name,area,category:"show",duration:slot,addedBy:me(),isNew:true};
+        if (location) Object.assign(item,{location,summary:location,mapsUrl:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(location+", "+area+", UAE")});
+        if (!await patch({["catalog/"+id]:item})) return;
+        // Append against the latest day so simultaneous additions don't overwrite each other.
+        await fb.api.runTransaction(fb.api.ref(fb.db,BASE+"/days/"+date), current=>{
+          const day = {...(current || {})};
+          const ids = arr(day[slot]);
+          if (!ids.includes(id)) day[slot] = [...ids,id];
+          if (time) day.times = {...day.times,[slot]:{...day.times?.[slot],[id]:{start:time}}};
+          return day;
+        });
+        addLog("added "+name+" to "+slotName(date,slot),id);
+        if (form.isConnected) closeModal();
+        gotoDay(date);
+        toast("Added to "+slotName(date,slot));
+      } catch { toast("Saved in Explore. Couldn't schedule it. Try again."); }
+      finally { submit.disabled = false; }
+    };
+  });
+}
+
 function openPicker(date, slot) {
   const st = { tab: shortlist().length ? "shortlist" : "suggested", q: "" };
   const d = dayData(date);
   openModal(`<h2>Add to ${esc(dayLabel(date, true))} · ${SLOT_META[slot].label.toLowerCase()}</h2>
     <p>${esc([d.title, dayHints(date).map((h) => h.text).join(" · ")].filter(Boolean).join(" — "))}</p>
+    <button class="btn primary" data-act="event" data-date="${date}" data-slot="${slot}">+ Create new event</button>
     <div class="ptabs" id="ptabs"></div>
     <label class="search">${icon("search", "sm")}<input id="pickq" placeholder="Search all places, vibes, categories…" autocomplete="off"></label>
     <div class="picker" id="picklist"></div>`, (m) => {
@@ -1315,6 +1420,22 @@ document.addEventListener("click", (e) => {
     case "like": { e.stopPropagation(); const k = keyOf(me()); const on = !meLikes(id); if (!ui.me) return askName(); patch({ [`votes/${id}/${k}`]: on ? me() : null }, on ? `shortlisted ${place(id).name}` : null, id); if (on && !placements(id).length) toast(`Added ${place(id).name} to the shortlist`, "Plan it", () => openAddTo(id)); break; }
     case "book": { const p = place(id); patch({ [`bookings/${id}/status`]: t.dataset.k, [`bookings/${id}/by`]: me(), [`bookings/${id}/at`]: Date.now() }, t.dataset.k === "booked" ? `booked ${p.name}` : t.dataset.k === "skip" ? `marked ${p.name} as not needing a booking` : `marked ${p.name} as still to book`, id); break; }
     case "gal": ui.galleryIdx = +t.dataset.k; renderDrawer(); break;
+    case "event": openEvent(t.dataset.date,t.dataset.slot); break;
+    case "delete-comment": deleteComment(id,t.dataset.key); break;
+    case "clear-notes": clearNotes(t.dataset.date); break;
+    case "discussion": {
+      const date = t.dataset.date;
+      const panel = document.getElementById("talk-"+date);
+      panel.hidden = !panel.hidden;
+      t.setAttribute("aria-expanded",String(!panel.hidden));
+      if (panel.hidden) openDiscussions.delete(date);
+      else {
+        openDiscussions.add(date);
+        if (!panel.firstElementChild) panel.innerHTML = commentThread(dayThread(date));
+        if (canEdit()) $("input",panel).focus();
+      }
+      break;
+    }
     case "new-place": openPlaceForm(null); break;
     case "edit-place": openPlaceForm(id); break;
     case "modal-close": closeModal(); break;
@@ -1364,9 +1485,14 @@ document.addEventListener("submit", (e) => {
   if (kind === "comment") {
     const text = String(fd.get("t") || "").trim(); if (!text) return;
     if (!ui.me) return askName();
-    const id = f.dataset.id; const entry = { by: me(), at: fb ? fb.api.serverTimestamp() : Date.now(), text, kind: "human" };
-    if (fb) fb.api.push(fb.api.ref(fb.db, `${BASE}/comments/${id}`), entry); else { setPathLocal(S, `comments/${id}/c${Date.now()}`, entry); saveCache(); scheduleRender(); }
-    addLog(`commented on ${place(id).name}: “${text.slice(0, 80)}”`, id);
+    const id = f.dataset.id;
+    const entry = { by: me(), at: fb.api.serverTimestamp(), text, kind:"human" };
+    if (session?.uid) entry.uid = session.uid;
+    const date = id.startsWith("@") ? id.slice(1) : null;
+    const ref = fb.api.ref(fb.db,BASE+"/comments/"+id);
+    fb.api.push(ref,entry).then(()=>{
+      addLog("commented on "+(date ? dayLabel(date,true) : place(id)?.name || "a place"),date ? null : id);
+    }).catch(()=>toast("Couldn't post the comment."));
     f.reset();
   }
   if (kind === "place") savePlaceForm(f.dataset.id, fd);
@@ -1527,7 +1653,7 @@ let role = restricted ? "viewer" : "editor";
 let auth, api, savedAt, shellReady = false, cacheFailed = false, locked = false;
 const cacheKey = () => restricted ? CACHE_KEY + ":" + session?.uid : CACHE_KEY;
 const canEdit = () => !locked && mode === "live" && ["owner","editor"].includes(role);
-const mutations = new Set("parking rm pick pick-place add-to fit-add add-modal add-here timing like book new-place edit-place snapshot restore putback".split(" "));
+const mutations = new Set("event delete-comment clear-notes parking rm pick pick-place add-to fit-add add-modal add-here timing like book new-place edit-place snapshot restore putback".split(" "));
 const blocked = () => toast(mode === "live" ? "View only. Ask the owner for edit access." : "Reconnect to edit the shared plan.");
 function updateAccess() {
   const readOnly = !canEdit();

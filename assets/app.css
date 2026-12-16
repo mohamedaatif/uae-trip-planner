@@ -579,3 +579,19 @@ body.read-only .park-edit{display:none}
 .note-preview{display:block;width:100%;text-align:left;font-size:16px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;padding:9px 11px;border-radius:10px;background:var(--surface-2)}
 .note-preview:not([hidden])+.dnote{display:none}
 @media print{#day-sections,.fold-toggle:after{display:none}}
+
+.day-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.day-actions .btn{min-height:40px}
+.day-actions [aria-expanded=true]{background:var(--accent-soft);color:var(--accent-ink)}
+.day-talk{padding:8px 0 14px}
+.comments .cmt .b{overflow-wrap:anywhere}
+.cmt .b .h{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.comment-delete,.clear-notes{font-size:13px;font-weight:600;color:var(--bad);padding:8px;margin-left:auto}
+.clear-notes{display:block;margin-top:-10px}
+.compose input,#quick-event input,#quick-event select{font-size:16px}
+#quick-event input,#quick-event select{display:block;width:100%;min-width:0;margin-top:5px}
+#quick-event input[type=time]{height:42px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:6px}
+#quick-event .row2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#quick-event label{min-width:0}
+body.read-only :is(.event-add,.comment-delete,.clear-notes,.compose){display:none}
+@media print{.day-actions,.comment-delete,.clear-notes,.compose{display:none}}

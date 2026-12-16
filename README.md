@@ -64,3 +64,18 @@ Use **All days · Sections** below the view tabs to change notes, parking, or
 both for the entire trip. The same choices apply in Plan, Today, Timeline
 and Map, and are saved in this browser for this trip. When a note includes
 parking lines, tap the note in Plan to edit its full text.
+
+### Events and comments
+
+Use **Add event** at the top of Plan or on a day. A name is enough.
+The day and time period can be changed before saving. Entering a time selects
+the matching period. The slot **+** menu also offers **Create new event**.
+Events are saved in Explore and appended to the chosen day.
+
+Open **Comments** on a day for its discussion. Day threads use
+`comments/@YYYY-MM-DD`, separate from place comments and day snapshots.
+**Delete** is available for your own comments, with confirmation. In public
+mode the app matches the selected display name. This is a convenience,
+not an authenticated permission check. Private comments use the author's
+account ID. Old Activity entries may still contain excerpts of older comments.
+**Clear notes** removes shared note text while preserving formatted parking lines.
