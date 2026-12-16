@@ -56,3 +56,11 @@ order. The route link opens Google Maps for road directions.
 Use **+ Parking** below a day's stops to add a car park or copy a dated request for your AI assistant. Leave Area blank if you only park once. Include one entry per area when you move the car. Parking appears by the daily notes in Plan, Today, Timeline and Map. The search text and instructions work offline. Open Waze searches for the parking entrance, so confirm the result before starting navigation.
 
 Agents can use [the parking schema and CLI](AGENTS.md#parking-for-driving-days). Day entries take priority over general advice from place and area guides. Assistants limited to note edits can use a separate line such as `Parking [Area]: Facility | Waze: Search phrase | Instructions`. Edit those lines directly in Notes.
+
+### Showing and hiding day details
+
+Tap **Notes** or **Parking** to collapse or expand that section for one day.
+Use **All days · Sections** below the view tabs to change notes, parking, or
+both for the entire trip. The same choices apply in Plan, Today, Timeline
+and Map, and are saved in this browser for this trip. When a note includes
+parking lines, tap the note in Plan to edit its full text.

@@ -111,6 +111,69 @@ function schedule(date) {
   }
   return {stops};
 }
+// Fold state belongs to this browser, never to the shared itinerary.
+const foldsKey = "uae-folds:" + ROOM;
+let folded;
+try { folded = new Set(JSON.parse(localStorage.getItem(foldsKey) || "[]")); }
+catch { folded = new Set(); }
+
+function sectionMenu() {
+  return `<select id="day-sections" aria-label="Show or hide sections across all days">
+    <option value="">All days · Sections</option>
+    <option value="hide-both">Collapse notes &amp; parking</option>
+    <option value="show-both">Expand notes &amp; parking</option>
+    <option value="hide-notes">Collapse all notes</option>
+    <option value="show-notes">Expand all notes</option>
+    <option value="hide-parking">Collapse all parking</option>
+    <option value="show-parking">Expand all parking</option>
+  </select>`;
+}
+function foldSection(date, kind, content) {
+  if (!content) return "";
+  const key = kind + "-" + date;
+  const open = !folded.has(key);
+  const label = kind === "notes" ? "Notes" : "Parking";
+  return `<div class="day-section">
+    <button class="fold-toggle" data-act="fold" aria-controls="${key}" aria-expanded="${open}"
+      aria-label="${label} · ${dayLabel(date,true)}">${label}</button>
+    <div id="${key}" ${open?"":"hidden"}>${content}</div>
+  </div>`;
+}
+function applyFolds() {
+  try { localStorage.setItem(foldsKey, JSON.stringify([...folded])); } catch {}
+  for (const button of $$(".fold-toggle")) {
+    const key = button.getAttribute("aria-controls");
+    const panel = document.getElementById(key);
+    const closed = folded.has(key);
+    button.setAttribute("aria-expanded", String(!closed));
+    if (panel.hidden === closed) continue;
+    panel.hidden = closed;
+    const note = $(".dnote",panel);
+    if (!closed && note) autoGrow(note);
+  }
+}
+document.addEventListener("change", e => {
+  if (e.target.id !== "day-sections" || !e.target.value) return;
+  const [action, kind] = e.target.value.split("-");
+  for (const date of tripDates()) {
+    for (const name of kind === "both" ? ["notes","parking"] : [kind]) {
+      const key = name + "-" + date;
+      if (action === "hide") folded.add(key);
+      else folded.delete(key);
+    }
+  }
+  e.target.value = "";
+  applyFolds();
+});
+
+function planNotes(iso, raw) {
+  const note = splitParking(raw);
+  // Show parking lines in their own section, keeping the complete editable note intact.
+  const preview = note.entries.length ? `<button class="note-preview" data-act="edit-note">${esc(note.text || "Edit notes and parking")}</button>` : "";
+  return foldSection(iso,"notes",`${preview}<textarea class="dnote" data-fk="note:${iso}" data-date="${iso}" rows="2"
+    aria-label="Notes for ${iso}" placeholder="Notes, timings, who's joining…">${esc(raw)}</textarea>`);
+}
+
 function plannerNav() {
   return `<nav class="trip-nav" aria-label="Itinerary views">${Object.entries(plannerViews).map(([v,label]) =>
     `<button data-act="trip-view" data-mode="${v}" aria-pressed="${ui.view===v}">${label}</button>`).join("")}</nav>`;
@@ -182,18 +245,18 @@ function dayParking(date) {
   }
   return entries;
 }
-function parkingCards(entries, inPlan=false) {
+function parkingCards(entries, daily=false) {
   if (!entries.length) return "";
-  return `<section class="parking" aria-label="Parking"><h3><span aria-hidden="true">P</span> Parking</h3>
+  return `<section class="parking" aria-label="Parking">${daily?"":'<h3><span aria-hidden="true">P</span> Parking</h3>'}
     ${entries.map(r=>{
       const q = encodeURIComponent(r.waze);
       const source = safeUrl(r.source);
-      const edit = inPlan && r.date && /^[a-zA-Z0-9_-]+$/.test(r.key);
+      const edit = ui.view === "plan" && r.date && /^[a-zA-Z0-9_-]+$/.test(r.key);
       return `<div class="park-entry">
         ${edit?`<button class="park-edit" data-act="parking" data-date="${r.date}" data-key="${r.key}">Edit</button>`:""}
         <small>${esc(r.area || "Whole day")}</small>
-        ${inPlan && r.inline ? "" : `<strong>${esc(r.name)}</strong>
-        ${r.instructions?`<p>${esc(r.instructions)}</p>`:""}`}
+        <strong>${esc(r.name)}</strong>
+        ${r.instructions?`<p>${esc(r.instructions)}</p>`:""}
         <div class="park-query">Waze · <b>${esc(r.waze)}</b></div>
         <div class="park-actions">
           <a class="btn primary" href="https://www.waze.com/ul?q=${q}" target="_blank" rel="noopener noreferrer">Open Waze ↗</a>
@@ -261,8 +324,8 @@ function renderJourney() {
       ${next?`<h2>${next.start ? next.start+" · " : ""}${esc(next.p.name)}</h2>
       ${!next.p.hidden?`<a class="btn primary" href="${esc(mapsUrl(next.p))}" target="_blank" rel="noopener">Directions ↗</a>`:""}`:""}
       </div>`:""}
-    ${note?`<div class="trip-note">${esc(note)}</div>`:""}
-    ${parkingCards(dayParking(date))}
+    ${foldSection(date,"notes",note ? `<div class="trip-note">${esc(note)}</div>` : "")}
+    ${foldSection(date,"parking",parkingCards(dayParking(date),true))}
     ${stops.map((s,i)=>{
       const {p,slot,number,start,duration,id} = s;
       const done = today && localStorage.getItem(doneKey(date,s));
@@ -652,7 +715,7 @@ function render() {
 
   renderChrome();
   if (Object.hasOwn(plannerViews, ui.view)) {
-    main.innerHTML = plannerNav() + (ui.view === "plan" ? renderPlan() : `<section class="journey">${renderJourney()}</section>`);
+    main.innerHTML = plannerNav() + sectionMenu() + (ui.view === "plan" ? renderPlan() : `<section class="journey">${renderJourney()}</section>`);
   }
   else if (ui.view === "explore") main.innerHTML = renderExplore();
   else if (ui.view === "bookings") main.innerHTML = renderBookings();
@@ -663,7 +726,9 @@ function render() {
   for (const s of scrolls) { const el = $("." + s.sel); if (el) { el.scrollTop = s.t; el.scrollLeft = s.l; } }
   if (fk) {
     const el = $(`[data-fk="${CSS.escape(fk.k)}"]`);
-    if (el) { el.value = fk.v; el.focus(); try { el.setSelectionRange(fk.s, fk.e); } catch (e) {} }
+    if (el) {
+      if (el.previousElementSibling?.matches(".note-preview")) el.previousElementSibling.hidden = true;
+      el.value = fk.v; el.focus(); try { el.setSelectionRange(fk.s, fk.e); } catch (e) {} }
   }
   updateAccess();
   $("#app").classList.remove("booting");
@@ -738,8 +803,8 @@ function renderDay(iso, i) {
         <input class="dtitle" data-fk="title:${iso}" data-date="${iso}" value="${esc(d.title)}" placeholder="Name this day…" maxlength="80" aria-label="Day title">
         ${hints ? `<div class="dchips">${hints}</div>` : ""}
       </div>
-      <textarea class="dnote" data-fk="note:${iso}" data-date="${iso}" rows="2" aria-label="Notes for ${iso}" placeholder="Notes, timings, who's joining…">${esc(d.note)}</textarea>
-      ${parkingCards(dayParking(iso),true)}
+      ${planNotes(iso,d.note)}
+      ${foldSection(iso,"parking",parkingCards(dayParking(iso),true))}
       <div class="slots">${SLOTS.map((s) => renderSlot(iso, s, d[s])).join("")}</div>
       <div class="dfoot">
         <button class="park-edit" data-act="parking" data-date="${iso}">+ Parking</button>
@@ -1202,6 +1267,21 @@ document.addEventListener("click", (e) => {
     case "add-modal": { const date = $("#mdDate").value, slot = $("#mdSlot").value; closeModal(); moveItem(id, null, { date, slot }); toast(`Added to ${dayLabel(date)}`, "View", () => gotoDay(date)); break; }
     case "add-here": { const date = $("#addDate").value, slot = $("#addSlot").value; moveItem(id, null, { date, slot }); toast(`Added to ${dayLabel(date)}`, "View", () => gotoDay(date)); break; }
     case "trip-view": showTripView(t.dataset.mode,t.dataset.date); break;
+    case "fold": {
+      const key = t.getAttribute("aria-controls");
+      if (folded.has(key)) folded.delete(key);
+      else folded.add(key);
+      applyFolds();
+      break;
+    }
+    case "edit-note": {
+      if (!canEdit()) return;
+      const note = t.nextElementSibling;
+      t.hidden = true;
+      note.focus();
+      autoGrow(note);
+      break;
+    }
     case "parking": parkingEditor(t.dataset.date,t.dataset.key); break;
     case "copy-search": {
       const query = t.dataset.v;
@@ -1254,6 +1334,14 @@ $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal" && ui
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") { if ($("#modal").classList.contains("on") && ui.me) closeModal(); else if (ui.drawer) closeDrawer(); }
   if (e.key === "/" && !e.target.closest("input,textarea") && ui.view === "plan") { const q = $("#libq"); if (q) { e.preventDefault(); q.focus(); } }
+});
+document.addEventListener("focusout", e => {
+  const note = e.target;
+  if (!note.matches(".dnote")) return;
+  const preview = note.previousElementSibling;
+  if (!preview?.matches(".note-preview")) return;
+  preview.textContent = splitParking(note.value).text || "Edit notes and parking";
+  preview.hidden = false;
 });
 document.addEventListener("input", (e) => {
   const t = e.target;

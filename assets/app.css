@@ -567,3 +567,15 @@ body.read-only [data-act=timing]{cursor:default}
 .park-entry .park-edit{float:right;color:var(--accent-ink);padding:5px 8px;font-weight:600}
 body.read-only .park-edit{display:none}
 #parking-form input,#parking-form textarea{display:block;font-size:16px;margin-top:4px}
+
+#day-sections{display:block;margin:-10px auto 14px;border:0;background:transparent;color:var(--accent-ink);font:inherit;font-size:14px;font-weight:600;min-height:40px;text-align:center;max-width:100%}
+#day-sections option{background:var(--surface);color:var(--ink)}
+.day-section{margin-bottom:8px}
+.fold-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:42px;font-size:15px;font-weight:650;padding:0 10px;border-radius:10px;color:var(--ink)}
+.fold-toggle[aria-expanded=false],.fold-toggle:hover{background:var(--surface-2)}
+.fold-toggle:after{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);margin-right:5px}
+.fold-toggle[aria-expanded=true]:after{transform:rotate(45deg);margin-bottom:4px}
+.day-section .trip-note,.day-section .park-entry:first-child{margin-top:0}
+.note-preview{display:block;width:100%;text-align:left;font-size:16px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;padding:9px 11px;border-radius:10px;background:var(--surface-2)}
+.note-preview:not([hidden])+.dnote{display:none}
+@media print{#day-sections,.fold-toggle:after{display:none}}
