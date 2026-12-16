@@ -417,6 +417,7 @@ function render() {
     if (el) { el.value = fk.v; el.focus(); try { el.setSelectionRange(fk.s, fk.e); } catch (e) {} }
   }
   $("#app").classList.remove("booting");
+  if (ui.view === "plan") fitDayNotes();
 }
 
 function renderChrome() {
@@ -489,7 +490,7 @@ function renderDay(iso, i) {
         </div>
       </div>
       <div class="slots">${SLOTS.map((s) => renderSlot(iso, s, d[s])).join("")}</div>
-      <textarea class="dnote" data-fk="note:${iso}" data-date="${iso}" rows="1" placeholder="Notes, timings, who's joining…">${esc(d.note)}</textarea>
+      <textarea class="dnote" data-fk="note:${iso}" data-date="${iso}" rows="2" aria-label="Notes for ${iso}" placeholder="Notes, timings, who's joining…">${esc(d.note)}</textarea>
       <div class="dfoot">
         ${route ? `<a href="${esc(route)}" target="_blank" rel="noopener">${icon("route", "sm")}Route in Google Maps</a>` : ""}
         ${toBook.length ? `<button data-act="view" data-view="bookings">${icon("ticket", "sm")}<span style="color:var(--sand)">${toBook.length} to book</span></button>` : ""}
@@ -997,7 +998,20 @@ document.addEventListener("submit", (e) => {
   }
   if (kind === "place") savePlaceForm(f.dataset.id, fd);
 });
-function autoGrow(t) { t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 2, 320) + "px"; }
+const nativeNoteSizing = CSS.supports("field-sizing", "content");
+function autoGrow(t) {
+  if (nativeNoteSizing) return;
+  t.style.height = "auto";
+  t.style.height = (t.scrollHeight + 2) + "px";
+}
+function fitDayNotes() {
+  if (nativeNoteSizing) return;
+  const notes = $$(".dnote");
+  notes.forEach(t => t.style.height = "auto");
+  const heights = notes.map(t => t.scrollHeight + 2);
+  notes.forEach((t, i) => t.style.height = heights[i] + "px");
+}
+window.addEventListener("resize", fitDayNotes);
 function savePlaceForm(id, fd) {
   const name = String(fd.get("name") || "").trim(); if (!name) return;
   const photo = safeUrl(String(fd.get("photo") || ""));
