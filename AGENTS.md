@@ -45,7 +45,7 @@ When asked for an alternative, preserve the active itinerary. Read the day and c
 node tools/trip.mjs --as "Agent name" alternative 2026-12-16 '{"title":"Short evening","description":"One meal if we start late","evening":["logma"],"note":"Add verified parking advice here."}'
 ```
 
-This creates one fresh child at `days/<date>/alternatives/<id>`. An alternative is a flat day object with title, description, morning, afternoon, evening, note, hint, routeFrom and optional times and parking. Omitted slots are empty. The CLI accepts the text fields and slot arrays. The app also preserves structured times and parking on copies. Never nest alternatives or include activeId. The day root remains the active plan. Use the app's **Use this plan** action to switch safely. If the connector cannot write alternative fields, provide one JSON object for **From AI** containing title, description, slot arrays and note. Do not substitute edits to the active day.
+This creates one fresh child at `days/<date>/alternatives/<id>`. An alternative is a flat day object with title, description, morning, afternoon, evening, note, hint, routeFrom and optional times and parking. Omitted slots are empty. The CLI accepts the text fields and slot arrays. The app also preserves structured times and parking on copies. Never nest alternatives or include activeId. The day root remains the active plan. For the connected UAE Trip Assistant, call `listAlternatives` for the latest revision before each `createAlternative` or `updateAlternative`. Use `activateAlternative` only on an explicit request to switch to a named plan. The app also supports switching via **Use this plan**. Never replace the active day to save an alternative.
 
 ## Parking for driving days
 

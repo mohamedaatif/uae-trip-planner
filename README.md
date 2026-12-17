@@ -94,6 +94,6 @@ shared. Only the active itinerary drives Today, Timeline, Map and the booking
 list. Switching doesn't make or cancel reservations.
 
 Agents can [create an alternative directly](AGENTS.md#day-alternatives).
-For a chat assistant without write access, select **From AI**, copy the
-request and paste its JSON reply for review. Saved plans can be compared
-offline. Changes require a live connection and edit access.
+Ask the connected UAE Trip Assistant to create, compare or revise options
+for a specific date. It will only switch the active plan on explicit request.
+Saved plans can be compared offline. Changes require a live connection and edit access.

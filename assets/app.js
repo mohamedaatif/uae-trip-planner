@@ -1272,12 +1272,10 @@ function openVariants(date) {
   const choices = variants(day);
   const get = id=>id ? day.alternatives[id] : day;
   openModal(`<div class="variant-head"><h2>${dayLabel(date,true)} · Plans</h2><button class="btn" data-act="modal-close">Close</button></div>
-    ${canEdit()?`<div class="variant-actions"><button class="btn primary" id="alt-new">+ New alternative</button>
-    <button class="btn" id="alt-ai">From AI</button></div>`:""}
+    ${canEdit()?`<div class="variant-actions"><button class="btn primary" id="alt-new">+ New alternative</button></div>`:""}
     <div class="variant-grid">${variantCard(day,"",0)}${choices.map(([id,v],i)=>variantCard(v,id,i+1)).join("")}</div>`,m=>{
     if (!canEdit()) return;
     $("#alt-new",m).onclick = ()=>variantEditor(date,day,null,{});
-    $("#alt-ai",m).onclick = ()=>importVariant(date,day);
     for (const b of $$("[data-copy]",m)) b.onclick = ()=>{
       const draft = itineraryOf(get(b.dataset.copy));
       draft.title = ("Copy of "+(draft.title || "Original plan")).slice(0,80);
@@ -1305,33 +1303,6 @@ function openVariants(date) {
       if (success) { closeModal(); toast("Active plan: "+option.title); }
     };
   },"variant-modal");
-}
-
-function importVariant(date,day) {
-  const request = `Suggest one alternative for ${date} in our UAE planner. Read the current day and trip rules. Keep the active plan unchanged. Return only JSON with title, description (under 180 characters), morning, afternoon, evening and note. Each period is an ordered array of existing catalog IDs, not place names. Include parking and practical instructions in note.`;
-  openModal(`<h2>Alternative from AI</h2><p>Copy the request to your trip assistant and paste its reply here. You can edit everything before saving.</p>
-    <button class="btn" id="alt-request">Copy request</button>
-    <label>Reply for ${dayLabel(date,true)}<textarea id="alt-json" rows="6" placeholder="Paste JSON"></textarea></label>
-    <p role="alert"></p><div class="variant-actions"><button class="btn" id="alt-back">Back</button><button class="btn primary" id="alt-review">Review</button></div>`,m=>{
-    $("#alt-back",m).onclick = ()=>openVariants(date);
-    $("#alt-request",m).onclick = async ()=>{
-      try { await navigator.clipboard.writeText(request); toast("Request copied"); }
-      catch { prompt("Copy this request",request); }
-    };
-    $("#alt-review",m).onclick = ()=>{
-      try {
-        const v = JSON.parse($("#alt-json",m).value.trim().replace(/^```(?:json)?\s*|\s*```$/gi,""));
-        if (!v || typeof v.title!=="string" || (v.date && v.date!==date)) throw Error("Check the title and date.");
-        const draft = {title:v.title,description:String(v.description || ""),note:String(v.note || "")};
-        for (const slot of SLOTS) {
-          const ids = v[slot] ?? [];
-          if (!Array.isArray(ids) || ids.some(id=>typeof id!=="string" || !Object.hasOwn(S.catalog,id))) throw Error("Use existing place IDs in "+slot+".");
-          draft[slot] = ids;
-        }
-        variantEditor(date,day,null,draft);
-      } catch (e) { $('[role="alert"]',m).textContent = "Check the reply. "+e.message; }
-    };
-  });
 }
 
 function variantEditor(date,day,key,draft) {
